@@ -2,7 +2,12 @@
 
 从机器学习基础到大模型应用，跟着例题推公式、写代码、查错误。
 
-**[阅读第一篇 · 机器学习基础与数据工程](part-01/README.md)**　|　[16 个实验](part-01/exercises.ipynb)　|　[数据说明](part-01/data/README.md)　|　[打包下载](https://github.com/Bryce-come/AI-Learning/archive/refs/heads/main.zip)
+**[最新发布 · 第二篇 文本表示与神经网络](part-02/README.md)**　|　[如何运行](#run)　|　[打包下载](https://github.com/Bryce-come/AI-Learning/archive/refs/heads/main.zip)
+
+| 正文 | 实验手册 | 配套数据 |
+| --- | --- | --- |
+| [第一篇　机器学习基础与数据工程](part-01/README.md) | [16 个实验](part-01/exercises.ipynb) | [7 份练习表](part-01/data/README.md) |
+| [第二篇　文本表示与神经网络](part-02/README.md) | [19 个实验](part-02/exercises.ipynb) | [8 份练习表](part-02/data/README.md) |
 
 ## 第一篇　从一张表到可信的模型
 
@@ -24,40 +29,59 @@
 - [为什么要复核 1,695 条告警，才能找出 89 个正例？](part-01/README.md#projects)
 - [光伏预测中的上一行一定是 15 分钟前吗？](part-01/README.md#time)
 
+## 第二篇　从原始文本到向量与梯度
+
+“我喜欢这部电影”和“我不喜欢这部电影”只差一个字。这个字可能在分词、建词表、池化的不同环节失去作用。沿着一条输入查下去，再用手算、数值差分和自动求导核对权重更新。
+
+| 章节 | 关键问题 | 案例与实验 |
+| --- | --- | --- |
+| [04　中文预处理、词袋与 TF-IDF](part-02/README.md#ch04) | 哪些词被保留下来，哪些内容最终没有进入模型 | 01–05　中文分词、词权重、垃圾邮件、影评分类、手写检索 |
+| [05　词向量与句向量](part-02/README.md#ch05) | 两个句子余弦很高，能否直接匹配答案 | 06–12　Word2Vec、GloVe、FastText、问答与文本分析 |
+| [06　前向、损失与反向传播](part-02/README.md#ch06) | 如何分清损失变化、正确更新和泛化能力 | 13–19　激活、XOR、卷积池化、手写 RNN 与 PyTorch 核验 |
+
+### 按问题查找
+
+- [为什么两封不同的邮件得到完全相同的分类概率？](part-02/README.md#mail)
+- [要找三篇相关文档，为什么只返回两篇？](part-02/README.md#search)
+- [如何用 18 个词的内积表复算五个英文句子的相似度？](part-02/README.md#glove)
+- [问“猫狗是什么”，为什么得到了水果答案？](part-02/README.md#faq)
+- [手写反向传播时，为什么不能再对隐藏状态做一次 Tanh？](part-02/README.md#bptt)
+- [训练短评全部答对，拿到新评论时又错在哪？](part-02/README.md#generalize)
+
 <a name="run"></a>
 
 ## 运行实验
 
-在 GitHub 上可直接阅读正文与实验手册。想运行代码时，先下载并解压整个仓库，或使用 Git 克隆仓库。进入含有 `part-01` 的根目录，使用 Python 3.13 创建虚拟环境。首次安装依赖需要联网。
+在 GitHub 上可直接阅读正文与实验手册。想运行代码时，先下载并解压整个仓库，或使用 Git 克隆仓库。进入含有 `part-01` 和 `part-02` 的根目录，使用 Python 3.13 创建虚拟环境。首次安装依赖需要联网。下面以第二篇为例，若只学习第一篇，将命令中的 `part-02` 换成 `part-01` 即可。
 
 **Windows PowerShell**
 
 ```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r part-01/requirements.txt
-.\.venv\Scripts\python.exe -m jupyterlab part-01/exercises.ipynb
+.\.venv\Scripts\python.exe -m pip install -r part-02/requirements.txt
+.\.venv\Scripts\python.exe -m jupyterlab part-02/exercises.ipynb
 ```
 
 **macOS / Linux**
 
 ```bash
 python3.13 -m venv .venv
-.venv/bin/python -m pip install -r part-01/requirements.txt
-.venv/bin/python -m jupyterlab part-01/exercises.ipynb
+.venv/bin/python -m pip install -r part-02/requirements.txt
+.venv/bin/python -m jupyterlab part-02/exercises.ipynb
 ```
 
-在 Notebook 中先运行“公共准备”，然后可以直接选任一实验，或从头运行全部单元。七份 CSV 和三张图都在仓库中。风控实验只用四个汇总计数。运行时无需额外下载数据、申请 API 密钥或连接外部服务。
+在 Notebook 中先运行对应篇的公共准备块，然后可以直接选任一实验，或从头运行全部单元。数据和插图都在仓库中。第二篇不需要 GPU，GloVe 练习也无需另行下载预训练文件。依赖安装完毕后可离线运行。
 
-如果已经有 Python 环境，也可以直接运行[正文中的代码块](part-01/README.md#setup)。完成后用[六道复盘题和交付检查表](part-01/README.md#review)自测。
+已经有 Python 环境时也可以直接复制正文中的代码块。[第一篇运行约定](part-01/README.md#setup) · [第二篇运行约定](part-02/README.md#setup) · [第一篇自测](part-01/README.md#review) · [第二篇自测](part-02/README.md#review)
 
 ## 系列计划
 
-目前已发布第一篇。后续各篇沿用同一章号体系，按主题逐步补充正文和实验。
+目前已发布前两篇，共 6 章、35 个实验。各篇的实验编号从 01 开始，章号按全系列连续排列。
 
 | 篇章 | 主题 | 章节 |
 | --- | --- | --- |
 | [第一篇](part-01/README.md) | 机器学习基础与数据工程 | 01–03 |
-| 第二篇 | 文本表示与神经网络 | 04–06 |
+| [第二篇](part-02/README.md) | 文本表示与神经网络 | 04–06 |
 | 第三篇 | 序列建模、注意力与预训练语言模型 | 07–10 |
 | 第四篇 | 大模型训练、参数高效微调与对齐 | 11–13 |
 | 第五篇 | 提示工程、检索增强与评测 | 14–16 |
