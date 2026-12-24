@@ -1,0 +1,11 @@
+numpy==2.3.1
+pandas==2.2.3
+matplotlib==3.10.0
+scikit-learn==1.6.1
+scipy==1.15.1
+torch==2.7.0
+onnx==1.18.0
+onnxruntime==1.22.1
+protobuf==5.29.5
+-r service-requirements.txt
+jupyterlab>=4,<5

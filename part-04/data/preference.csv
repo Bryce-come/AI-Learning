@@ -1,0 +1,4 @@
+id,policy_good,ref_good,policy_bad,ref_bad
+equal,-1 -1,-1.4 -1.4,-1.2 -1.2,-1.1 -1.1
+length,-1 -1 -1 -1,-1.2 -1.2 -1.2 -1.2,-1,-1.4
+tie,-1 -1,-1 -1,-1.5,-1.5

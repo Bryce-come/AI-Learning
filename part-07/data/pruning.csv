@@ -1,0 +1,5 @@
+﻿method,accuracy_pct,size_mb,latency_ms,sparsity_pct
+base,94.5,0.7927,2.66,0
+local,94.5,0.7927,2.99,30.06
+global,94.4,0.7927,2.91,30.06
+gradual,96.8,0.7927,2.82,27.17

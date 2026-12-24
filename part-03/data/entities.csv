@@ -1,0 +1,6 @@
+﻿text,label,start,end
+小米平板的价格是1000元吗？,PRODUCT,0,4
+小米平板的价格是1000元吗？,PRICE,8,13
+请查询订单AB123,ORDER,5,10
+蓝色耳机何时发货,PRODUCT,0,4
+申请退货,NONE,0,0

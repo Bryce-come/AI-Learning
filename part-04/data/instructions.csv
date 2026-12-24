@@ -1,0 +1,10 @@
+question,answer,split
+退货 期限,七天,train
+如何查询进度,查看订单页,train
+发票在哪里,账单页,train
+退货期限,七天,val
+如何 查询 进度,询问客服,val
+能否预约,可以,val
+如何取消,订单页取消,train
+库存多少,请实时查询,train
+客服时间,九点至十七点,val

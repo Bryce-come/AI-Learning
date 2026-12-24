@@ -1,0 +1,9 @@
+id,page,text,topic
+r1,1,R-17 退课申请限开课前七天办理,refund
+r2,2,R-71 退课申请限开课前三天办理,refund
+r3,3,退课须携带电子凭证,refund
+r4,4,发票可经订单页面申请,bill
+r5,5,教室每周一开放,room
+r6,6,电子凭证在个人中心下载,proof
+r7,7,申请延期应填写表格,delay
+r8,8,过期发票不予补发,bill
