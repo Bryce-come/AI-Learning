@@ -58,6 +58,20 @@ function render(){
     badge.dataset.state=state(r);
     badge.textContent=r.attempts?labels[state(r)]:r.ran?'运行成功':r.visited?'已看':'';
   }
+  for(const shortcut of all('[data-group]')){
+    const group=shortcut.dataset.group.split(' ');
+    const done=group.filter(id=>record(id).passed).length;
+    const review=group.find(id=>wrong.includes(id));
+    const todo=group.find(id=>fresh.includes(id));
+    const status=review?'mistakes':todo?'new':'pass';
+    const count=done+'/'+group.length;
+    shortcut.dataset.state=status;
+    shortcut.href=chapterLink(review||todo||group[0]);
+    const verb=review?'复习':todo?'练习':'重练';
+    $('span',shortcut).textContent=done||review?verb+' '+count:group.length+' 道练习';
+    shortcut.title=shortcut.dataset.lessonName+'，已通过 '+count+'，'+(review?'复习错题':todo?'继续练习':'重新练习');
+    shortcut.setAttribute('aria-label',shortcut.title);
+  }
   if(current) renderQuiz(record(current),wrong,fresh);
   if($('.progress-page')) renderProgress(passed,wrong,fresh);
 }
@@ -65,8 +79,11 @@ function render(){
 // A submitted answer is locked. Starting a retry never clears the previous grade.
 const form=$('#quiz');
 const choices=all('.choice');
-const inReview=new URLSearchParams(location.search).get('review');
-let reviewing=!!inReview;
+const params=new URLSearchParams(location.search);
+const inReview=params.get('review');
+const within=params.get('practice')==='chapter'?form?.dataset.members.split(' '):null;
+const chapterLink=id=>base+'run/'+id+'/?practice=chapter#quiz';
+let reviewing=!!(inReview||within);
 let offset=0;
 let locked=false;
 function prepare(r,retry){
@@ -100,12 +117,24 @@ function renderQuiz(r,wrong,fresh){
     $('em',item).textContent=ok?'正确答案':bad?'你的选择':'';
   }
   const judgement=$('#judgement');
+  const verdict=$('.verdict',form);
+  verdict.hidden=!locked;
+  verdict.dataset.state=status;
   judgement.textContent='';
   if(!locked) return;
   const letter=$('b',choices[key]).textContent;
   judgement.dataset.state=status;
   judgement.textContent=correct?(r.errors?'回答正确，这道题已订正。':'回答正确！'):'本次未答对，正确答案是 '+letter+'。已加入错题本。';
   const follow=$('#follow');
+  if(within){
+    const others=within.filter(id=>id!==current);
+    const retry=nextFrom(others.filter(id=>wrong.includes(id)),current);
+    const next=nextFrom(others.filter(id=>fresh.includes(id)),current);
+    const target=retry||next;
+    follow.href=target?chapterLink(target):base+'progress/'+(correct?'':'#mistakes');
+    follow.textContent=retry?'复习本章下一道 →':next?'本章下一道 →':correct?'本章已通过，查看进度 →':'回到错题本 →';
+    return;
+  }
   const more=wrong.filter(id=>id!==current && (!inReview||inReview==='all'||id.startsWith(inReview+'/')));
   const reviewNext=nextFrom(more,current);
   if(reviewNext && (inReview||!correct||r.errors)){
@@ -192,6 +221,18 @@ function renderProgress(passed,wrong,fresh){
   $('#next').hidden=!next && !wrong.length;
   $('#next').href=next?link(next):wrong.length?link(wrong[0],'all'):base+'labs/';
   $('#next').textContent=next?'继续答题 →':'去复习错题 →';
+  for(const b of all('[data-volume]')){
+    const cells=all('[data-cell]',b);
+    const group=cells.map(cell=>record(cell.dataset.cell));
+    const count=group.filter(r=>r.passed).length+'/'+group.length;
+    const pending=group.filter(r=>state(r)==='mistakes').length;
+    for(const [i,cell] of cells.entries()){
+      cell.dataset.state=state(group[i]);
+      cell.title=$('.topic-name',rows.get(cell.dataset.cell)).textContent+' · '+labels[cell.dataset.state];
+    }
+    $('small',b).textContent=count;
+    b.setAttribute('aria-label',b.title+'，通过 '+count+'，待复习 '+pending);
+  }
   for(const [id,row] of rows){
     const r=record(id);
     const status=state(r);
@@ -210,6 +251,7 @@ function filterBook(){
   const pool=ids.filter(id=>!volume.value||id.startsWith(volume.value+'/'));
   const selected=pool.filter(id=>matches(record(id),activeFilter));
   const view=volume.value+'/'+activeFilter;
+  for(const b of all('[data-volume]')) b.setAttribute('aria-pressed',String(b.dataset.volume===volume.value));
   for(const b of filters){
     b.setAttribute('aria-pressed',String(b.dataset.filter===activeFilter));
     $('span',b).textContent=pool.filter(id=>matches(record(id),b.dataset.filter)).length;
@@ -255,6 +297,14 @@ if(volume){
   };
   window.addEventListener('hashchange',()=>{selectFilter(); filterBook();});
   volume.onchange=filterBook;
+  for(const b of all('[data-volume]')) b.onclick=()=>{
+    volume.value=volume.value===b.dataset.volume?'':b.dataset.volume;
+    filterBook();
+    if($('#filter-summary').getBoundingClientRect().bottom>innerHeight){
+      volume.focus({preventScroll:true});
+      $('.topic-book').scrollIntoView({block:'start'});
+    }
+  };
   for(const c of chapters) c.ontoggle=labelExpand;
   $('#expand').onclick=()=>{
     const visible=shownChapters();

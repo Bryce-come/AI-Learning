@@ -23,10 +23,11 @@ export function guide(job,colab){
     <details class="source-cell"><summary>查看原版实验代码</summary>${snippet(g.original)}</details>
     <details class="source-cell"><summary>查看原版公共准备</summary>${snippet(g.prelude)}</details>
     <a target="_blank" rel="noopener noreferrer" href="${colab}">在 Colab 打开原版 ${icon('ExternalLink',14)}</a><small>需登录 Google，先运行公共准备。</small>`]);
+  const symbols={steps:'ListOrdered',walk:'CodeXml',expect:'SquareCheckBig',think:'Lightbulb',compare:'GitCompareArrows'};
   return `<section class="lab-guide" aria-label="实验学习指南" data-focus="${esc(g.focus)}">
     <div class="aim"><h2>${icon('Target',18)}实验目的</h2><p>${esc(g.goal)}</p></div>
     <div class="guide-switch" role="tablist" aria-label="实验学习内容">
-    ${panels.map(([id,label],i)=>`<button type="button" id="tab-${id}" role="tab" aria-controls="panel-${id}" aria-selected="${i===0}" tabindex="${i?-1:0}">${label}</button>`).join('')}
+    ${panels.map(([id,label],i)=>`<button type="button" id="tab-${id}" role="tab" aria-controls="panel-${id}" aria-selected="${i===0}" tabindex="${i?-1:0}">${icon(symbols[id],16)}${label}</button>`).join('')}
     </div>
     ${panels.map(([id,,content],i)=>`<div id="panel-${id}" class="guide-panel" role="tabpanel" aria-labelledby="tab-${id}" tabindex="0"${i?' hidden':''}>${content}</div>`).join('')}
     <div id="line-notice" role="status"></div>

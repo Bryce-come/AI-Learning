@@ -37,8 +37,8 @@ export const syllabus=[...questions.values()].map(q=>q.id+'@'+q.rev).join(' ');
 
 export function quiz(g){
   const q=questions.get(g.id);
-  return `<form id="quiz" autocomplete="off" data-key="${q.answer}" novalidate>
-    <div class="quiz-bar"><span>单选题</span>${esc(q.topic)}<small id="quiz-count"></small></div>
+  return `<form id="quiz" autocomplete="off" data-key="${q.answer}" data-members="${members(q.chapter).join(' ')}" novalidate>
+    <div class="quiz-bar"><span>${icon('CircleDot',14)}单选题</span>${esc(q.topic)}<small id="quiz-count"></small></div>
     <fieldset><legend>${esc(q.question)}</legend>
       <div id="choices">${q.options.map((o,i)=>`<label class="choice"><input type="radio" name="choice" required value="${i}"><b>${'ABC'[i]}</b><span>${esc(o)}</span><em></em></label>`).join('')}</div>
     </fieldset>
@@ -46,7 +46,7 @@ export function quiz(g){
       <button class="secondary" id="retry" type="button" hidden>${icon('RotateCcw',15)}再答一次</button>
       <details class="hint"><summary>查看提示</summary><p>${esc(g.hint)}</p></details>
     </div>
-    <div id="judgement" tabindex="-1" role="status" aria-live="polite"></div>
+    <div class="verdict" hidden>${icon('CircleCheck',20)}${icon('CircleAlert',20)}<div id="judgement" tabindex="-1" role="status" aria-live="polite"></div></div>
     <div id="feedback" hidden><h3>答案解析</h3><p>${esc(q.explanation)}</p>
       <div class="quiz-links"><a href="${base+q.chapter.route}">${icon('BookOpen',15)}回看第 ${q.chapter.n} 章</a>
         <button type="button" id="read-code">${icon('CodeXml',16)}对照代码</button>
@@ -58,6 +58,26 @@ export function quiz(g){
 }
 
 const all=[...questions.values()];
+// Keep each shortcut usable without JavaScript. A saved grade can refine its target.
+const members=c=>all.filter(q=>q.chapter===c).map(q=>q.id);
+export function chapterPractice(c){
+  const group=members(c);
+  return `<a class="chapter-practice" data-group="${group.join(' ')}" data-lesson-name="${esc(c.title)}"
+    href="${base}run/${group[0]}/?practice=chapter#quiz" aria-label="${esc(c.title)}，${group.length} 道练习">
+    ${icon('PencilLine',15)}<span>${group.length} 道练习</span></a>`;
+}
+
+function atlas(){
+  return `<div class="atlas" role="group" aria-label="按篇查看答题分布，选择篇目可筛选下方清单">
+    <div class="atlas-key"><strong>答题分布</strong><span>每格一题，点篇名筛选</span>
+      <span class="atlas-pass">已通过</span><span class="atlas-wrong">待复习</span><span class="atlas-new">未作答</span></div>
+    <div class="atlas-groups">${parts.map(p=>`<button type="button" data-volume="${pad(p.i)}" aria-pressed="false" title="${esc(p.title)}">
+      <span>${p.label}<small>0/${p.count}</small></span>
+      <span class="cells" aria-hidden="true">${all.filter(q=>q.part===pad(p.i)).map(q=>`<i data-cell="${q.id}"></i>`).join('')}</span>
+    </button>`).join('')}</div>
+  </div>`;
+}
+
 function row(q){
   return `<div class="topic-row" data-item="${q.id}">
     <div class="topic-info"><small>实验 ${q.id.slice(-2)} <span data-run></span></small>
@@ -77,7 +97,7 @@ export function dashboard(){
         <div class="progress-track" aria-hidden="true"><span id="track-ok"></span><span id="track-review"></span></div>
         <div class="progress-counts">
           <span>看过实验 <b id="visited">0</b></span><span>运行成功 <b id="executed">0</b></span><span>已作答 <b id="answered">0</b></span>
-          <a href="#mistakes" data-wrong>错题本</a>
+          <a href="#mistakes">${icon("Bookmark",16)}<span data-wrong>错题本</span></a>
         </div>
       </div>
       <div class="resume">
@@ -86,6 +106,7 @@ export function dashboard(){
         <div><a class="primary" id="resume" href="${base}run/01/01/">开始学习</a>
           <a id="next" href="${base}run/01/01/#quiz">继续答题</a></div>
       </div>
+      ${atlas()}
     </section>
     <p class="local-note">${icon('Monitor',15)}仅记录此浏览器中的学习情况。通过数按每题最近一次作答计算，包含已订正的题目。清除站点数据会删除记录。</p>
     <div id="storage-status" role="status"></div>

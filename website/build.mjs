@@ -1,4 +1,4 @@
-import {dashboard,syllabus} from './questions.mjs';
+import {dashboard,syllabus,chapterPractice} from './questions.mjs';
 import {jobs} from './labs.mjs';
 import {playground} from './playground.mjs';
 import {buildSync} from 'esbuild';
@@ -78,7 +78,7 @@ function dialogs(p,outline) {
     </dialog><div id="notice" role="status"></div>`;
 }
 function frame(p,body,outline='') {
-  const study=p.route.startsWith('run/') || ['labs/','progress/'].includes(p.route);
+  const study=p.route==='' || !!p.n || p.route.startsWith('run/') || ['labs/','progress/'].includes(p.route);
   const title = p.route ? p.title + ' · AI 学习笔记' : 'AI 学习笔记 · 从零开始学 AI';
   const description = p.n ? p.text.split('\n').filter(s=>s.length>20 && !/^[#>[|]/.test(s))[0].slice(0,120) :
     '从机器学习基础到大模型与真实项目，8 篇课程、27 章讲义、132 个实验。配套数学推导、分章图解、自测与代码。';
@@ -100,6 +100,8 @@ function frame(p,body,outline='') {
   ${dialogs(p,outline)}</body></html>`;
 }
 
+// Keep short multi-character terms together in narrow headings.
+const heading=title=>esc(title).replace(/可视化|集成学习|评估陷阱|中文预处理|反向传播|多头注意力|编码器|推理方式|实体识别|智能问答|训练语料|指令微调|全量微调|公平比较|知识图谱|图文检索|多模态|故障定位|任务型对话|状态管理|开放域聊天|协同过滤|内容推荐|混合排序|大模型|容器化|风险评分|智能体|数据核验|序列预测|文字解释|光伏发电|时序特征|业务评分/g,term=>`<span class="term">${term}</span>`);
 function catalog() {
   return parts.map(({i,label,title,chapters,count,lab,data})=>`<details class="volume tone${i}" open id="part${i}">
     <summary>
@@ -107,20 +109,21 @@ function catalog() {
       <span class="volume-heading"><small><b>${label}</b><span>${chapters.length} 章</span><span>${count} 个实验</span></small><strong>${esc(title)}</strong></span>
       ${icon('ChevronDown',19)}
     </summary>
-    <div class="unit-list">${chapters.map(c=>link(c.route,`<span>${c.n}</span><span>${esc(c.title)}</span>${icon('ChevronRight',16)}`,'unit')).join('')}</div>
+    <div class="unit-list">${chapters.map(c=>`<div class="unit-pair">${link(c.route,`<span>${c.n}</span><span>${heading(c.title)}</span>`,'unit')}${chapterPractice(c)}</div>`).join('')}</div>
     <div class="unit-extra">${iconLink(lab.route+'#labs','FlaskConical','实验手册')}${iconLink(data.route,'Database','配套数据')}</div>
   </details>`).join('');
 }
 function home() {
   return `<main id="main" class="wrap home">
     <section class="hero">
-      <div><h1>从零开始学 AI</h1>
+      <div><h1>从零开始学 <span>AI</span></h1>
         <p>从机器学习到大模型，结合数学推导、代码与实战项目，<br class="wide">一步步理解 AI 是怎样工作的。</p>
         <div class="stats"><span>${icon('Layers',18)}${parts.length} 篇课程</span><span>${icon('BookOpen',18)}${lessons.length} 章讲义</span><span>${icon('FlaskConical',18)}${labCount} 个实验</span></div>
         <div class="ctas"><a class="primary" data-start href="${base+lessons[0].route}"><span>开始学习</span>${icon('ArrowRight',18)}</a>${iconLink('start/','Compass','零基础导读','secondary')}</div>
       </div><img src="${base}assets/cover.svg" alt="三层相互连接的神经网络节点" width="550" height="320" fetchpriority="high">
     </section>
     <div class="section-heading"><h2>课程目录</h2>
+    <a class="home-report" href="${base}progress/">${icon('ChartNoAxesColumn',17)}<span data-total>学习进度</span>${icon('ChevronRight',15)}</a>
     <button type="button" data-toggle>${icon('ChevronsDownUp',17)}<span>全部收起</span></button></div>
     <div class="catalog">${catalog()}</div>
   </main>`;
@@ -128,7 +131,7 @@ function home() {
 function labs() {
   return `<main id="main" class="wrap lab-index"><h1>实验手册</h1>
     <p>共 ${labCount} 个实验。打开即可运行 Python，配套数据自动加载。按步骤核对输出，在「思考题」提交答案、查看解析，答错的题会自动收进错题本。</p>
-    <div class="lab-tools">${iconLink('run/01/01/','Play','运行第一个实验','primary')}<a href="${downloads}" class="secondary">${icon('Download',18)}下载完整课程</a><a href="${base}progress/" data-total>学习进度</a><a href="${base}progress/#mistakes" data-wrong>错题本</a></div>
+    <div class="lab-tools">${iconLink('run/01/01/','Play','运行第一个实验','primary')}<a href="${downloads}" class="secondary">${icon('Download',18)}下载完整课程</a><a class="home-report" href="${base}progress/">${icon('ChartNoAxesColumn',17)}<span data-total>学习进度</span></a><a class="home-report" href="${base}progress/#mistakes">${icon('Bookmark',16)}<span data-wrong>错题本</span></a></div>
     ${parts.map(({i,label,title,lab,data,folder,count})=>`<section id="part${pad(i)}"><div class="lab-row tone${i}">
     <span class="tile">${emblem(i)}</span>
     <div><small>${label}　${count} 个实验</small><h2>${link(lab.route+'#labs',esc(title))}</h2></div>
@@ -145,7 +148,7 @@ function reader(p) {
   const next = lessons[n];
   const selfTest=`practice/#q${p.n}`;
   const action=p.n?`<div class="related">${iconLink(part.lab.route+'#ch'+p.n,'FlaskConical','对应实验') }${iconLink(selfTest,'ListChecks','本章自测') }${iconLink(p.route+'#figure','Images','图解') }${iconLink('path/#run','Terminal','运行说明')}</div>`:'';
-  const bottom=p.n?`<div class="after-study">${iconLink(selfTest,'ListChecks','做一道章末自测','secondary')}</div>
+  const bottom=p.n?`<div class="after-study">${chapterPractice(p)}${iconLink(selfTest,'ListChecks','做一道章末自测','secondary')}</div>
     <div class="pager"><a href="${base+prev.route}"><small>${icon('ArrowLeft',15)}${n>1?'上一章':'导读'}</small>${esc(prev.title)}</a>
     <a href="${base+(next?.route||part.lab.route+'#exam')}"><small>${next?'下一章':'结课'}${icon('ArrowRight',15)}</small>${esc(next?.title||'结课自测与答辩')}</a></div>`:'';
   const main=`<main class="reader" id="main">
@@ -153,7 +156,7 @@ function reader(p) {
     <article>
       <div class="crumbs">${link('','首页')}${icon('ChevronRight',14)}${crumb}${p.n?'第 '+p.n+' 章':p.kind}
         <button data-share>${icon('Share2',16)}分享</button></div>
-      <h1>${esc(p.title)}</h1>${action}
+      <h1>${heading(p.title)}</h1>${action}
       <div class="prose">${body}</div>${bottom}
       <a class="source" href="${github}/blob/main/${p.file}">${icon('FileText',16)}查看讲义源文件</a>
     </article>

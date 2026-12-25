@@ -46,7 +46,15 @@ for (const route of ['', 'labs/', 'progress/', ...docs.keys(), ...jobs.map(j=>'r
     assert.equal(attr(tags('body')[0],'data-syllabus'),syllabus);
     assert(tags('script').some(el=>attr(el,'src')?.includes('assets/study.js')));
   }
+  if(route===''||route.startsWith('lesson/')){
+    const shortcuts=classes('chapter-practice');
+    assert.equal(shortcuts.length,route===''?27:1,route);
+    const allIds=shortcuts.flatMap(el=>attr(el,'data-group').split(' '));
+    const expected=[...questions.values()].filter(q=>!route||q.chapter.route===route);
+    assert.deepEqual(allIds,expected.map(q=>q.id));
+  }
   if(route==='progress/'){
+    assert.deepEqual(classes('cells').flatMap(el=>tree(el).filter(n=>n.tagName==='i').map(n=>attr(n,'data-cell'))),[...questions.keys()]);
     assert.equal(classes('study-chapter').length,27);
     assert.deepEqual(classes('topic-row').map(el=>attr(el,'data-item')),[...questions.keys()]);
     for(const row of classes('topic-row')){
