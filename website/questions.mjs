@@ -108,7 +108,7 @@ export function dashboard(){
       </div>
       ${atlas()}
     </section>
-    <p class="local-note">${icon('Monitor',15)}仅记录此浏览器中的学习情况。通过数按每题最近一次作答计算，包含已订正的题目。清除站点数据会删除记录。</p>
+    <p class="local-note">${icon('Monitor',15)}<span>访客记录仅保存在本机。登录云端版后可跨设备学习。通过数按每题最近一次作答计算，包含已订正的题目。清除站点数据会删除本机记录。</span><button id="local-account" type="button">登录与备份</button></p>
     <div id="storage-status" role="status"></div>
     <section aria-label="按知识点复习" class="topic-book" id="mistakes">
       <div class="topic-head"><h2 id="book-heading">知识点清单</h2>

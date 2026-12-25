@@ -1,3 +1,4 @@
+import {login,cloudOrigin} from './login.mjs';
 import {dashboard,syllabus,chapterPractice} from './questions.mjs';
 import {jobs} from './labs.mjs';
 import {playground} from './playground.mjs';
@@ -19,7 +20,7 @@ function copy(from,to) {
   fs.mkdirSync(path.dirname(out+to),{recursive:true});
   fs.copyFileSync(from,out+to);
 }
-const uiVersion = createHash('sha256').update(fs.readFileSync('editor.js')).update(fs.readFileSync('worker.mjs')).update(fs.readFileSync('app.js')).update(fs.readFileSync('style.css')).update(fs.readFileSync('study.js')).digest('hex').slice(0,10);
+const uiVersion = createHash('sha256').update(fs.readFileSync('account.js')).update(fs.readFileSync('sync-store.js')).update(fs.readFileSync('progress-data.js')).update(fs.readFileSync('editor.js')).update(fs.readFileSync('worker.mjs')).update(fs.readFileSync('app.js')).update(fs.readFileSync('style.css')).update(fs.readFileSync('study.js')).digest('hex').slice(0,10);
 for(const file of ['style.css','app.js','study.js']) copy(file,'assets/'+file);
 write('assets/mark.svg',mark);
 write('assets/cover.svg',cover());
@@ -45,6 +46,7 @@ function header(route) {
     <div class="tools">
       <button class="find" data-open="site-search" aria-label="全文搜索">${icon('Search',18)}<span>搜索课程内容</span><kbd>/</kbd></button>
       ${button('data-theme','Moon','切换明暗主题','theme')}${repoButton}
+      <button type="button" id="account-toggle" aria-label="学员登录与云端同步" title="学员登录与云端同步" aria-haspopup="dialog">${icon('CircleUserRound',20)}<span>登录</span></button>
       ${button('data-open="menu"','Menu','打开导航','menu-button')}
     </div></div><div class="read-progress"></div></header>`;
 }
@@ -91,11 +93,13 @@ function frame(p,body,outline='') {
   <script>try{document.documentElement.dataset.mode=localStorage.getItem('ai-mode')||'light'}catch{}</script>
   ${p.file?`<link rel="stylesheet" href="${base}assets/katex.css">`:''}
   <link rel="stylesheet" href="${base}assets/style.css?v=${uiVersion}">
-  <script defer src="${base}assets/app.js?v=${uiVersion}"></script>
+  <script defer src="${base}assets/account.js?v=${uiVersion}"></script>
+  <script type="module" src="${base}assets/app.js?v=${uiVersion}"></script>
   ${study?`<script type="module" src="${base}assets/study.js?v=${uiVersion}"></script>`:''}
-  </head><body ${study?`data-syllabus="${syllabus}" `:''}data-base="${base}" data-lesson="${p.n||''}">
+  </head><body data-syllabus="${syllabus}" data-cloud="${cloudOrigin}" data-base="${base}" data-lesson="${p.n||''}">
   <a class="skip" href="#main">跳至正文</a>${header(p.route)}
   ${body}
+  ${login()}
   <footer><div class="wrap"><strong>AI 学习笔记</strong>${link('resources/','课程资料')}${link('review/','复核记录')}<a href="${downloads}">${icon('Download',16)} 打包下载</a></div></footer>
   ${dialogs(p,outline)}</body></html>`;
 }
@@ -177,6 +181,7 @@ write('labs/index.html',frame({route:'labs/',title:'实验手册'},labs()));
 for(const p of pages.values()) write(p.route+'index.html',reader(p));
 for(const file of files) copy('../'+file,'files/'+file);
 runtime(out,copy,write);
+buildSync({entryPoints:['account.js'],bundle:true,minify:true,format:'iife',outfile:out+'assets/account.js'});
 buildSync({entryPoints:['editor.js'],bundle:true,minify:true,format:'esm',outfile:out+'assets/editor.js'});
 for(const [index,job] of jobs.entries()){
   const route='run/'+job.id+'/';

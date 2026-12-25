@@ -801,3 +801,48 @@ h1,h2,h3,.volume-heading strong,.resume h2{text-wrap:balance}
   .lab-tools a.secondary svg{display:none}
   .book-switch button{font-size:12px}
 }
+
+/* Student identity and personal backups */
+#local-account{flex:none;margin-left:auto;font-size:14px;color:var(--accent);font-weight:600;min-height:40px}
+#local-account:hover{text-decoration:underline;text-underline-offset:4px}
+#account-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;white-space:nowrap;padding:0 12px;font-size:14px;font-weight:600;background:var(--tint);color:var(--accent);border-radius:9px}
+#account-toggle:is([data-sync=conflict],[data-sync=expired],[data-sync=limited],[data-sync=large],[data-sync=offline]){color:var(--review);background:var(--review-bg)}
+#account-toggle:hover{outline:1px solid currentColor}
+#account{width:490px;max-height:calc(100dvh - 40px);overflow:auto;overflow-wrap:anywhere}
+#account [hidden]{display:none}
+#account .dialog-title{padding-left:24px;color:var(--accent)}
+.account-content{padding:25px;color:var(--body)}
+.account-content h2{font-size:22px;margin-bottom:12px;line-height:1.42;color:var(--ink)}
+.account-content h3{font-size:17px;margin:0 0 9px;color:var(--ink)}
+.account-content p{font-size:15px;line-height:1.8}
+.account-content .account-sub{font-size:14px;color:var(--muted);margin-top:14px}
+#join{margin-top:18px;width:100%}
+.account-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:16px}
+#account :is(button:not(.icon-btn),a){min-height:44px;font-size:14px}
+#account :is(.account-buttons a,button:not(.secondary,.primary,.icon-btn)){color:var(--accent);font-weight:600}
+#account :is(.secondary,.primary){padding:0 14px;gap:7px}
+#account .transfer,#conflicts section{padding-top:20px;border-top:1px solid var(--line);margin-top:21px}
+#account-notice:not(:empty){color:var(--accent);background:var(--tint);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:14px}
+#incoming{background:var(--soft);padding:14px;border-radius:8px;margin-top:14px}
+#incoming label{display:flex;align-items:center;min-height:44px;font-size:14px}
+#incoming input{width:18px;height:18px;accent-color:var(--brand);margin-right:8px}
+#conflicts pre{font:14px/1.6 Consolas,monospace;max-height:16em;overflow:auto;background:var(--soft);padding:12px;margin:10px 0;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#conflicts button{margin-right:10px}
+@media(max-width:1210px){
+  .bar{gap:24px}
+  #account-toggle{min-width:42px;padding:0 8px}
+  #account-toggle span{display:none}
+  #account-toggle[data-sync=conflict]::after,#account-toggle[data-sync=offline]::after{content:"!";font-weight:700}
+}
+@media(max-width:800px){
+  #account-toggle{min-height:44px;min-width:44px}
+  .account-content{padding:18px}
+  .local-note{display:grid;grid-template-columns:auto 1fr;gap:0 7px}
+  #local-account{grid-column:2;margin:0;justify-self:start}
+}
+@media(max-width:390px){
+  .bar .tools :is(.icon-btn,.find,#account-toggle){min-width:38px}
+  .bar .tools{gap:0}
+  .bar .tools #account-toggle{padding:0 4px;gap:2px}
+}
+@media(max-width:355px){.bar{gap:5px}.bar .tools :is(.icon-btn,.find,#account-toggle){min-width:36px}}

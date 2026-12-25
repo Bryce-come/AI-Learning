@@ -38,6 +38,7 @@ jobs:
           npm run test:browser
       - name: Exercise the editor and all 132 Python programs in Chromium
         run: |
+          npm run test:sync
           npm run test:editor
           npm run test:labs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

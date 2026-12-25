@@ -11,6 +11,7 @@
     "test": "node verify.mjs",
     "preview": "node preview.mjs",
     "test:browser": "node browser.mjs",
+    "test:sync": "node cloudtest.mjs",
     "test:labs": "node labtest.mjs",
     "test:editor": "node editortest.mjs"
   },

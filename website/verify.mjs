@@ -1,3 +1,4 @@
+import {cloudOrigin} from './login.mjs';
 import {questions,syllabus} from './questions.mjs';
 import {guides} from './guide.mjs';
 import {jobs} from './labs.mjs';
@@ -128,6 +129,7 @@ for (const item of index) refs.push(['',base+item.url]);
 for (const [,file] of read('assets/katex.css').matchAll(/url\(([^)]+)\)/g)) refs.push(['',base+'assets/'+file]);
 for (const [route,ref] of refs) {
   const url=new URL(ref,'https://bryce-come.github.io'+base+route);
+  if(url.origin===cloudOrigin&&['/','/signout-with-chatgpt'].includes(url.pathname)) continue;
   if(url.host==='colab.research.google.com'){
     assert(ref.startsWith('https://colab.research.google.com/github/Bryce-come/AI-Learning/blob/main/website/colab/'),ref);
     continue;

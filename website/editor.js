@@ -12,7 +12,8 @@ const base=document.body.dataset.base;
 const id=el('main').dataset.job;
 const version=new URL(import.meta.url).search;
 const output=el('output'), status=el('status');
-const key='ai-code-'+id;
+const notebook=await window.courseReady;
+let restoring=false;
 const theme=new Compartment();
 const light=syntaxHighlighting(HighlightStyle.define([
   {tag:[t.keyword,t.bool,t.null],color:'var(--keyword)'},
@@ -102,11 +103,8 @@ function run(){
   }catch(e){fail(e.message);}
 }
 function save(text){
-  try{
-    if(text===job.code) localStorage.removeItem(key);
-    else localStorage.setItem(key,text);
-    el('saved').textContent=text===job.code?'原始代码':'已保存到本机';
-  }catch{el('saved').textContent='浏览器未允许保存';}
+  if(!restoring) notebook.edit(id,text===job.code?null:text);
+  el('saved').textContent=notebook.limited?'浏览器未允许保存':text===job.code?'原始代码':'已保存到本机';
   stale();
 }
 const guide=document.querySelector('.lab-guide');
@@ -173,8 +171,7 @@ async function init(){
   const response=await fetch(base+'jobs/'+id+'.json'+version);
   if(!response.ok) throw Error('无法读取实验 '+id);
   job=await response.json();
-  let doc=job.code;
-  try{doc=localStorage.getItem(key)??doc;}catch{}
+  const doc=notebook.code(id)??job.code;
   el('editor').replaceChildren();
   view=new EditorView({
     parent:el('editor'),doc,
@@ -185,7 +182,19 @@ async function init(){
       EditorView.updateListener.of(update=>{if(update.docChanged){save(update.state.doc.toString());trackLine();}})
     ]
   });
+  restoring=true;
   save(doc);
+  restoring=false;
+  window.addEventListener('ai-notebook',e=>{
+    if(e.detail&&e.detail!=='ai-code-'+id) return;
+    const next=notebook.code(id)??job.code;
+    if(next===view.state.doc.toString()) return;
+    restoring=true;
+    try{
+      view.dispatch({changes:{from:0,to:view.state.doc.length,insert:next}});
+      el('saved').textContent='已载入同步代码';
+    }finally{restoring=false;}
+  });
   trackLine();
   new MutationObserver(()=>view.dispatch({effects:theme.reconfigure(colors())})).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});
   el('reset').onclick=()=>{

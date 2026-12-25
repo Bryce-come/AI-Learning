@@ -1,3 +1,4 @@
+const notebook=await window.courseReady;
 const $ = (selector,root=document) => root.querySelector(selector);
 const all = (selector,root=document) => [...root.querySelectorAll(selector)];
 const {base,lesson} = document.body.dataset;
@@ -44,15 +45,20 @@ document.addEventListener('keydown',event=>{
   }
 });
 
-if (lesson) store('lesson',lesson);
+if (lesson) notebook.visit(lesson,location.hash.slice(1));
 else if ($('[data-start]')) {
-  const n=store('lesson');
-  if (n && /^([01]\d|2[0-7])$/.test(n) && n!=='00') {
-    const url=base+'lesson/'+n+'/';
-    $('[data-start]').href=url;
-    $('[data-start] span').textContent='继续学习 · '+n;
-    $(`.unit[href="${url}"]`)?.classList.add('recent');
-  }
+  const updateStart=()=>{
+    const n=notebook.place?.lesson;
+    if (n && /^([01]\d|2[0-7])$/.test(n) && n!=='00') {
+      const url=base+'lesson/'+n+'/';
+      $('[data-start]').href=url+(notebook.place.section?'#'+notebook.place.section:'');
+      $('.unit.recent')?.classList.remove('recent');
+      $('[data-start] span').textContent='继续学习 · '+n;
+      $(`.unit[href="${url}"]`)?.classList.add('recent');
+    }
+  };
+  updateStart();
+  window.addEventListener('ai-notebook',updateStart);
   const volumes=all('.volume');
   const toggle=$('[data-toggle]');
   const updateToggle=()=>{
@@ -268,12 +274,13 @@ if ($('article')) {
     });
     for (const el of all('.equation,.scroll-table')) observer.observe(el);
   }
-  let last=-1,waiting=false;
+  let last=-1,waiting=false,hasScrolled=false;
   function update() {
     const max=document.documentElement.scrollHeight-innerHeight;
     $('.read-progress').style.transform=`scaleX(${Math.max(0,Math.min(1,scrollY/Math.max(1,max)))})`;
     const selected=scrollY>=max-2?heads.length-1:heads.findLastIndex(h=>h.getBoundingClientRect().top<=130);
     if(last!==selected){
+      if(lesson&&hasScrolled) notebook.visit(lesson,heads[selected]?.id||'');
       toc[last]?.classList.remove('selected');
       const a=toc[selected];
       if(a) {
@@ -287,6 +294,7 @@ if ($('article')) {
   }
   update();
   addEventListener('scroll',()=>{
+    hasScrolled=true;
     if(!waiting) requestAnimationFrame(update);
     waiting=true;
   },{passive:true});

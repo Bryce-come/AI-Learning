@@ -1,4 +1,4 @@
-// Records are independent of editor drafts and are never sent to a server.
+const notebook=await window.courseReady;
 const $=(s,root=document)=>root.querySelector(s);
 const all=(s,root=document)=>Array.from(root.querySelectorAll(s));
 const {base,syllabus}=document.body.dataset;
@@ -7,9 +7,8 @@ const ids=[...revisions.keys()];
 const current=$('.playground')?.dataset.job;
 const prefix='ai-exercise-v1-';
 const records=new Map();
-const unsaved=new Set();
+
 const labels={new:'未作答',mistakes:'待复习',pass:'已通过',fixed:'已订正'};
-const stamp=v=>Number.isSafeInteger(v)&&v>0?v:0;
 const state=r=>!r.attempts?'new':!r.passed?'mistakes':r.errors?'fixed':'pass';
 const matches=(r,filter)=>filter==='all' || (filter==='pass'?r.passed:state(r)===filter);
 const record=id=>records.get(id);
@@ -20,28 +19,14 @@ function warn(){
   if(note) note.textContent='进度暂时无法保存';
   if(box) box.textContent='浏览器无法保存进度。本页仍可答题，离开后新记录会丢失。';
 }
-function read(id){
-  if(unsaved.has(id)) return record(id);
-  let raw,r;
-  try{raw=localStorage.getItem(prefix+id);}catch{warn();}
-  try{r=JSON.parse(raw);}catch{/* Ignore one damaged record without losing the rest. */}
-  const rev=revisions.get(id);
-  const result={rev,visited:stamp(r?.visited),ran:stamp(r?.ran),attempts:0,errors:0};
-  if(r?.rev===rev && stamp(r.attempts) && [0,1,2].includes(r.choice) &&
-    [0,1,2].includes(r.offset) && typeof r.passed==='boolean' &&
-    r.errors===stamp(r.errors) && r.errors<=r.attempts &&
-    (r.passed?r.errors<r.attempts:r.errors>0)){
-    Object.assign(result,{attempts:r.attempts,errors:r.errors,passed:r.passed,choice:r.choice,offset:r.offset});
-  }
-  return result;
-}
+function read(id){return notebook.result(id);}
 function update(fn){
   const r=read(current);
   fn(r);
   r.visited=Date.now();
   records.set(current,r);
-  try{localStorage.setItem(prefix+current,JSON.stringify(r));}
-  catch{unsaved.add(current);warn();}
+  notebook.mark(current,r);
+  if(notebook.limited) warn();
   render();
 }
 function nextFrom(list,from){
@@ -157,11 +142,7 @@ if(form){
     const choice=Number(checked.value);
     reviewing=false;
     update(r=>{
-      r.attempts++;
-      r.choice=choice;
-      r.offset=offset;
-      r.passed=choice===Number(form.dataset.key);
-      if(!r.passed) r.errors++;
+      notebook.answer(r,choice,offset,choice===Number(form.dataset.key));
       prepare(r,false);
     });
     $('#judgement').focus({preventScroll:true});
@@ -198,12 +179,12 @@ function renderProgress(passed,wrong,fresh){
   $('#executed').textContent=ids.filter(id=>record(id).ran).length;
   $('#answered').textContent=ids.length-fresh.length;
   const lesson=$('#recent-lesson');
-  let n;
-  try{n=localStorage.getItem('ai-lesson');}catch{warn();}
+  const n=notebook.place?.lesson;
+  if(notebook.limited) warn();
   lesson.hidden=!chapters.some(c=>c.dataset.chapter===n);
   if(!lesson.hidden){
     lesson.textContent='上次阅读 · 第 '+n+' 章';
-    lesson.href=base+'lesson/'+n+'/';
+    lesson.href=base+'lesson/'+n+'/'+(notebook.place.section?'#'+notebook.place.section:'');
   }
   const recent=visited.sort((a,b)=>record(b).visited-record(a).visited)[0];
   if(recent){
@@ -325,6 +306,7 @@ function load(initial){
   else render();
 }
 load(true);
+window.addEventListener('ai-notebook',()=>load(false));
 window.addEventListener('storage',e=>{
   if(!e.key||e.key==='ai-lesson'||e.key.startsWith(prefix)) load(false);
 });
