@@ -141,6 +141,7 @@ if(form){
     if(locked || !checked) return;
     const choice=Number(checked.value);
     reviewing=false;
+    if(notebook.account) $('.quiz-end span').textContent='已启用账号同步';
     update(r=>{
       notebook.answer(r,choice,offset,choice===Number(form.dataset.key));
       prepare(r,false);
@@ -299,14 +300,22 @@ function load(initial){
   const previous=record(current);
   for(const id of ids) records.set(id,read(id));
   const r=record(current);
-  if(current && (initial||previous.attempts!==r.attempts||previous.choice!==r.choice||previous.offset!==r.offset)){
+  // A remote grade updates the counters immediately, but must not replace
+  // an option the learner is still considering, or reveal the answer.
+  const choosing=current&&!initial&&!locked&&$('input:checked',form);
+  if(current && !choosing && (initial||previous.attempts!==r.attempts||previous.choice!==r.choice||previous.offset!==r.offset)){
     prepare(r,reviewing);
+  }
+  if(choosing&&previous?.attempts!==r.attempts){
+    $('.quiz-end span').textContent='另一台设备已提交，当前选择已保留';
   }
   if(current && initial) update(()=>{});
   else render();
 }
 load(true);
-window.addEventListener('ai-notebook',()=>load(false));
+window.addEventListener('ai-notebook',e=>{
+  if(!notebook.expired&&!e.detail?.startsWith('ai-code-')) load(false);
+});
 window.addEventListener('storage',e=>{
   if(!e.key||e.key==='ai-lesson'||e.key.startsWith(prefix)) load(false);
 });

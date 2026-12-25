@@ -26,13 +26,18 @@ const statusText={
   large:['代码过大','超过 192 KiB 的单份代码只保存在本机，请导出备份。'],
   expired:['请登录','登录已过期或账号已切换。同步已暂停，请重新登录原账号。']
 };
-let book,account,transfer,incoming;
+let book,account,transfer,incoming,leaving=false;
+const sessionKey='ai-active-v1';
+function session(){
+  try{return localStorage.getItem(sessionKey);}catch{return null;}
+}
 function stats(items){
   const keys=Object.keys(items);
   const answers=keys.filter(k=>k.startsWith(exercise)&&items[k].attempts);
   return `已作答 ${answers.length} 题，待复习 ${answers.filter(k=>!items[k].passed).length} 题，代码草稿 ${keys.filter(k=>k.startsWith(draft)&&items[k]!=null).length} 份`;
 }
 function notify(state){
+  if(book?.expired&&state!=='expired') return;
   const [badge,text]=statusText[state];
   toggle.dataset.sync=state;
   label.textContent=badge;
@@ -40,17 +45,25 @@ function notify(state){
   toggle.title=toggle.ariaLabel='学员账号 · '+badge;
   el('sync-message').textContent=text;
   el('sync-now').disabled=state==='busy';
+  if(account) window.dispatchEvent(new CustomEvent('ai-sync',{detail:state}));
   if(state==='expired'){
+    incoming=transfer=null;
     el('member-name').textContent='账号已切换或登录已过期';
+    el('record-stats').textContent=el('incoming-text').textContent='';
+    el('incoming').hidden=true;
+    el('leave').hidden=true;
+    msg('');
+    for(const modal of document.querySelectorAll('dialog[open]')) if(modal!==dialog) modal.close();
+    for(const node of document.body.children) if(node!==dialog) node.style.setProperty('display','none','important');
     el('sync-now').textContent='重新登录';
     dialog.querySelector('.transfer').hidden=true;
     el('conflicts').replaceChildren();
+    el('conflicts').snapshot=null;
     dialog.querySelector('[data-close]').hidden=true;
-    document.querySelector('main').hidden=true;
-    document.querySelector('header').hidden=true;
     dialog.addEventListener('cancel',e=>e.preventDefault());
     dialog.addEventListener('close',()=>show());
     show();
+    return;
   }
   if(dialog.open&&state!=='busy'&&state!=='pending') details();
 }
@@ -62,7 +75,7 @@ function download(name,raw){
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
 function details(){
-  if(!book) return;
+  if(!book?.active()) return;
   const saved=book.backup();
   el('record-stats').textContent=stats(saved.items)+(saved.invalid?'。有损坏的条目未纳入，原始记录仍在本机。':'');
   if(!account) return;
@@ -123,6 +136,9 @@ function changed(key){
   window.dispatchEvent(new CustomEvent('ai-notebook',{detail:key}));
 }
 function offer(data){
+  if(!book.active()) return;
+  incoming=null;
+  el('incoming').hidden=true;
   try{
     const items=parseBackup(data,revisions);
     incoming=data;
@@ -162,6 +178,8 @@ function wireTransfer(){
     const file=e.target.files[0];
     e.target.value='';
     if(!file) return;
+    incoming=null;
+    el('incoming').hidden=true;
     try{
       if(file.size>12*1024*1024) throw Error();
       offer(JSON.parse(await file.text()));
@@ -169,7 +187,7 @@ function wireTransfer(){
   };
   el('skip-import').onclick=()=>{incoming=null;el('incoming').hidden=true;msg('已取消合并。');};
   el('accept-import').onclick=async()=>{
-    if(!incoming||book.expired) return;
+    if(!incoming||!book.active()) return;
     const items={...incoming.items};
     if(!el('include-code').checked) for(const key of Object.keys(items)) if(key.startsWith(draft)) delete items[key];
     try{
@@ -183,6 +201,7 @@ function wireTransfer(){
   };
 }
 async function boot(){
+  const initial=isCloud&&session();
   toggle.onclick=()=>{details();show();};
   if(statusButton) statusButton.onclick=toggle.onclick;
   if(isCloud){
@@ -193,6 +212,10 @@ async function boot(){
     try{
       account=await request('identity');
       if(!account.id||!account.label) throw Error();
+      // A login or logout may have completed in another tab while this
+      // identity request was in flight. Never reactivate that old session.
+      const now=session();
+      if(initial!==now&&!now?.startsWith(encodeURIComponent(account.id)+':')) throw Error();
     }catch{
       el('guest-panel').hidden=false;
       el('member-panel').hidden=true;
@@ -210,10 +233,14 @@ async function boot(){
   let storage;
   try{storage=localStorage;}catch{}
   book=new Notebook({storage,revisions,account,rpc:(action,items)=>request('sync',{action,items}),notify,change:changed});
-  el('backup').onclick=()=>download('AI-Learning-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(book.backup()));
+  el('backup').onclick=()=>book.active()&&download('AI-Learning-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(book.backup()));
   wireTransfer();
   details();
   if(!account) return book;
+  const owner=encodeURIComponent(account.id)+':';
+  if(!session()?.startsWith(owner)) book.set(sessionKey,owner+crypto.randomUUID());
+  const stamp=session();
+  book.current=()=>session()===stamp;
   el('member-name').textContent=account.label;
   el('backup-title').textContent='合并与备份';
   el('load-backup').hidden=el('take-local').hidden=false;
@@ -234,21 +261,49 @@ async function boot(){
   el('sync-now').onclick=()=>book.expired?location.assign(login.href):book.sync();
   el('leave').onclick=async e=>{
     e.preventDefault();
-    if(book.busy) await book.busy;
-    if(!book.expired&&!await book.sync()){
-      if(!confirm('还有未同步内容。退出后将保留此账号的本机缓存，重新登录原账号才能继续。确认退出？')) return;
-    }else if(!book.expired) book.clearCache();
-    book.expired=true;
-    book.set('ai-signout',String(Date.now()));
-    location.assign(el('leave').href);
+    if(leaving||!book.active()) return;
+    leaving=true;
+    try{
+      if(book.busy) await book.busy;
+      const synced=await book.sync();
+      if(!book.active()) return;
+      const {dirty,conflicts,large}=book.pending();
+      const safe=synced&&!dirty.length&&!conflicts.length&&!large.length;
+      if(!safe){
+        const warning=book.limited?'浏览器存储受限，退出后可能丢失未同步内容。请先导出备份。仍要退出？':
+          '还有未同步内容。退出后将保留此账号的本机缓存，重新登录原账号才能继续。确认退出？';
+        if(!confirm(warning)||!book.active()) return;
+      }
+      book.expired=true;
+      book.set(sessionKey,'out:'+crypto.randomUUID());
+      if(safe) book.clearCache();
+      book.set('ai-signout',String(Date.now()));
+      document.documentElement.style.visibility='hidden';
+      location.replace(el('leave').href);
+    }finally{leaving=false;}
   };
-  const refresh=()=>{if(document.visibilityState==='visible') book.schedule(50);};
+  const refresh=()=>{if(document.visibilityState==='visible'&&book.active()) book.schedule(50);};
   setInterval(refresh,30000);
   window.addEventListener('online',refresh);
   window.addEventListener('focus',refresh);
+  let repaint;
   window.addEventListener('storage',e=>{
-    if(e.key==='ai-signout'||!e.key){book.expired=true;location.replace(host+base);return;}
-    if(e.key.startsWith(book.prefix)) changed(e.key.slice(book.prefix.length));
+    if(!e.key||e.key==='ai-signout'||e.key===sessionKey){
+      if(!e.key||session()!==stamp) book.stop();
+      return;
+    }
+    if(!book.active()||!e.key.startsWith(book.prefix)) return;
+    if(e.key.startsWith(book.prefix+draft)) changed(e.key.slice(book.prefix.length));
+    clearTimeout(repaint);
+    repaint=setTimeout(()=>{
+      if(!book.active()) return;
+      changed();
+      if(dialog.open) details();
+    },25);
+  });
+  window.addEventListener('pagehide',()=>{
+    document.documentElement.style.visibility='hidden';
+    book.flush();
   });
   window.addEventListener('pageshow',event=>{if(event.persisted) location.reload();});
   document.addEventListener('visibilitychange',()=>{
@@ -256,6 +311,7 @@ async function boot(){
     else refresh();
   });
   await book.sync();
+  if(!book.active()) return new Promise(()=>{});
   return book;
 }
 window.courseReady=boot();

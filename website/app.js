@@ -25,7 +25,7 @@ $('[data-theme]').onclick=switchTheme;
 for (const button of all('[data-open]')) button.onclick=()=>openDialog(button.dataset.open);
 for (const dialog of all('dialog')) {
   dialog.addEventListener('click',event=>{
-    if(event.target===dialog || event.target.closest('[data-close],a[href]')) dialog.close();
+    if(!event.defaultPrevented&&(event.target===dialog || event.target.closest('[data-close],a[href]'))) dialog.close();
   });
 }
 function openDialog(id) {

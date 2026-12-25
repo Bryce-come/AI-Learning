@@ -10,6 +10,15 @@ const validKey=k=>typeof k==='string'&&(k===reading||
   [draft,exercise].some(p=>k.startsWith(p)&&revisions.has(k.slice(p.length))));
 const validVersion=n=>Number.isSafeInteger(n)&&n>=0;
 const valueLimit=256*1024;
+const max=1024*1024;
+// The local Worker can stall the next login on a reused connection if a
+// rejected POST still has an unread body. Discard bounded uploads without
+// parsing them or consulting the database.
+async function rejectSession(request,status,error){
+  const size=Number(request.headers.get('content-length'));
+  if(request.body&&size>0&&size<=max) await request.arrayBuffer();
+  return json(status,{error});
+}
 function validValue(key,value){
   if(key.startsWith(draft)) return value===null||typeof value==='string'&&bytes(value)<=maxCodeBytes;
   if(!value||typeof value!=='object'||Array.isArray(value)||bytes(JSON.stringify(value))>valueLimit) return false;
@@ -24,7 +33,7 @@ const upsert=`INSERT INTO learning_records(owner,name,version,value)
     RETURNING name,version`;
 export async function handle(request,db,visitor){
   const url=new URL(request.url);
-  if(!visitor?.id) return json(401,{error:'sign_in'});
+  if(!visitor?.id) return rejectSession(request,401,'sign_in');
   if(request.headers.get('X-Course')!=='1'||request.headers.get('Sec-Fetch-Site')==='cross-site') return json(403,{error:'origin'});
   if(request.method==='GET'&&url.pathname==='/api/identity'){
     return json(200,{id:visitor.id,label:visitor.label});
@@ -33,8 +42,7 @@ export async function handle(request,db,visitor){
   if(request.headers.get('origin')!==url.origin||request.headers.get('content-type')!=='application/json') return json(403,{error:'origin'});
   // A previous tab may still be open after another person signs in.
   const owner=visitor.id;
-  if(request.headers.get('X-Learning-Account')!==owner) return json(409,{error:'changed_account'});
-  const max=1024*1024;
+  if(request.headers.get('X-Learning-Account')!==owner) return rejectSession(request,409,'changed_account');
   if(Number(request.headers.get('content-length'))>max) return json(413,{error:'size'});
   const raw=await request.text();
   if(bytes(raw)>max) return json(413,{error:'size'});

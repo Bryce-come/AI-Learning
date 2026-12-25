@@ -102,9 +102,20 @@ function run(){
     worker.postMessage({...job,code:current});
   }catch(e){fail(e.message);}
 }
+function showSave(state){
+  if(!notebook.account||notebook.expired||!view) return;
+  const row=notebook.entry('ai-code-'+id);
+  const saved=el('saved');
+  if(row.conflict) saved.textContent='请在账号中比较版本';
+  else if(row.dirty) saved.textContent=notebook.limited?'本机存储受限':
+    state==='offline'?'已存本机，联网后重试':state==='large'?'代码过大，仅存本机':'已存本机，待同步';
+  else saved.textContent=row.value==null?'原始代码':'已同步到云端';
+}
+window.addEventListener('ai-sync',e=>showSave(e.detail));
 function save(text){
   if(!restoring) notebook.edit(id,text===job.code?null:text);
   el('saved').textContent=notebook.limited?'浏览器未允许保存':text===job.code?'原始代码':'已保存到本机';
+  showSave();
   stale();
 }
 const guide=document.querySelector('.lab-guide');
@@ -188,11 +199,11 @@ async function init(){
   window.addEventListener('ai-notebook',e=>{
     if(e.detail&&e.detail!=='ai-code-'+id) return;
     const next=notebook.code(id)??job.code;
-    if(next===view.state.doc.toString()) return;
+    if(next===view.state.doc.toString()){showSave();return;}
     restoring=true;
     try{
       view.dispatch({changes:{from:0,to:view.state.doc.length,insert:next}});
-      el('saved').textContent='已载入同步代码';
+      showSave();
     }finally{restoring=false;}
   });
   trackLine();
