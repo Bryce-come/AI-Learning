@@ -36,7 +36,31 @@ def extra(part, run):
     """每个 run 都会重新执行本篇准备和指定题目，不继承前一题的变量。"""
     import numpy as np
 
-    if part == 3:
+    if part == 1:
+        scores = run(1)
+        parse = scores["parse_score"]
+        assert parse(0) == (0.0, "有效")
+        for value in (True, np.bool_(False), [60], "not-a-number"):
+            assert parse(value)[1] == "格式错误"
+        for value in ("nan", "inf", -0.01, 100.01):
+            assert parse(value)[1] == "越界"
+        assert scores["grade"](59.9999) == "F"
+        evaluate = run(14)["evaluate"]
+        prob = np.array([.8, .5, .2])
+        assert evaluate([1,0,1], prob, .5) == (0,1,1,1,11)
+        assert evaluate([1,0,1], prob, np.inf) == (1,0,2,0,20)
+    elif part == 2:
+        q = run(5)
+        assert q["retrieve"]("") == q["retrieve"](q["q"], 0) == []
+        assert len(q["retrieve"](q["q"], 100)) == 2
+        q = run(17)
+        wrong = q["backward"](True)
+        assert max(np.max(abs(a-b)) for a,b in zip(q["num"],wrong)) > 1e-5
+        mask = q["mask"]
+        q["X"][~np.broadcast_to(mask,q["X"].shape)] = 777
+        for a,b in zip(q["backward"](),q["num"]):
+            np.testing.assert_allclose(a, b, atol=1e-8)
+    elif part == 3:
         q = run(12)
         torch, decode = q["torch"], q["decode"]
         # 第一项已达到 p 时不应再多留一个。p=1 不应丢失非零尾项。
@@ -151,9 +175,49 @@ def check(part):
     for i in range(1,len(blocks)):
         run(i)
     print(f"part-{part:02}  {len(blocks)-1} 个实验独立执行通过",flush=True)
-    if part >= 3:
-        extra(part,run)
-        print(f"part-{part:02}  追加反例通过",flush=True)
+    extra(part,run)
+    print(f"part-{part:02}  追加反例通过",flush=True)
+
+
+def check_index():
+    """只用标准库检查离线阅读路径，不运行讲义或实验代码。"""
+    def read(path):
+        return (ROOT / path).read_text(encoding="utf-8-sig")
+
+    home, route, practice = map(read, ("README.md", "STUDY.md", "PRACTICE.md"))
+    pages = []
+    for part, count in enumerate(COUNTS, 1):
+        folder = Path(f"part-{part:02}")
+        doc = read(folder / "README.md")
+        assert f"](STUDY.md#part{part})" in home and f'<a name="part{part}"></a>' in route
+        for name in ("data/README.md", "requirements.txt", "exercises.ipynb"):
+            assert (ROOT / folder / name).is_file(), folder / name
+        notebook = json.loads(read(folder / "exercises.ipynb"))
+        text = "\n".join("".join(c["source"]) for c in notebook["cells"] if c["cell_type"]=="markdown")
+        for lab in range(1, count+1):
+            key = f"lab{lab:02}"
+            assert doc.count(f'<a name="{key}"></a>')==1 and f"](#{key})" in doc, (folder,key)
+        found = sorted((ROOT / folder / "lessons").glob("*.md"))
+        assert found, folder
+        for page in found:
+            n = len(pages)+1
+            short = f"lessons/{n:02}.md"
+            assert page == ROOT / folder / short, page
+            target = f"]({folder.as_posix()}/{short})"
+            assert all(target in s for s in (home,route,practice)), page
+            assert doc.count(f"]({short})")>=2 and text.count(f"]({short})")>=2, page
+            assert doc.count(f'<a name="ch{n:02}"></a>')==1, page
+            assert practice.count(f'<a name="q{n:02}"></a>')==1, page
+            body = read(page)
+            assert f"](../README.md#ch{n:02})" in body, page
+            assert f"](../../PRACTICE.md#q{n:02})" in body, page
+            pages.append((page,body))
+    assert len(pages)==27
+    for (a,source),(b,target) in zip(pages,pages[1:]):
+        for doc,here,there in [(source,a,b),(target,b,a)]:
+            rel = Path(os.path.relpath(there,here.parent)).as_posix()
+            assert f"]({rel})" in doc, (here,there)
+    print(f"{len(COUNTS)} 篇、{len(pages)} 章、{sum(COUNTS)} 个实验的目录与连续阅读路径通过")
 
 
 def check_lesson(chapter, verbose):
@@ -161,7 +225,7 @@ def check_lesson(chapter, verbose):
     assert len(matches) == 1, f"缺少或重复的讲义 {chapter}"
     doc = matches[0].read_text(encoding="utf-8-sig")
     blocks = re.findall(r"^```python\n(.*?)^```", doc, re.S | re.M)
-    assert len(blocks) == (2 if chapter in {10, 16} else 1)
+    assert len(blocks) == (2 if chapter in {2, 3, 6, 10, 16} else 1)
     for i, code in enumerate(blocks, 1):
         scope = {"__name__": "__main__"}
         with redirect_stdout(io.StringIO()) as output:
@@ -175,7 +239,58 @@ def check_lesson(chapter, verbose):
 def check_result(chapter, i, g):
     """从讲义以外的等式、边界输入或项目事实做第二次核对。"""
     import numpy as np
-    if chapter == 7:
+    if chapter == 1:
+        assert (len(g["base"]), len(g["expanded"]), len(g["clear"])) == (204,212,196)
+        ids = {6,90,97,192}
+        assert set(g["hold"].ID) == ids and ids.isdisjoint(g["clear"].ID)
+        raw = g["raw"]
+        repeat = g["audit"](raw.iloc[::-1])
+        assert set(repeat[3].ID) == ids
+        expect_value_error(g["audit"], raw.assign(ID=np.nan))
+    elif chapter == 2 and i == 1:
+        Z, beta = g["Z"], g["beta"]
+        residual = g["y"][g["tr"]] - g["base"] - Z @ beta
+        np.testing.assert_allclose(Z.T @ residual, g["alpha"] * beta, atol=1e-8)
+        assert abs(residual.mean()) < 1e-10
+        assert abs(np.abs(g["y"][g["te"]]-g["pred"]).mean() - .549348) < 1e-6
+    elif chapter == 2:
+        km, groups = g["km"], g["groups"]
+        np.testing.assert_array_equal(km[:,None]==km, groups[:,None]==groups)
+        assert sorted(np.bincount(groups)) == [9,15,16]
+        assert np.isclose(g["tree"][:,2] @ g["tree"][:,2]/2, (g["x"]**2).sum())
+    elif chapter == 3 and i == 1:
+        assert g["counts"] == [40,40,40,38,39]
+        names = g["table"].loc[g["pred"]!=g["y"],"学生ID"].tolist()
+        assert names == ["S021"]
+    elif chapter == 3:
+        gain = g["expected_gain"]
+        np.testing.assert_allclose(gain([0,2],0,1),[0,1])
+        assert np.isclose(gain(1.,1.,1.),1/np.sqrt(2*np.pi))
+        assert g["ei"].argmax() == 1
+        expect_value_error(gain,0,-1,1)
+        expect_value_error(gain,0,np.nan,1)
+    elif chapter == 4:
+        assert g["te"].tolist() == [2,8]
+        assert g["word"][0].tolist() == [0,0]
+        assert g["char"][0].tolist() == [23,0]
+        np.testing.assert_allclose(g["word"][1], [5/8,5/8])
+        np.testing.assert_allclose(g["char"][1], [.562169,5/8], atol=1e-6)
+    elif chapter == 5:
+        assert g["retained"] == [["我","和"],["苹果","香蕉","很"]]
+        assert g["pool"]([]) == (None,[])
+        assert g["retrieve"]([]) is None
+        np.testing.assert_allclose(g["pool"](["狗","猫"])[0], g["pool"](["猫","狗"])[0])
+        assert len(g["dbow"].dv) == 11
+    elif chapter == 6 and i == 1:
+        # 把整批拆开，平均两个单样本的梯度，另外验证补齐位没有贡献。
+        pieces = [g["gradients"](x[x!=0][None,:],t[None]) for x,t in zip(g["ids"],g["y"])]
+        for full,a,b in zip(g["normal"],*pieces):
+            g["torch"].testing.assert_close(full,(a+b)/2)
+        assert abs(g["analytic"].item()) > 1e-5
+    elif chapter == 6:
+        np.testing.assert_allclose(g["p"].detach().numpy(),[.99,-1.01],atol=1e-8)
+        assert np.isclose(g["clipped"].norm().item(), 1.)
+    elif chapter == 7:
         assert [(g["rows"][j] == 1).sum().item() for j in g["te"]] == [3, 2]
         assert set(g["vocab"].values()) == set(range(2,len(g["vocab"])+2))
     elif chapter == 8:
@@ -279,18 +394,25 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("请启用断言，不要使用优化模式")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--lessons",action="store_true",help="改为检查各章讲义，数字使用章号")
-    parser.add_argument("parts",nargs="*",type=int,help="默认篇号 3 至 8，讲义模式章号 7 至 27")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--index",action="store_true",help="检查全课目录和章节衔接，不运行示例")
+    modes.add_argument("--lessons",action="store_true",help="改为检查各章讲义，数字使用章号")
+    parser.add_argument("parts",nargs="*",type=int,help="默认篇号 1 至 8，讲义模式章号 1 至 27")
     args = parser.parse_args()
     os.chdir(ROOT)
+    if args.index:
+        if args.parts:
+            parser.error("--index 检查全课，无需篇章号")
+        check_index()
+        raise SystemExit(0)
     if args.lessons:
         os.environ.update(HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",USE_TF="0")
-        for n in args.parts or range(7,28):
-            if not 7<=n<=27:
-                parser.error("独立讲义章号应在 7 至 27 之间")
+        for n in args.parts or range(1,28):
+            if not 1<=n<=27:
+                parser.error("独立讲义章号应在 1 至 27 之间")
             check_lesson(n,verbose=bool(args.parts))
         raise SystemExit(0)
-    for n in args.parts or range(3,9):
+    for n in args.parts or range(1,9):
         if not 1<=n<=8:
             parser.error("篇号应在 1 至 8 之间")
         check(n)

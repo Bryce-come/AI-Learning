@@ -21,7 +21,7 @@
 
 </details>
 
-[讲义　分组统计与分母](part-01/README.md#arrays)
+[讲义　Python、NumPy、Pandas 与可视化](part-01/lessons/01.md) · [算例　分组统计与分母](part-01/README.md#arrays)
 
 <a name="q02"></a>
 
@@ -36,7 +36,7 @@
 
 </details>
 
-[讲义　鸢尾花与尺度](part-01/README.md#iris)
+[讲义　回归、分类与聚类如何选型](part-01/lessons/02.md) · [算例　鸢尾花与尺度](part-01/README.md#iris)
 
 <a name="q03"></a>
 
@@ -51,7 +51,7 @@
 
 </details>
 
-[讲义　告警阈值与成本](part-01/README.md#threshold)
+[讲义　特征工程、集成学习与评估陷阱](part-01/lessons/03.md) · [算例　告警阈值与成本](part-01/README.md#threshold)
 
 ## 第二篇　文本与神经网络
 
@@ -68,7 +68,7 @@
 
 </details>
 
-[讲义　词频与文档频率](part-02/README.md#tfidf)
+[讲义　中文预处理、词袋与 TF-IDF](part-02/lessons/04.md) · [算例　词频与文档频率](part-02/README.md#tfidf)
 
 <a name="q05"></a>
 
@@ -83,7 +83,7 @@
 
 </details>
 
-[讲义　句向量与问答](part-02/README.md#faq)
+[讲义　词向量与句向量](part-02/lessons/05.md) · [算例　句向量与问答](part-02/README.md#faq)
 
 <a name="q06"></a>
 
@@ -98,7 +98,7 @@
 
 </details>
 
-[讲义　梯度和参数更新](part-02/README.md#torch)
+[讲义　神经网络的前向、损失与反向传播](part-02/lessons/06.md) · [算例　梯度和参数更新](part-02/README.md#torch)
 
 ## 第三篇　序列与语言模型
 

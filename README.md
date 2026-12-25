@@ -1,6 +1,6 @@
 # AI 学习笔记
 
-**[从课程讲义开始读](STUDY.md)**　先看原理、推导和手算案例，再按问题查找项目代码与实验。第 01 至 06 章的讲义在前两篇正文中，第 07 至 27 章每章一份独立讲义。
+**[从课程讲义开始读](STUDY.md)**　先看原理、推导和手算案例，再按问题查找项目代码与实验。全课 27 章，每章有独立讲义、章末自测和对应实验。初学可从[第 01 章](part-01/lessons/01.md)顺序阅读。
 
 **[不用装环境，先试 27 道章末自测题](PRACTICE.md)**　每章一题，点开就能核对思路。可以从[为什么 IDF 没变](PRACTICE.md#q04)、[短回答怎样影响梯度](PRACTICE.md#q11)或[光伏评分先开方还是先平均](PRACTICE.md#q27)开始。
 
@@ -8,8 +8,8 @@
 
 | 各篇正文 | 实验手册 | 配套数据 |
 | --- | --- | --- |
-| [第一篇　机器学习基础与数据工程](part-01/README.md) | [16 个实验](part-01/exercises.ipynb) | [7 份练习表](part-01/data/README.md) |
-| [第二篇　文本表示与神经网络](part-02/README.md) | [19 个实验](part-02/exercises.ipynb) | [8 份练习表](part-02/data/README.md) |
+| [第一篇　机器学习基础与数据工程](part-01/README.md) · [分章讲义](STUDY.md#part1) | [16 个实验](part-01/exercises.ipynb) | [7 份练习表](part-01/data/README.md) |
+| [第二篇　文本表示与神经网络](part-02/README.md) · [分章讲义](STUDY.md#part2) | [19 个实验](part-02/exercises.ipynb) | [8 份练习表](part-02/data/README.md) |
 | [第三篇　序列建模、注意力与预训练语言模型](part-03/README.md) · [分章讲义](STUDY.md#part3) | [18 个实验](part-03/exercises.ipynb) | [4 份数据](part-03/data/README.md) |
 | [第四篇　大模型训练、参数高效微调与对齐](part-04/README.md) · [分章讲义](STUDY.md#part4) | [17 个实验](part-04/exercises.ipynb) | [3 份数据](part-04/data/README.md) |
 | [第五篇　提示工程、检索增强与可信评测](part-05/README.md) · [分章讲义](STUDY.md#part5) | [14 个实验](part-05/exercises.ipynb) | [5 份数据](part-05/data/README.md) |
@@ -17,15 +17,15 @@
 | [第七篇　模型优化、推理一致性与服务部署](part-07/README.md) · [分章讲义](STUDY.md#part7) | [13 个实验](part-07/exercises.ipynb) | [2 份数据](part-07/data/README.md) |
 | [第八篇　综合项目复盘与结课验收](part-08/README.md) · [分章讲义](STUDY.md#part8) | [17 个实验](part-08/exercises.ipynb) | [7 份数据](part-08/data/README.md) |
 
-## 第一篇　从一张表到可信的模型
+## 第一篇　机器学习基础与数据工程
 
 把所有样本都判成负类，为什么还有 94% 的准确率？给模型换个计量单位，为什么 45 朵花里有 12 朵会改判？从这两个问题出发，可以直接跳到对应实验，也可以按章阅读。
 
-| 章节 | 关键问题 | 案例与实验 |
+| 章节 | 关键问题 | 实验入口 |
 | --- | --- | --- |
-| [01　Python、NumPy、Pandas 与可视化](part-01/README.md#ch01) | 一行代表谁，缺失和异常如何影响分母 | 01–05　成绩录入、数组广播、分组统计、员工表清洗、图表 |
-| [02　回归、分类与聚类](part-01/README.md#ch02) | 模型在优化什么，哪些结果会随单位改变 | 06–10　最小二乘、房价诊断、近邻投票、鸢尾花、商场分群 |
-| [03　特征工程、集成学习与评估](part-01/README.md#ch03) | 训练有没有提前看到答案，阈值应该定在哪 | 11–16　折内特征选择、过拟合、树模型、告警成本、时间窗口 |
+| [01　Python、NumPy、Pandas 与可视化](part-01/lessons/01.md) | 为何 204 行拼回去变成了 212 行？均值和方差各用什么分母？ | [01–05　成绩表的两个分母](part-01/README.md#lab01) |
+| [02　回归、分类与聚类如何选型](part-01/lessons/02.md) | 换单位会改变系数排序吗？两种聚类怎样比较？ | [06–10　三套房的最小二乘](part-01/README.md#lab06) |
+| [03　特征工程、集成学习与评估陷阱](part-01/lessons/03.md) | 先挑最高分再报告它，会高估多少？如何隔离调参和评估？ | [11–16　训练折内搜索](part-01/README.md#lab11) |
 
 ### 按问题查找
 
@@ -37,15 +37,15 @@
 - [为什么要复核 1,695 条告警，才能找出 89 个正例？](part-01/README.md#projects)
 - [光伏预测中的上一行一定是 15 分钟前吗？](part-01/README.md#time)
 
-## 第二篇　从原始文本到向量与梯度
+## 第二篇　文本表示与神经网络
 
 “我喜欢这部电影”和“我不喜欢这部电影”只差一个字。这个字可能在分词、建词表、池化的不同环节失去作用。沿着一条输入查下去，再用手算、数值差分和自动求导核对权重更新。
 
-| 章节 | 关键问题 | 案例与实验 |
+| 章节 | 关键问题 | 实验入口 |
 | --- | --- | --- |
-| [04　中文预处理、词袋与 TF-IDF](part-02/README.md#ch04) | 哪些词被保留下来，哪些内容最终没有进入模型 | 01–05　中文分词、词权重、垃圾邮件、影评分类、手写检索 |
-| [05　词向量与句向量](part-02/README.md#ch05) | 两个句子余弦很高，能否直接匹配答案 | 06–12　Word2Vec、GloVe、FastText、问答与文本分析 |
-| [06　前向、损失与反向传播](part-02/README.md#ch06) | 如何分清损失变化、正确更新和泛化能力 | 13–19　激活、XOR、卷积池化、手写 RNN 与 PyTorch 核验 |
+| [04　中文预处理、词袋与 TF-IDF](part-02/lessons/04.md) | 邮件命中 23 个字符片段，垃圾分数为何反而下降？ | [01–05　分词与被过滤的否定词](part-02/README.md#lab01) |
+| [05　词向量与句向量](part-02/lessons/05.md) | 模型认出了小猫和小狗，还是只看见了“我”和“和”？ | [06–12　查表、窗口和负采样更新](part-02/README.md#lab06) |
+| [06　神经网络的前向、损失与反向传播](part-02/lessons/06.md) | 把同一批短评复制一遍，损失与梯度该怎样变化？ | [13–19　激活值与局部梯度](part-02/README.md#lab13) |
 
 ### 按问题查找
 
@@ -124,6 +124,15 @@
 - [手写 KNN](part-08/README.md#lab16) 与 [TF-IDF](part-08/README.md#lab17) 都给出了测试输入、异常分支和参考答案。
 - [四组口试与项目评分表](part-08/README.md#exam)可用于自测，也可直接用于授课。
 - [第七篇示例服务](part-07/service.py)随附 [Dockerfile](part-07/Dockerfile)。服务默认只在本机返回演示响应。
+
+## 下载后怎样找到资料
+
+| 想做什么 | 八篇共用的目录约定 |
+| --- | --- |
+| 读讲义 | 每篇的 `lessons/` 按全课章号命名。比如[第 06 章](part-02/lessons/06.md)可以直接翻到[第 07 章](part-03/lessons/07.md) |
+| 对照实验 | 每篇的 `README.md` 讲解案例和预期结果，`exercises.ipynb` 用于逐题运行。每篇的实验编号从 01 重新开始 |
+| 核对输入和环境 | `data/README.md` 说明数据口径，`images/` 保存配图，`requirements.txt` 列出本篇实验依赖。各章讲义示例统一使用[根目录依赖](requirements-lessons.txt) |
+| 检查下载是否完整 | 运行 `python review.py --index` 检查核心目录和章节衔接。详见[复核记录](REVIEW.md) |
 
 <a name="run"></a>
 
