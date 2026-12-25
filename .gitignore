@@ -11,3 +11,4 @@ Thumbs.db
 website/node_modules/
 website/dist/
 website/.preview/
+website/.runtime/

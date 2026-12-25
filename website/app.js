@@ -233,7 +233,9 @@ function zoom(factor){
   $('[data-less]').disabled=scale<=1;
   $('[data-more]').disabled=scale>=6;
 }
-for(const b of all('.figure')) b.onclick=()=>{
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.figure');
+  if(!b) return;
   const src=$('img',b);
   image.src=src.src;
   image.alt=src.alt;
@@ -241,7 +243,7 @@ for(const b of all('.figure')) b.onclick=()=>{
   viewer.showModal();
   zoom(innerWidth<650?2:1);
   image.parentElement.scrollTo(0,0);
-};
+});
 $('[data-more]').onclick=()=>zoom(scale*1.5);
 $('[data-less]').onclick=()=>zoom(scale/1.5);
 image.onclick=()=>zoom(scale>1?1:2);

@@ -10,14 +10,27 @@
     "build": "node build.mjs",
     "test": "node verify.mjs",
     "preview": "node preview.mjs",
-    "test:browser": "node browser.mjs"
+    "test:browser": "node browser.mjs",
+    "test:labs": "node labtest.mjs",
+    "test:editor": "node editortest.mjs"
   },
   "dependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-python": "6.2.1",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/theme-one-dark": "6.1.3",
+    "@codemirror/view": "6.44.5",
+    "@lezer/highlight": "1.2.5",
+    "codemirror": "6.0.2",
+    "esbuild": "0.28.2",
     "highlight.js": "11.13.0",
     "katex": "0.19.2",
     "lucide": "1.96.0",
     "markdown-it": "15.2.1",
-    "parse5": "8.1.1"
+    "onnxruntime-web": "1.22.0",
+    "parse5": "8.1.1",
+    "pyodide": "0.29.3"
   },
   "devDependencies": {
     "playwright": "1.61.0"

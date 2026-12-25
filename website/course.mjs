@@ -86,11 +86,13 @@ md.block.ruler.before('fence','equation',(state,start,end,silent)=>{
 const math=(tex,displayMode)=>katex.renderToString(tex,{displayMode,throwOnError:true,strict:'ignore',trust:false});
 md.renderer.rules.formula=(tokens,i)=>math(tokens[i].content,false);
 md.renderer.rules.equation=(tokens,i)=>`<div class="equation" tabindex="0">${math(tokens[i].content,true)}</div>\n`;
-md.renderer.rules.fence=(tokens,i)=>{
+md.renderer.rules.fence=(tokens,i,options,env)=>{
   const {content,info}=tokens[i];
   const lang=info.trim();
   const code=hljs.getLanguage(lang)?hljs.highlight(content,{language:lang}).value:esc(content);
-  return `<div class="program"><div class="program-head">${esc(lang||'代码')}<button type="button" data-wrap aria-pressed="false">${icon('WrapText',16)}<span>自动换行</span></button><button type="button" data-copy>${icon('Copy',15)}<span>复制</span></button></div><pre tabindex="0"><code>${code}</code></pre></div>\n`;
+  const j=lang==='python' && env.page.kind==='实验手册' ? (env.program=(env.program??-1)+1) : 0;
+  const run=j>0?`<a class="run-link" href="${base}run/${pad(env.page.part)}/${pad(j)}/">${icon('Play',14)}在线运行</a>`:'';
+  return `<div class="program"><div class="program-head">${run}${esc(lang||'代码')}<button type="button" data-wrap aria-pressed="false">${icon('WrapText',16)}<span>自动换行</span></button><button type="button" data-copy>${icon('Copy',15)}<span>复制</span></button></div><pre tabindex="0"><code>${code}</code></pre></div>\n`;
 };
 
 const tidy = s=>s.replace(/\s+/g,' ').trim();

@@ -1,3 +1,7 @@
+import {jobs} from './labs.mjs';
+import {playground} from './playground.mjs';
+import {buildSync} from 'esbuild';
+import {runtime} from './runtime.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -14,7 +18,7 @@ function copy(from,to) {
   fs.mkdirSync(path.dirname(out+to),{recursive:true});
   fs.copyFileSync(from,out+to);
 }
-const uiVersion = createHash('sha256').update(fs.readFileSync('app.js')).update(fs.readFileSync('style.css')).digest('hex').slice(0,10);
+const uiVersion = createHash('sha256').update(fs.readFileSync('editor.js')).update(fs.readFileSync('worker.mjs')).update(fs.readFileSync('app.js')).update(fs.readFileSync('style.css')).digest('hex').slice(0,10);
 for(const file of ['style.css','app.js']) copy(file,'assets/'+file);
 write('assets/mark.svg',mark);
 write('assets/cover.svg',cover());
@@ -29,7 +33,7 @@ const downloads=github+'/archive/refs/heads/main.zip';
 const link=(url,label,cls='')=>`<a href="${base+url}" class="${cls}">${label}</a>`;
 const button=(data,name,label,cls='')=>`<button type="button" ${data} class="icon-btn ${cls}" title="${label}" aria-label="${label}">${icon(name)}</button>`;
 const iconLink=(url,name,text,cls='')=>link(url,icon(name,17)+esc(text),cls);
-const active=(route,target)=>route===target || (!target && /^(lesson|start)\//.test(route)) || (target==='labs/' && /^(data|labs)\//.test(route));
+const active=(route,target)=>route===target || (!target && /^(lesson|start)\//.test(route)) || (target==='labs/' && /^(data|labs|run)\//.test(route));
 const navlinks=route=>nav.map(([url,t])=>`<a href="${base+url}"${active(route,url)?' aria-current="page"':''}>${t}</a>`).join('');
 const repoIcon=`<svg class="ico" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.17c-3.21.7-3.88-1.36-3.88-1.36-.53-1.32-1.28-1.67-1.28-1.67-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.02 1.76 2.69 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.77.12 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.26 5.7.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"/></svg>`;
 const repoButton=`<a href="${github}" aria-label="GitHub 课程仓库" title="GitHub 课程仓库" class="icon-btn repo">${repoIcon}</a>`;
@@ -120,12 +124,13 @@ function home() {
 }
 function labs() {
   return `<main id="main" class="wrap lab-index"><h1>实验手册</h1>
-    <p>共 ${labCount} 个实验。在线读代码，下载对应的 Notebook 和数据，按顺序复做。</p>
-    <div class="lab-tools">${iconLink('resources/#run','Terminal','运行说明','secondary')}<a href="${downloads}" class="primary">${icon('Download',18)}下载完整课程</a></div>
-    ${parts.map(({i,label,title,lab,data,folder,count})=>`<section class="lab-row tone${i}">
+    <p>共 ${labCount} 个实验。选择题目即可编辑并运行 Python，配套数据自动加载，无需安装环境。</p>
+    <div class="lab-tools">${iconLink('run/01/01/','Play','运行第一个实验','primary')}<a href="${downloads}" class="secondary">${icon('Download',18)}下载完整课程</a></div>
+    ${parts.map(({i,label,title,lab,data,folder,count})=>`<section id="part${pad(i)}"><div class="lab-row tone${i}">
     <span class="tile">${emblem(i)}</span>
     <div><small>${label}　${count} 个实验</small><h2>${link(lab.route+'#labs',esc(title))}</h2></div>
-    <div class="lab-actions">${iconLink(lab.route+'#labs','FlaskConical','查看实验') }${iconLink(data.route,'Database','数据')}<a href="${base}files/${folder}/exercises.ipynb" download>${icon('Download',16)}Notebook</a></div></section>`).join('')}
+    <div class="lab-actions">${iconLink(lab.route+'#labs','FlaskConical','查看实验') }${iconLink(data.route,'Database','数据')}<a href="${base}files/${folder}/exercises.ipynb" download>${icon('Download',16)}Notebook</a></div></div>
+    <details class="job-list" ${i===1?'open':''}><summary>${icon('Play',15)}在线实验目录 ${icon('ChevronDown',15)}</summary><div>${jobs.filter(j=>j.folder===folder).map(j=>link('run/'+j.id+'/',`<span>${j.id.slice(-2)}</span>${esc(j.title)}${icon('ChevronRight',15)}`)).join('')}</div></details></section>`).join('')}
     </main>`;
 }
 function reader(p) {
@@ -164,6 +169,12 @@ write('index.html',frame({route:''},home()));
 write('labs/index.html',frame({route:'labs/',title:'实验手册'},labs()));
 for(const p of pages.values()) write(p.route+'index.html',reader(p));
 for(const file of files) copy('../'+file,'files/'+file);
+runtime(out,copy,write);
+buildSync({entryPoints:['editor.js'],bundle:true,minify:true,format:'esm',outfile:out+'assets/editor.js'});
+for(const [index,job] of jobs.entries()){
+  const route='run/'+job.id+'/';
+  write(route+'index.html',frame({route,title:job.title,part:+job.id.slice(0,2)},playground(job,index,uiVersion)));
+}
 write('search.json',JSON.stringify(search));
 write('404.html',frame({route:'404.html',title:'页面未找到'},`<main id="main" class="wrap lab-index"><h1>没有找到这个页面</h1><p>可以在顶部搜索章节名称，或从课程目录重新进入。</p>${link('','回到课程目录','primary')}</main>`));
 write('sitemap.xml',`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['','labs/',...Array.from(pages.values(),p=>p.route)].map(s=>`<url><loc>${site+s}</loc></url>`).join('')}</urlset>`);

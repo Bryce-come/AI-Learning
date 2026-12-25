@@ -1,0 +1,109 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {preview} from './preview.mjs';
+import {base} from './course.mjs';
+import {jobs} from './labs.mjs';
+const server=process.env.SITE_URL?null:await preview();
+const url=process.env.SITE_URL||'http://127.0.0.1:'+server.address().port+base;
+const browser=await chromium.launch();
+const errors=[];
+async function tab(width,phone=false){
+  const p=await browser.newPage({viewport:{width,height:820},isMobile:phone,hasTouch:phone,locale:'zh-CN'});
+  p.setDefaultTimeout(25000);
+  p.on('pageerror',e=>errors.push(e.message));
+  p.on('response',r=>{if(r.status()>=400) errors.push(r.status()+' '+r.url());});
+  p.on('request',r=>{
+    if(!r.url().startsWith(url)&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:')) errors.push(r.url());
+  });
+  return p;
+}
+async function ready(p){
+  await p.waitForSelector('#run:enabled');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'页面溢出 '+p.url());
+}
+async function complete(p,expected='运行完成'){
+  await p.waitForFunction(()=>['运行完成','运行失败','已停止'].includes(document.getElementById('status').textContent),null,{timeout:190000});
+  const actual=await p.textContent('#status');
+  assert.equal(actual,expected,actual+' '+(await p.textContent('#output')).slice(-400));
+}
+async function change(p,code){
+  await p.click('.cm-content');
+  await p.keyboard.press('Control+a');
+  await p.keyboard.insertText(code);
+}
+try{
+  const p=await tab(1340);
+  await p.goto(url+'labs/01/#lab01');
+  await p.locator('.run-link').first().click();
+  await ready(p);
+  assert(p.url().endsWith('/run/01/01/'));
+  await p.click('#run');
+  await complete(p);
+  assert.match(await p.textContent('#output'),/6 4 57\.5/);
+  await change(p,'print(pd.read_csv(DATA/"iris.csv").shape, 17*19)');
+  await p.keyboard.press('Control+Enter');
+  await complete(p);
+  assert.match(await p.textContent('#output'),/150, \d+\) 323/);
+  await p.reload();
+  await ready(p);
+  assert.match(await p.textContent('.cm-content'),/17\*19/);
+  await change(p,'print("测试")\n1/0');
+  await p.click('#run');
+  await complete(p,'运行失败');
+  assert.match(await p.textContent('#output'),/ZeroDivisionError/);
+  await change(p,'print("已恢复")');
+  await p.click('#run');
+  await complete(p);
+  assert.match(await p.textContent('#output'),/已恢复/);
+  await change(p,'while True:\n    pass');
+  await p.click('#run');
+  await p.waitForSelector('#status:text("正在执行代码")');
+  await p.click('#stop');
+  await complete(p,'已停止');
+  p.once('dialog',d=>d.accept());
+  await p.click('#reset');
+  assert.match(await p.textContent('.cm-content'),/parse_score/);
+  await p.click('#clear');
+  assert.equal(await p.textContent('#output'),'');
+  await p.click('[data-theme]');
+  await p.click('[data-open="site-search"]');
+  await p.fill('#query','LoRA');
+  await p.waitForSelector('#site-search .results a');
+  await p.keyboard.press('Escape');
+  await p.close();
+  console.log('讲义跳转、编辑、数据、快捷键、保存、异常恢复、停止、重置和搜索通过');
+  const phone=await tab(390,true);
+  await phone.goto(url+'labs/');
+  await phone.locator('.job-list a').nth(4).tap();
+  await ready(phone);
+  await phone.tap('#run');
+  await complete(phone);
+  await phone.waitForSelector('#output img');
+  await phone.tap('#output .figure');
+  await phone.waitForSelector('#viewer[open]');
+  await phone.tap('#viewer [data-close]');
+  await phone.tap('.lab-bottom summary:first-of-type >> nth=0');
+  await phone.waitForSelector('.file-links a[download]');
+  for(const width of [320,768,1024]){
+    await phone.setViewportSize({width,height:800});
+    for(const id of ['01/04','03/03','07/12','08/04']){
+      await phone.goto(url+'run/'+id+'/');
+      await ready(phone);
+    }
+  }
+  await phone.close();
+  if(!process.env.SITE_URL){
+    const narrow=await tab(320,true);
+    for(const j of jobs){
+      await narrow.goto(url+'run/'+j.id+'/');
+      await ready(narrow);
+      assert.equal(await narrow.locator('#output img').count(),0);
+    }
+    await narrow.close();
+  }
+  assert.deepEqual(errors,[]);
+  console.log('实验目录、触屏、运行图表、放大、配套文件和窄屏布局通过');
+}finally{
+  await browser.close();
+  server?.close();
+}

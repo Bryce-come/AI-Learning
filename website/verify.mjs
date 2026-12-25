@@ -1,3 +1,4 @@
+import {jobs} from './labs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -21,7 +22,7 @@ assert.equal(parts.reduce((n,p)=>n+p.count,0),132);
 assert.equal(docs.size,48);
 assert.equal(pages.size,docs.size);
 assert.equal(new Set(index.map(r=>r.url)).size,index.length,'搜索结果地址重复');
-for (const route of ['', 'labs/', ...docs.keys(), '404.html']) {
+for (const route of ['', 'labs/', ...docs.keys(), ...jobs.map(j=>'run/'+j.id+'/'), '404.html']) {
   const html=read(route+(route.endsWith('html')?'':'index.html'));
   assert(!/C:\\Users|E:\\培训|file:\/\/|localhost:\d+\/AI-Learning|class="katex-error"/i.test(html),route);
   const nodes=tree(parse(html)).filter(t=>t.tagName);
@@ -38,8 +39,22 @@ for (const route of ['', 'labs/', ...docs.keys(), '404.html']) {
   }
   if(route==='') assert.equal(classes('unit').length,27);
   if(route==='practice/') assert.equal(classes('answer').length,27);
+  if(route==='labs/') assert.equal(classes('job-list').flatMap(el=>tree(el).filter(e=>e.tagName==='a')).length,132);
+  if(route.startsWith('run/')){
+    const id=route.slice(4,-1);
+    const job=jobs.find(j=>j.id===id);
+    assert.deepEqual(JSON.parse(read('jobs/'+id+'.json')),job);
+    assert.equal(txt(nodes.find(el=>attr(el,'id')==='editor')),job.code);
+    for(const name of job.data) assert(fs.existsSync(dir+'files/'+job.folder+'/data/'+name),id+' '+name);
+    assert(tags('a').some(el=>attr(el,'href')?.endsWith('/'+job.folder+'.ipynb#scrollTo=lab'+id.slice(-2))));
+    assert(ids.includes('output') && ids.includes('run') && ids.includes('stop'),route);
+  }
   if(!docs.has(route)) continue;
   const p=docs.get(route);
+  if(p.kind==='实验手册'){
+    const links=classes('run-link').map(el=>attr(el,'href'));
+    assert.deepEqual(links,jobs.filter(j=>j.folder==='part-'+pad(p.part)).map(j=>base+'run/'+j.id+'/'));
+  }
   const snippets=Array.from(p.text.matchAll(/^```\w*\n(.*?)^```/gms),m=>m[1]);
   assert.deepEqual(tags('pre').map(txt),snippets,route+' 代码有变化');
   programs+=snippets.length;
@@ -71,6 +86,10 @@ for (const item of index) refs.push(['',base+item.url]);
 for (const [,file] of read('assets/katex.css').matchAll(/url\(([^)]+)\)/g)) refs.push(['',base+'assets/'+file]);
 for (const [route,ref] of refs) {
   const url=new URL(ref,'https://bryce-come.github.io'+base+route);
+  if(url.host==='colab.research.google.com'){
+    assert(ref.startsWith('https://colab.research.google.com/github/Bryce-come/AI-Learning/blob/main/website/colab/'),ref);
+    continue;
+  }
   if(url.host==='github.com') {
     assert(url.href.startsWith('https://github.com/Bryce-come/AI-Learning'),ref);
     continue;
@@ -80,4 +99,4 @@ for (const [route,ref] of refs) {
   assert(fs.statSync(path.join(dir,file)+(file.endsWith('/')||file===''?'index.html':'')).isFile(),route+' → '+ref);
   if(url.hash) assert(anchors.get(file)?.has(decodeURIComponent(url.hash.slice(1))),route+' → '+ref);
 }
-console.log(`校验通过　${docs.size} 份文档，${programs} 段代码，${formulas} 处公式，${images} 处图示，${index.length} 条索引，${refs.length} 个引用（含重复导航）`);
+console.log(`校验通过　${docs.size} 份文档，${jobs.length} 个运行页，${programs} 段代码，${formulas} 处公式，${images} 处图示，${index.length} 条索引，${refs.length} 个引用（含重复导航）`);

@@ -14,7 +14,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: website
@@ -27,6 +27,8 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm ci --ignore-scripts
+      - run: python3 prepare.py
+      - run: node colab.mjs --check
       - run: npm run build
       - name: Check course content, search entries and links
         run: npm test
@@ -34,6 +36,10 @@ jobs:
         run: |
           npx playwright install --with-deps --only-shell chromium
           npm run test:browser
+      - name: Exercise the editor and all 132 Python programs in Chromium
+        run: |
+          npm run test:editor
+          npm run test:labs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: website/dist/AI-Learning

@@ -3,7 +3,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.svg':'image/svg+xml','.js':'text/javascript; charset=utf-8','.png':'image/png','.woff2':'font/woff2','.json':'application/json'};
+const mime={'.mjs':'text/javascript','.wasm':'application/wasm','.html':'text/html; charset=utf-8','.css':'text/css','.svg':'image/svg+xml','.js':'text/javascript; charset=utf-8','.png':'image/png','.woff2':'font/woff2','.json':'application/json'};
 const root=path.resolve('dist');
 export function preview(port=0) {
   return new Promise((resolve,reject)=>{
