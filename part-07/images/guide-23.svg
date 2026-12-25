@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 418" width="960" height="418" role="img" aria-labelledby="t d">
+<title id="t">作业网络与折叠示例，验收的输出不同</title>
+<desc id="d">课程作业最终每个样本十个类别。独立折叠示例比较四通道特征图。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="416" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">23</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">作业网络与折叠示例，验收的输出不同</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="37" y="110" font-size="21" font-weight="700" fill="#295A99" text-anchor="start">课堂分类作业</text>
+<rect x="36" y="126" width="187.5" height="74" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="129.75" y="170.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">3 × 32 × 32</text>
+<rect x="269.5" y="126" width="187.5" height="74" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="363.25" y="170.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">两次卷积</text>
+<path d="M232.5 163 L259.5 163" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M259.5 163 L250.974755 168.226872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M259.5 163 L250.974755 157.773128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="503" y="126" width="187.5" height="74" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="596.75" y="154.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">32 × 4 × 4</text>
+<text x="596.75" y="186.26" font-size="20" font-weight="500" fill="#295A99" text-anchor="middle">池化后</text>
+<path d="M466 163 L493 163" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M493 163 L484.474755 168.226872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M493 163 L484.474755 157.773128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="736.5" y="126" width="187.5" height="74" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="830.25" y="170.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">10 个得分</text>
+<path d="M699.5 163 L726.5 163" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M726.5 163 L717.974755 168.226872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M726.5 163 L717.974755 157.773128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="37" y="241" font-size="21" font-weight="700" fill="#67508E" text-anchor="start">本章折叠示例</text>
+<rect x="36" y="257" width="187.5" height="74" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="129.75" y="300.6" font-size="20" font-weight="700" fill="#203750" text-anchor="middle">3 × 8 × 8</text>
+<rect x="269.5" y="257" width="187.5" height="74" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="363.25" y="300.6" font-size="20" font-weight="700" fill="#67508E" text-anchor="middle">卷积 + 归一化</text>
+<path d="M232.5 294 L259.5 294" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M259.5 294 L250.974755 299.226872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M259.5 294 L250.974755 288.773128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="503" y="257" width="187.5" height="74" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="596.75" y="300.6" font-size="20" font-weight="700" fill="#67508E" text-anchor="middle">与融合卷积比</text>
+<path d="M466 294 L493 294" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M493 294 L484.474755 299.226872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M493 294 L484.474755 288.773128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="736.5" y="257" width="187.5" height="74" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="830.25" y="300.6" font-size="20" font-weight="700" fill="#056757" text-anchor="middle">4 × 8 × 8</text>
+<path d="M699.5 294 L726.5 294" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M726.5 294 L717.974755 299.226872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M726.5 294 L717.974755 288.773128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="356" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="387" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">这里省略批量轴。前者查分类结果，后者逐个比较特征图元素。</text>
+</g>
+</svg>

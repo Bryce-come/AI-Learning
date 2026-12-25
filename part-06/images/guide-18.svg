@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" role="img" aria-labelledby="t d">
+<title id="t">图找文，文找图，两个方向各算一次</title>
+<desc id="d">示例分数矩阵按行取最大值时两张图都命中，按列取最大值时只有第一列命中。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="408" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">18</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">图找文，文找图，两个方向各算一次</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="295" y="110" font-size="22" font-weight="650" fill="#203750" text-anchor="middle">文 1</text>
+<text x="135" y="158" font-size="22" font-weight="650" fill="#203750" text-anchor="middle">图 1</text>
+<text x="469" y="110" font-size="22" font-weight="650" fill="#203750" text-anchor="middle">文 2</text>
+<text x="135" y="221" font-size="22" font-weight="650" fill="#203750" text-anchor="middle">图 2</text>
+<rect x="212" y="125" width="166" height="56" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="295" y="160.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">0.9</text>
+<rect x="386" y="125" width="166" height="56" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="469" y="160.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">0.8</text>
+<rect x="212" y="188" width="166" height="56" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="295" y="223.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">0.1</text>
+<rect x="386" y="188" width="166" height="56" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="469" y="223.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">0.7</text>
+<path d="M560 153 L607 153" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M607 153 L598.474755 158.226872" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M607 153 L598.474755 147.773128" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="640" y="160" font-size="20" font-weight="600" fill="#295A99" text-anchor="start">选文 1，命中</text>
+<path d="M295 250 L295 275" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M295 275 L289.773128 266.474755" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M295 275 L300.226872 266.474755" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="212" y="285" width="166" height="43" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="295" y="313.1" font-size="20" font-weight="700" fill="#056757" text-anchor="middle">选图 1，对</text>
+<path d="M560 216 L607 216" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M607 216 L598.474755 221.226872" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M607 216 L598.474755 210.773128" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="640" y="223" font-size="20" font-weight="600" fill="#295A99" text-anchor="start">选文 2，命中</text>
+<path d="M469 250 L469 275" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M469 275 L463.773128 266.474755" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M469 275 L474.226872 266.474755" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="386" y="285" width="166" height="43" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="469" y="313.1" font-size="20" font-weight="700" fill="#9B401E" text-anchor="middle">选图 1，错</text>
+<text x="637" y="314" font-size="20" font-weight="600" fill="#67508E" text-anchor="start">按列比较两张图</text>
+<rect x="24" y="348" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="379" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">绿色对角线是正确配对。逐行命中 2 / 2，逐列命中 1 / 2。</text>
+</g>
+</svg>

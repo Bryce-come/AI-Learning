@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 396" width="960" height="396" role="img" aria-labelledby="t d">
+<title id="t">步长多一格，就会漏掉边界上的证据</title>
+<desc id="d">长度四的证据在位置五至八。宽度八，起点六会漏掉位置五，起点五则完整覆盖。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="394" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">15</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">步长多一格，就会漏掉边界上的证据</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="175" y="123" font-size="21" font-weight="600" fill="#203750" text-anchor="end">字符下标</text>
+<rect x="195" y="92" width="53.153846" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="221.576923" y="123.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">0</text>
+<rect x="251.153846" y="92" width="53.153846" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="277.730769" y="123.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">1</text>
+<rect x="307.307692" y="92" width="53.153846" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="333.884615" y="123.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">2</text>
+<rect x="363.461538" y="92" width="53.153846" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="390.038462" y="123.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">3</text>
+<rect x="419.615385" y="92" width="53.153846" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="446.192308" y="123.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">4</text>
+<rect x="475.769231" y="92" width="53.153846" height="48" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="502.346154" y="123.26" font-size="22" font-weight="700" fill="#67508E" text-anchor="middle">5</text>
+<rect x="531.923077" y="92" width="53.153846" height="48" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="558.5" y="123.26" font-size="22" font-weight="700" fill="#67508E" text-anchor="middle">6</text>
+<rect x="588.076923" y="92" width="53.153846" height="48" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="614.653846" y="123.26" font-size="22" font-weight="700" fill="#67508E" text-anchor="middle">7</text>
+<rect x="644.230769" y="92" width="53.153846" height="48" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="670.807692" y="123.26" font-size="22" font-weight="700" fill="#67508E" text-anchor="middle">8</text>
+<rect x="700.384615" y="92" width="53.153846" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="726.961538" y="123.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">9</text>
+<rect x="756.538462" y="92" width="53.153846" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="783.115385" y="123.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">10</text>
+<rect x="812.692308" y="92" width="53.153846" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="839.269231" y="123.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">11</text>
+<rect x="868.846154" y="92" width="53.153846" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="895.423077" y="123.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">12</text>
+<text x="175" y="180" font-size="21" font-weight="600" fill="#203750" text-anchor="end">第一个窗口</text>
+<rect x="195" y="149" width="53.153846" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="221.576923" y="180.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">0</text>
+<rect x="251.153846" y="149" width="53.153846" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="277.730769" y="180.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">1</text>
+<rect x="307.307692" y="149" width="53.153846" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="333.884615" y="180.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">2</text>
+<rect x="363.461538" y="149" width="53.153846" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="390.038462" y="180.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">3</text>
+<rect x="419.615385" y="149" width="53.153846" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="446.192308" y="180.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">4</text>
+<rect x="475.769231" y="149" width="53.153846" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="502.346154" y="180.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">5</text>
+<rect x="531.923077" y="149" width="53.153846" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="558.5" y="180.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">6</text>
+<rect x="588.076923" y="149" width="53.153846" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="614.653846" y="180.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">7</text>
+<text x="175" y="237" font-size="21" font-weight="600" fill="#203750" text-anchor="end">下块从 6 起</text>
+<rect x="475.769231" y="206" width="53.153846" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="502.346154" y="237.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">漏</text>
+<rect x="531.923077" y="206" width="53.153846" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="558.5" y="237.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">6</text>
+<rect x="588.076923" y="206" width="53.153846" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="614.653846" y="237.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">7</text>
+<rect x="644.230769" y="206" width="53.153846" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="670.807692" y="237.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">8</text>
+<rect x="700.384615" y="206" width="53.153846" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="726.961538" y="237.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">9</text>
+<rect x="756.538462" y="206" width="53.153846" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="783.115385" y="237.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">10</text>
+<rect x="812.692308" y="206" width="53.153846" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="839.269231" y="237.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">11</text>
+<rect x="868.846154" y="206" width="53.153846" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="895.423077" y="237.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">12</text>
+<text x="175" y="294" font-size="21" font-weight="600" fill="#203750" text-anchor="end">下块从 5 起</text>
+<rect x="475.769231" y="263" width="53.153846" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="502.346154" y="294.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">5</text>
+<rect x="531.923077" y="263" width="53.153846" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="558.5" y="294.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">6</text>
+<rect x="588.076923" y="263" width="53.153846" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="614.653846" y="294.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">7</text>
+<rect x="644.230769" y="263" width="53.153846" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="670.807692" y="294.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">8</text>
+<rect x="700.384615" y="263" width="53.153846" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="726.961538" y="294.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">9</text>
+<rect x="756.538462" y="263" width="53.153846" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="783.115385" y="294.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">10</text>
+<rect x="812.692308" y="263" width="53.153846" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="839.269231" y="294.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">11</text>
+<rect x="868.846154" y="263" width="53.153846" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="895.423077" y="294.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">12</text>
+<rect x="24" y="334" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="365" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">证据是紫色的 5、6、7、8。窗口宽度 8，步长最多 5，至少重叠 3。</text>
+</g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" width="960" height="404" role="img" aria-labelledby="t d">
+<title id="t">同一个 89，两个不同的分母</title>
+<desc id="d">横着读真实正类得到召回率，竖着读发出告警得到精确率。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="402" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">25</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">同一个 89，两个不同的分母</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="163" y="125" font-size="21" font-weight="600" fill="#203750" text-anchor="end">历史留出集</text>
+<rect x="183" y="94" width="241.666667" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="303.833333" y="125.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">发告警</text>
+<rect x="431.666667" y="94" width="241.666667" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="552.5" y="125.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">未告警</text>
+<rect x="680.333333" y="94" width="241.666667" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="801.166667" y="125.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">合计</text>
+<text x="163" y="184" font-size="21" font-weight="600" fill="#203750" text-anchor="end">实际正类</text>
+<rect x="183" y="153" width="241.666667" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="303.833333" y="184.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">89</text>
+<rect x="431.666667" y="153" width="241.666667" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="552.5" y="184.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">9</text>
+<rect x="680.333333" y="153" width="241.666667" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="801.166667" y="184.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">98</text>
+<text x="163" y="243" font-size="21" font-weight="600" fill="#203750" text-anchor="end">实际负类</text>
+<rect x="183" y="212" width="241.666667" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="303.833333" y="243.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">1,606</text>
+<rect x="431.666667" y="212" width="241.666667" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="552.5" y="243.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">55,258</text>
+<rect x="680.333333" y="212" width="241.666667" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="801.166667" y="243.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">56,864</text>
+<text x="163" y="302" font-size="21" font-weight="600" fill="#203750" text-anchor="end">合计</text>
+<rect x="183" y="271" width="241.666667" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="303.833333" y="302.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">1,695</text>
+<rect x="431.666667" y="271" width="241.666667" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="552.5" y="302.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">55,267</text>
+<rect x="680.333333" y="271" width="241.666667" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="801.166667" y="302.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">56,962</text>
+<rect x="24" y="342" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="373" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">横读召回率 89 ÷ 98 ≈ 90.82%　　竖读精确率 89 ÷ 1,695 ≈ 5.25%</text>
+</g>
+</svg>

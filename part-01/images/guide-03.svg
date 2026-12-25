@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 412" width="960" height="412" role="img" aria-labelledby="t d">
+<title id="t">外层考一次，内层挑参数</title>
+<desc id="d">外层五折中留八人，内部用其余三十二人循环选型，最后再合并重拟合。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="410" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">03</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">外层考一次，内层挑参数</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="163" y="125" font-size="21" font-weight="600" fill="#203750" text-anchor="end">外层一折</text>
+<rect x="183" y="94" width="142.2" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="254.1" y="125.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">开发 8</text>
+<rect x="332.2" y="94" width="142.2" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="403.3" y="125.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">开发 8</text>
+<rect x="481.4" y="94" width="142.2" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="552.5" y="125.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">开发 8</text>
+<rect x="630.6" y="94" width="142.2" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="701.7" y="125.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">开发 8</text>
+<rect x="779.8" y="94" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="850.9" y="125.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">留出 8</text>
+<text x="163" y="185" font-size="21" font-weight="600" fill="#203750" text-anchor="end">内层示例</text>
+<rect x="183" y="154" width="142.2" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="254.1" y="185.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">拟合 8</text>
+<rect x="332.2" y="154" width="142.2" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="403.3" y="185.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">拟合 8</text>
+<rect x="481.4" y="154" width="142.2" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="552.5" y="185.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">拟合 8</text>
+<rect x="630.6" y="154" width="142.2" height="48" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="701.7" y="185.26" font-size="22" font-weight="700" fill="#67508E" text-anchor="middle">验证 8</text>
+<rect x="779.8" y="154" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="850.9" y="185.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">不参与</text>
+<text x="163" y="245" font-size="21" font-weight="600" fill="#203750" text-anchor="end">轮换验证</text>
+<rect x="183" y="214" width="142.2" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="254.1" y="245.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">拟合 8</text>
+<rect x="332.2" y="214" width="142.2" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="403.3" y="245.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">拟合 8</text>
+<rect x="481.4" y="214" width="142.2" height="48" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="552.5" y="245.26" font-size="22" font-weight="700" fill="#67508E" text-anchor="middle">验证 8</text>
+<rect x="630.6" y="214" width="142.2" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="701.7" y="245.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">拟合 8</text>
+<rect x="779.8" y="214" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="850.9" y="245.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">不参与</text>
+<text x="163" y="305" font-size="21" font-weight="600" fill="#203750" text-anchor="end">选好参数后</text>
+<rect x="183" y="274" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="254.1" y="305.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">重拟合</text>
+<rect x="332.2" y="274" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="403.3" y="305.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">重拟合</text>
+<rect x="481.4" y="274" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="552.5" y="305.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">重拟合</text>
+<rect x="630.6" y="274" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="701.7" y="305.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">重拟合</text>
+<rect x="779.8" y="274" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="850.9" y="305.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">评估 8</text>
+<rect x="24" y="350" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="381" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">内层共轮换 4 次，图中示意两次。外层留出的 8 人没有帮助选参数。</text>
+</g>
+</svg>

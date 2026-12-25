@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 369" width="960" height="369" role="img" aria-labelledby="t d">
+<title id="t">96 行和一天，在有夜间空档时分开了</title>
+<desc id="d">从第二天十六点回查，向前九十六行是第一天六点。前一天同刻是第一天十六点。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="367" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">27</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">96 行和一天，在有夜间空档时分开了</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M64 205 L380.25 205" stroke="#056757" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M380.25 205 L616 205" stroke="#526575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 7"/>
+<path d="M616 205 L932.25 205" stroke="#056757" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="64" cy="205" r="8" fill="#9B401E"/>
+<text x="64" y="239" font-size="20" font-weight="650" fill="#9B401E" text-anchor="middle">06:00</text>
+<circle cx="294" cy="205" r="8" fill="#295A99"/>
+<text x="294" y="239" font-size="20" font-weight="650" fill="#295A99" text-anchor="middle">16:00</text>
+<circle cx="616" cy="205" r="8" fill="#203750"/>
+<text x="616" y="239" font-size="20" font-weight="650" fill="#203750" text-anchor="middle">06:00</text>
+<circle cx="846" cy="205" r="8" fill="#056757"/>
+<text x="846" y="239" font-size="20" font-weight="650" fill="#056757" text-anchor="middle">16:00</text>
+<path d="M846 191 V110 H64 V173" stroke="#9B401E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M64 173 L64 191" stroke="#9B401E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M64 191 L58.773128 182.474755" stroke="#9B401E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M64 191 L69.226872 182.474755" stroke="#9B401E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="445" y="104" font-size="19" font-weight="600" fill="#9B401E" text-anchor="middle">向前 96 行，跨 34 小时</text>
+<path d="M839 191 V157 H294 V174" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M294 174 L294 191" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M294 191 L288.773128 182.474755" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M294 191 L299.226872 182.474755" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="558" y="148" font-size="19" font-weight="600" fill="#295A99" text-anchor="middle">按时钟回查，跨 24 小时</text>
+<text x="211" y="274" font-size="20" font-weight="650" fill="#203750" text-anchor="middle">第 1 天</text>
+<text x="488" y="239" font-size="17" font-weight="500" fill="#526575" text-anchor="middle">夜间空档</text>
+<text x="751" y="274" font-size="20" font-weight="650" fill="#203750" text-anchor="middle">第 2 天</text>
+<rect x="24" y="307" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="338" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">随附演示数据每天保留 56 行。实际有缺测时也不能把行数固定成 56。</text>
+</g>
+</svg>

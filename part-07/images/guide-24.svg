@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 399" width="960" height="399" role="img" aria-labelledby="t d">
+<title id="t">业务接口怎样处理一次请求</title>
+<desc id="d">无效输入在访问上游前被拦截。正常、格式错误、超时映射到不同状态码。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="397" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">24</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">业务接口怎样处理一次请求</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="163" y="125" font-size="21" font-weight="600" fill="#203750" text-anchor="end">请求</text>
+<rect x="183" y="94" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="254.1" y="125.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">空问题</text>
+<rect x="332.2" y="94" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="403.3" y="125.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">正常</text>
+<rect x="481.4" y="94" width="142.2" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="552.5" y="125.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">空内容</text>
+<rect x="630.6" y="94" width="142.2" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="701.7" y="125.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">缺字段</text>
+<rect x="779.8" y="94" width="142.2" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="850.9" y="125.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">超时</text>
+<text x="163" y="182" font-size="21" font-weight="600" fill="#203750" text-anchor="end">访问上游</text>
+<rect x="183" y="151" width="142.2" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="254.1" y="182.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">否</text>
+<rect x="332.2" y="151" width="142.2" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="403.3" y="182.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">是</text>
+<rect x="481.4" y="151" width="142.2" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="552.5" y="182.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">是</text>
+<rect x="630.6" y="151" width="142.2" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="701.7" y="182.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">是</text>
+<rect x="779.8" y="151" width="142.2" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="850.9" y="182.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">是</text>
+<text x="163" y="239" font-size="21" font-weight="600" fill="#203750" text-anchor="end">HTTP 状态</text>
+<rect x="183" y="208" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="254.1" y="239.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">422</text>
+<rect x="332.2" y="208" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="403.3" y="239.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">200</text>
+<rect x="481.4" y="208" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="552.5" y="239.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">502</text>
+<rect x="630.6" y="208" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="701.7" y="239.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">502</text>
+<rect x="779.8" y="208" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="850.9" y="239.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">504</text>
+<text x="163" y="296" font-size="21" font-weight="600" fill="#203750" text-anchor="end">可用答复</text>
+<rect x="183" y="265" width="142.2" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="254.1" y="296.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">无</text>
+<rect x="332.2" y="265" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="403.3" y="296.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">回执</text>
+<rect x="481.4" y="265" width="142.2" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="552.5" y="296.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">无</text>
+<rect x="630.6" y="265" width="142.2" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="701.7" y="296.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">无</text>
+<rect x="779.8" y="265" width="142.2" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="850.9" y="296.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">无</text>
+<rect x="24" y="337" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="368" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">模拟了 5 次客户端调用，只有 4 次抵达上游，最终只有 1 次产生可用答复。</text>
+</g>
+</svg>

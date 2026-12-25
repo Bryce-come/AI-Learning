@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t d">
+<title id="t">改约已生效，客户端却没收到响应</title>
+<desc id="d">第一次提交与回执入库，回包丢失后带相同请求号再次查询，版本号保持五。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="418" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">17</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">改约已生效，客户端却没收到响应</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="124" y="108" font-size="21" font-weight="700" fill="#203750" text-anchor="middle">客户端</text>
+<path d="M124 124 L124 337" stroke="#526575" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 5"/>
+<text x="476" y="108" font-size="21" font-weight="700" fill="#203750" text-anchor="middle">预约服务</text>
+<path d="M476 124 L476 337" stroke="#526575" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 5"/>
+<text x="835" y="108" font-size="21" font-weight="700" fill="#203750" text-anchor="middle">数据库</text>
+<path d="M835 124 L835 337" stroke="#526575" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 5"/>
+<path d="M124 164 L476 164" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M476 164 L467.474755 169.226872" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M476 164 L467.474755 158.773128" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="300" y="155" font-size="19" font-weight="600" fill="#295A99" text-anchor="middle">请求 a，订单版本 4</text>
+<path d="M476 195 L835 195" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M835 195 L826.474755 200.226872" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M835 195 L826.474755 189.773128" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="655.5" y="186" font-size="19" font-weight="600" fill="#056757" text-anchor="middle">写入 5 版并保存回执</text>
+<path d="M476 220 L205 220" stroke="#9B401E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<text x="338" y="211" font-size="18" font-weight="500" fill="#9B401E" text-anchor="middle">响应丢失</text>
+<text x="198" y="227" font-size="25" font-weight="700" fill="#9B401E" text-anchor="middle">×</text>
+<path d="M124 265 L476 265" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M476 265 L467.474755 270.226872" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M476 265 L467.474755 259.773128" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="300" y="256" font-size="19" font-weight="600" fill="#295A99" text-anchor="middle">仍用请求 a 和原参数</text>
+<path d="M476 297 L835 297" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M835 297 L826.474755 302.226872" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M835 297 L826.474755 291.773128" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="655.5" y="288" font-size="19" font-weight="600" fill="#056757" text-anchor="middle">读取回执，不再次更新</text>
+<path d="M476 333 L124 333" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M124 333 L132.525245 327.773128" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M124 333 L132.525245 338.226872" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="300" y="324" font-size="19" font-weight="600" fill="#056757" text-anchor="middle">返回原结果 5</text>
+<rect x="24" y="358" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="389" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">相同用户、请求号和参数才能重放。若参数改变，必须拒绝冲突。</text>
+</g>
+</svg>

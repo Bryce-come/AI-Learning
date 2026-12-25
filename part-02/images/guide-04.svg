@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
+<title id="t">一封邮件的分数从哪里来</title>
+<desc id="d">分词与字符两种表示沿用相同训练邮件，展示英文留出行二的分类结果。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="358" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">04</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">一封邮件的分数从哪里来</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="36" y="99" width="187.5" height="73" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="129.75" y="142.76" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">按词切分</text>
+<rect x="269.5" y="99" width="187.5" height="73" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="363.25" y="142.76" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">命中 0 列</text>
+<path d="M232.5 135.5 L259.5 135.5" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M259.5 135.5 L250.974755 140.726872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M259.5 135.5 L250.974755 130.273128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="503" y="99" width="187.5" height="73" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="596.75" y="142.76" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">只有先验</text>
+<path d="M466 135.5 L493 135.5" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M493 135.5 L484.474755 140.726872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M493 135.5 L484.474755 130.273128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="736.5" y="99" width="187.5" height="73" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="830.25" y="142.76" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">0.625</text>
+<path d="M699.5 135.5 L726.5 135.5" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M726.5 135.5 L717.974755 140.726872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M726.5 135.5 L717.974755 130.273128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="36" y="192" width="187.5" height="73" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="129.75" y="235.76" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">按字符切分</text>
+<rect x="269.5" y="192" width="187.5" height="73" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="363.25" y="235.76" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">命中 23 列</text>
+<path d="M232.5 228.5 L259.5 228.5" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M259.5 228.5 L250.974755 233.726872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M259.5 228.5 L250.974755 223.273128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="503" y="192" width="187.5" height="73" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="596.75" y="235.76" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">加入词项得分</text>
+<path d="M466 228.5 L493 228.5" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M493 228.5 L484.474755 233.726872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M493 228.5 L484.474755 223.273128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="736.5" y="192" width="187.5" height="73" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="830.25" y="235.76" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">约 0.5622</text>
+<path d="M699.5 228.5 L726.5 228.5" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M726.5 228.5 L717.974755 233.726872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M726.5 228.5 L717.974755 223.273128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="298" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="329" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">同一封英文邮件，非零特征变多，垃圾类别分数却降低了。</text>
+</g>
+</svg>

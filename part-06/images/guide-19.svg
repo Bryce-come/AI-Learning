@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 395" width="960" height="395" role="img" aria-labelledby="t d">
+<title id="t">同一份房价报告，哪一列能查到</title>
+<desc id="d">从八行价格表与图中核对 A 和 H 的价格。图中没有房龄字段。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="393" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">19</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">同一份房价报告，哪一列能查到</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="163" y="124" font-size="21" font-weight="600" fill="#203750" text-anchor="end">请求字段</text>
+<rect x="183" y="93" width="241.666667" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="303.833333" y="124.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">A 的价格</text>
+<rect x="431.666667" y="93" width="241.666667" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="552.5" y="124.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">H 的价格</text>
+<rect x="680.333333" y="93" width="241.666667" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="801.166667" y="124.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">A 的房龄</text>
+<text x="163" y="181" font-size="21" font-weight="600" fill="#203750" text-anchor="end">CSV</text>
+<rect x="183" y="150" width="241.666667" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="303.833333" y="181.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">4.526</text>
+<rect x="431.666667" y="150" width="241.666667" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="552.5" y="181.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">2.414</text>
+<rect x="680.333333" y="150" width="241.666667" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="801.166667" y="181.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">41</text>
+<text x="163" y="238" font-size="20" font-weight="600" fill="#203750" text-anchor="end">工作簿 homes</text>
+<rect x="183" y="207" width="241.666667" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="303.833333" y="238.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">4.526</text>
+<rect x="431.666667" y="207" width="241.666667" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="552.5" y="238.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">2.414</text>
+<rect x="680.333333" y="207" width="241.666667" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="801.166667" y="238.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">41</text>
+<text x="163" y="295" font-size="21" font-weight="600" fill="#203750" text-anchor="end">价格图</text>
+<rect x="183" y="264" width="241.666667" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="303.833333" y="295.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">4.526</text>
+<rect x="431.666667" y="264" width="241.666667" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="552.5" y="295.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">2.414</text>
+<rect x="680.333333" y="264" width="241.666667" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="801.166667" y="295.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">缺字段</text>
+<rect x="24" y="333" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="364" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">先查本轮附件覆盖哪些列，再决定能否给出数值。价格单位为十万美元。</text>
+</g>
+</svg>

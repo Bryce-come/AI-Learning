@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
+<title id="t">窗口终点与预测目标，差一行会换任务</title>
+<desc id="d">训练最后一条目标为二一五，验证第一条为二一六。时间从左到右。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="358" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">26</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">窗口终点与预测目标，差一行会换任务</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="163" y="124" font-size="21" font-weight="600" fill="#203750" text-anchor="end">原始下标</text>
+<rect x="183" y="93" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="241.666667" y="124.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">155</text>
+<rect x="307.333333" y="93" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="366" y="124.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">156</text>
+<rect x="431.666667" y="93" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="490.333333" y="124.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">…</text>
+<rect x="556" y="93" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="614.666667" y="124.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">214</text>
+<rect x="680.333333" y="93" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="739" y="124.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">215</text>
+<rect x="804.666667" y="93" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="863.333333" y="124.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">216</text>
+<text x="163" y="182" font-size="21" font-weight="600" fill="#203750" text-anchor="end">训练末条</text>
+<rect x="183" y="151" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="241.666667" y="182.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">输入</text>
+<rect x="307.333333" y="151" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="366" y="182.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">输入</text>
+<rect x="431.666667" y="151" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="490.333333" y="182.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">…</text>
+<rect x="556" y="151" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="614.666667" y="182.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">输入</text>
+<rect x="680.333333" y="151" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="739" y="182.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">目标</text>
+<rect x="804.666667" y="151" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="863.333333" y="182.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">—</text>
+<text x="163" y="240" font-size="21" font-weight="600" fill="#203750" text-anchor="end">验证首条</text>
+<rect x="183" y="209" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="241.666667" y="240.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">—</text>
+<rect x="307.333333" y="209" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="366" y="240.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">输入</text>
+<rect x="431.666667" y="209" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="490.333333" y="240.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">…</text>
+<rect x="556" y="209" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="614.666667" y="240.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">输入</text>
+<rect x="680.333333" y="209" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="739" y="240.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">输入</text>
+<rect x="804.666667" y="209" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="863.333333" y="240.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">目标</text>
+<rect x="24" y="298" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="329" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">相邻窗口共用 59 条历史。以目标所在的日期切分，保持输入严格早于目标。</text>
+</g>
+</svg>

@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
 COUNTS = (16, 19, 18, 17, 14, 18, 13, 17)
@@ -184,7 +185,26 @@ def check_index():
     def read(path):
         return (ROOT / path).read_text(encoding="utf-8-sig")
 
+    def check_reader_page(page, text):
+        # 离线检查分章链接与公式边界，详细排版另用数学渲染器检查。
+        prose = re.sub(r"^```.*?^```", "", text, flags=re.S | re.M)
+        assert "$" not in prose.splitlines(), page
+        assert prose.splitlines().count("$$") % 2 == 0, page
+        for href in re.findall(r"\]\(([^)]+)\)", prose):
+            if href.startswith("https://"):
+                continue
+            path, _, anchor = href.partition("#")
+            dest = (page.parent / path).resolve() if path else page
+            assert dest.is_relative_to(ROOT) and dest.is_file(), (page, href)
+            if anchor:
+                assert f'<a name="{anchor}"></a>' in read(dest), (page, href)
+
     home, route, practice = map(read, ("README.md", "STUDY.md", "PRACTICE.md"))
+    start = read("START.md")
+    check_reader_page(ROOT / "START.md", start)
+    assert "](START.md)" in home and "](START.md)" in route
+    assert "](part-01/lessons/01.md)" in start
+    assert all(f'<a name="{key}"></a>' in start for key in ("notation", "run", "slope"))
     pages = []
     for part, count in enumerate(COUNTS, 1):
         folder = Path(f"part-{part:02}")
@@ -209,18 +229,46 @@ def check_index():
             assert doc.count(f'<a name="ch{n:02}"></a>')==1, page
             assert practice.count(f'<a name="q{n:02}"></a>')==1, page
             body = read(page)
+            check_reader_page(page, body)
             assert f"](../README.md#ch{n:02})" in body, page
             assert f"](../../PRACTICE.md#q{n:02})" in body, page
+            image = f"images/guide-{n:02}.svg"
+            assert body.count(f"](../{image})") == 1, page
+            assert body.count('<a name="figure"></a>') == 1, page
+            assert f"]({folder.as_posix()}/{short}#figure)" in route, page
+            svg = ET.parse(ROOT / folder / image).getroot()
+            ns = "{http://www.w3.org/2000/svg}"
+            assert svg.tag == ns + "svg" and "viewBox" in svg.attrib, image
+            assert all((svg.findtext(ns + name) or "").strip() for name in ("title", "desc")), image
             pages.append((page,body))
     assert len(pages)==27
     for (a,source),(b,target) in zip(pages,pages[1:]):
         for doc,here,there in [(source,a,b),(target,b,a)]:
             rel = Path(os.path.relpath(there,here.parent)).as_posix()
             assert f"]({rel})" in doc, (here,there)
-    print(f"{len(COUNTS)} 篇、{len(pages)} 章、{sum(COUNTS)} 个实验的目录与连续阅读路径通过")
+    print(f"{len(COUNTS)} 篇、{len(pages)} 章、{sum(COUNTS)} 个实验的目录、图解与连续阅读路径通过")
+
+
+def check_start():
+    """执行入门程序，并复算更正成绩和所有成绩均无效两道变式。"""
+    page = (ROOT / "START.md").read_text(encoding="utf-8-sig")
+    code, = re.findall(r"^```python\n(.*?)^```", page, re.S | re.M)
+    for scores, expected, line in [
+        (None, [90, 60, 0, 80], "有效成绩及格率 0.75"),
+        ([90, 60, None, 0, 100, 80], [90, 60, 0, 100, 80], "有效成绩及格率 0.8"),
+        ([None, 120], [], "没有有效成绩"),
+    ]:
+        src = code if scores is None else re.sub(r"^scores = .+", f"scores = {scores}", code, count=1)
+        scope = {}
+        with redirect_stdout(io.StringIO()) as output:
+            exec(compile(src, "START.md", "exec"), scope)
+        assert scope["valid"] == expected and output.getvalue().splitlines()[-1] == line
+    print("入门代码与两道变式通过", flush=True)
 
 
 def check_lesson(chapter, verbose):
+    if chapter == 1:
+        check_start()
     matches = list(ROOT.glob(f"part-*/lessons/{chapter:02}.md"))
     assert len(matches) == 1, f"缺少或重复的讲义 {chapter}"
     doc = matches[0].read_text(encoding="utf-8-sig")
@@ -233,7 +281,25 @@ def check_lesson(chapter, verbose):
         if verbose:
             print(output.getvalue(), end="")
         check_result(chapter, i, scope)
+        if chapter == 10 and i == 1:
+            check_paths(code)
     print(f"讲义 {chapter:02}  {len(blocks)} 段代码及复算通过", flush=True)
+
+
+def check_paths(code):
+    """替换 CRF 的正确路径，逐条对照手算权重和两个位置的梯度。"""
+    import math
+    import numpy as np
+
+    for path, weight in [((0,0),1), ((0,1),3), ((1,0),2), ((1,1),3)]:
+        case = re.sub(r"^gold = .*", f"gold = {path}", code, count=1, flags=re.M)
+        scope = {}
+        with redirect_stdout(io.StringIO()):
+            exec(compile(case, f"CRF-{path}", "exec"), scope)
+        assert scope["gold"] == path
+        assert math.isclose(scope["loss"].item(), math.log(9/weight))
+        marginals = np.array([[4,5],[3,6]])/9
+        np.testing.assert_allclose(scope["e"].grad.numpy(), marginals-np.eye(2)[list(path)])
 
 
 def check_result(chapter, i, g):
@@ -297,6 +363,9 @@ def check_result(chapter, i, g):
         assert g["a"].shape == (2,2,3,5)
         assert g["grad"].sum(-1).abs().max() < 1e-10
         assert not g["a"][1,:,:,3:].any()
+        blocked = g["pad"].clone()
+        blocked[0] = True
+        expect_value_error(g["validate_keys"], blocked)
     elif chapter == 9:
         assert g["trained"].logits.shape == (4,2)
         assert g["tok"].unk_token_id in g["tok"]("未到")["input_ids"]
@@ -311,7 +380,13 @@ def check_result(chapter, i, g):
         expect_value_error(g["encode"], [])
     elif chapter == 11:
         assert g["labels"].tolist() == [[-100,-100,-100,4,5,6],[-100,-100,-100,7,6,-100]]
+        expect_value_error(g["make_labels"], g["ids"], g["mask"], 5)
+        assert (g["labels"][:, 1:] != -100).sum(1).tolist() == [3, 2]
     elif chapter == 12:
+        for key in ("lora_A", "lora_B"):
+            values = [x for k,x in g["norms"].items() if key in k]
+            assert len(values) == 2 and all(np.isfinite(values))
+            assert (sum(values) > 0) == (key == "lora_B")
         assert sum(g["counts"].values()) == 179
         assert all("lora_" not in k for k,_ in g["merged"].named_parameters())
     elif chapter == 13:
@@ -321,10 +396,13 @@ def check_result(chapter, i, g):
     elif chapter == 15:
         status, hits = g["evidence"]([g["page"]],"R-17")
         left, right = hits[0][2]
+        assert (left, right) == (3,21)
         assert status == "七" and g["page"]["text"][left:right] == hits[0][3]
         assert g["evidence"](g["docs"],"R-1")[0] == "缺证据"
     elif chapter == 16:
         if i == 1:
+            assert g["lex"][:2] == ["r2","r1"] and g["topic"][:2] == ["r1","r2"]
+            assert np.isclose(g["votes"]["r1"],23/132) and g["votes"]["r1"] == g["votes"]["r2"]
             assert g["df"]["R-71"] == 1 and g["mixed"][0] == "r1"
             assert g["bm25"]("R-99",g["bags"]["r1"]) == 0
         else:
@@ -338,6 +416,9 @@ def check_result(chapter, i, g):
             INSERT INTO orders VALUES ('o1','u1','18:00',4);
             """)
             g["db"] = db
+            assert g["change"]("u1","  ","o1",4,"19:00",True) == "缺少标识"
+            assert g["change"]("u1","a","o1",True,"19:00",True) == "请重新核实"
+            assert db.execute("SELECT count(*) FROM receipts").fetchone() == (0,)
             assert g["change"](*g["args"][:-1], False) == "需确认"
             assert db.execute("SELECT version FROM orders").fetchone() == (4,)
             assert g["change"](*g["args"]) == 5
@@ -353,34 +434,63 @@ def check_result(chapter, i, g):
         assert g["report"]["sources"][1]["H"]["sheet"] == "homes"
         expect_value_error(g["evidence"], "homes.xlsx","info")
         for raw in ("", "N/A", float("nan"), "Infinity", None):
-            expect_value_error(g["price"], raw)
+            expect_value_error(g["number"], raw)
+        assert g["compare"](g["c"], g["w"])["status"] == "可复算"
+        other = {**g["w"], "A": {**g["w"]["A"], "age":"14"}}
+        assert g["compare"](g["c"], other)["status"] == "来源冲突"
     elif chapter == 20:
         apply = g["apply"]
         old = apply("丙","meal",{"city":"北京","time":"今晚"})[1]
+        for patch in ({"time":" "}, {"city":123}, {"extra":"x"}, ["北京"]):
+            assert apply("丙","correct",patch) == "请澄清"
+            assert g["sessions"]["丙"].pending == old
         for confirm in (True, 1.0, "1", None):
             assert apply("丙","confirm",confirm=confirm) == "确认失效"
         apply("丙","cancel")
         assert apply("丙","confirm",confirm=old) == "确认失效"
         assert apply("丙","correct",{"time":"明晚"})=="请先说明任务"
     elif chapter == 21:
+        ordered = [g["explain"](f"u{j}")[0][:2] for j in range(1,7)]
+        assert ordered == [["C","E"], ["B","G"], ["A","E"], ["F"], ["A","C"], []]
+        assert g["rank_by_user"] == dict(u1=1, u2=2, u3=2, u4=1, u5=1, u6=None)
         np.testing.assert_allclose(g["summary"].values,[5/6,5/6,4/6,(3+2/np.log2(3))/6])
     elif chapter == 22:
         fn = g["project"]
+        expect_value_error(fn,g["x"],g["w"],-1,np.inf)
+        expect_value_error(fn,g["x"]*np.nan,g["w"],-1,3)
         expect_value_error(fn,g["x"],g["w"],0,0)
+        # 同为区间外的数，3.001 舍入后正好等于 255，30 需要实际裁剪。
+        probe = np.array([[3.001],[30.]])
+        pred, count = fn(probe,np.ones((1,1)),-1.,3.)
+        raw = np.rint(probe/(4/255))+64
+        assert count == 2 and raw[0,0] == 255 and raw[1,0] > 255
+        np.testing.assert_allclose(pred, 191*4/255)
         assert fn(g["x"],g["w"],-1.,3.)[1] == 1
         assert fn(g["x"],g["w"],-1.,8.)[1] == 0
     elif chapter == 23:
         assert g["session"].get_inputs()[0].shape == ["batch",3,8,8]
-        assert g["actual"].shape[0] == 16
+        assert g["actual"].shape == (16,4,8,8)
     elif chapter == 24:
+        assert g["calls"] == ["ok","blank","wrong","timeout"]
         assert [r.json().get("error") for r in g["replies"]] == [None,"bad_response","bad_response","timeout"]
     elif chapter == 25:
         a,b = g["a"],g["b"]
         np.testing.assert_allclose(b,9*a/(1+8*a))
-        assert not set(g["cal"]) & set(g["tr"])
+        parts = [g[key] for key in ("tr","cal","te")]
+        assert list(map(len,parts)) == [900,300,300]
+        np.testing.assert_array_equal(np.sort(np.concatenate(parts)),np.arange(len(g["y"])))
+        assert ((a >= .5).sum(), (b >= .5).sum()) == (15,25)
+        np.testing.assert_array_equal(b >= .5, a >= .1)
+        truth = g["y"][g["cal"]]
+        for scores, brier in [(a,.03201), (b,.03644)]:
+            assert abs(np.mean((truth - scores)**2) - brier) < 5e-6
+            assert abs(g["roc_auc_score"](truth,scores) - .95509) < 5e-6
     elif chapter == 26:
         assert g["train_targets"].tolist() == list(range(60,216))
         assert g["first_by_windows"] - g["first_by_rows"] == 12
+        series = g["s"].pct.to_numpy()
+        np.testing.assert_array_equal(g["X"], [series[i:i+60] for i in range(210)])
+        np.testing.assert_array_equal(g["y"], series[60:])
     elif chapter == 27:
         a = g["summary"]
         valid = a[(a.train>=100)&(a.test>=10)]
@@ -388,6 +498,8 @@ def check_result(chapter, i, g):
         assert (a.pairs1-a.exact1).sum()==4553 and (a.pairs4-a.exact4).sum()==17496
         first = g["both"].iloc[0]
         assert (first.ts-first.row_time).total_seconds()==34*3600
+        assert (first.site, str(first.ts)) == ("P","2024-11-24 16:00:00")
+        assert str(first.source_time) == "2024-11-23 16:00:00"
 
 
 if __name__ == "__main__":

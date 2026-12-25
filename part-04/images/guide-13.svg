@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
+<title id="t">比较两条回答，哪一项真的不同</title>
+<desc id="d">两个候选共用开头，分叉位置和各自的结束概率都要核对。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="358" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">13</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">比较两条回答，哪一项真的不同</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="163" y="127" font-size="21" font-weight="600" fill="#203750" text-anchor="end">优选输入</text>
+<rect x="183" y="96" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="241.666667" y="127.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">1</text>
+<rect x="307.333333" y="96" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="366" y="127.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">2</text>
+<rect x="431.666667" y="96" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="490.333333" y="127.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">3</text>
+<rect x="556" y="96" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="614.666667" y="127.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">4</text>
+<rect x="680.333333" y="96" width="117.333333" height="48" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="739" y="127.26" font-size="22" font-weight="700" fill="#67508E" text-anchor="middle">6</text>
+<rect x="804.666667" y="96" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="863.333333" y="127.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">0</text>
+<text x="163" y="184" font-size="21" font-weight="600" fill="#203750" text-anchor="end">拒选输入</text>
+<rect x="183" y="153" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="241.666667" y="184.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">1</text>
+<rect x="307.333333" y="153" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="366" y="184.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">2</text>
+<rect x="431.666667" y="153" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="490.333333" y="184.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">3</text>
+<rect x="556" y="153" width="117.333333" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="614.666667" y="184.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">5</text>
+<rect x="680.333333" y="153" width="117.333333" height="48" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="739" y="184.26" font-size="22" font-weight="700" fill="#67508E" text-anchor="middle">6</text>
+<rect x="804.666667" y="153" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="863.333333" y="184.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">0</text>
+<text x="163" y="241" font-size="21" font-weight="600" fill="#203750" text-anchor="end">比较角色</text>
+<rect x="183" y="210" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="241.666667" y="241.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">提示</text>
+<rect x="307.333333" y="210" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="366" y="241.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">提示</text>
+<rect x="431.666667" y="210" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="490.333333" y="241.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">相同</text>
+<rect x="556" y="210" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="614.666667" y="241.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">分叉</text>
+<rect x="680.333333" y="210" width="117.333333" height="48" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="739" y="241.26" font-size="22" font-weight="700" fill="#67508E" text-anchor="middle">结束</text>
+<rect x="804.666667" y="210" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="863.333333" y="241.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">补齐</text>
+<rect x="24" y="298" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="329" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">两个 6 都是结束符，但前一个词不同，条件概率未必相等。</text>
+</g>
+</svg>

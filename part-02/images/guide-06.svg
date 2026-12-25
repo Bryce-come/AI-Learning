@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
+<title id="t">链式法则，沿原路把误差传回来</title>
+<desc id="d">参数一经过乘二和减三再平方。反向传播从损失一开始乘回各步导数。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="358" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">06</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">链式法则，沿原路把误差传回来</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="36" y="100" width="187.5" height="67" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="129.75" y="140.76" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">参数 w = 1</text>
+<rect x="269.5" y="100" width="187.5" height="67" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="363.25" y="140.76" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">乘 2 得 2</text>
+<path d="M232.5 133.5 L259.5 133.5" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M259.5 133.5 L250.974755 138.726872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M259.5 133.5 L250.974755 128.273128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="503" y="100" width="187.5" height="67" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="596.75" y="140.76" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">减 3 得 −1</text>
+<path d="M466 133.5 L493 133.5" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M493 133.5 L484.474755 138.726872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M493 133.5 L484.474755 128.273128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="736.5" y="100" width="187.5" height="67" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="830.25" y="140.76" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">平方得 1</text>
+<path d="M699.5 133.5 L726.5 133.5" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M726.5 133.5 L717.974755 138.726872" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M726.5 133.5 L717.974755 128.273128" stroke="#526575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="36" y="207" width="187.5" height="65" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="129.75" y="246.76" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">斜率 −4</text>
+<rect x="269.5" y="207" width="187.5" height="65" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="363.25" y="246.76" font-size="22" font-weight="700" fill="#67508E" text-anchor="middle">乘 1 得 −2</text>
+<path d="M259.5 240 L232.5 240" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M232.5 240 L241.025245 234.773128" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M232.5 240 L241.025245 245.226872" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="503" y="207" width="187.5" height="65" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="596.75" y="246.76" font-size="22" font-weight="700" fill="#67508E" text-anchor="middle">乘 −2 得 −2</text>
+<path d="M493 240 L466 240" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M466 240 L474.525245 234.773128" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M466 240 L474.525245 245.226872" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="736.5" y="207" width="187.5" height="65" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="830.25" y="246.76" font-size="22" font-weight="700" fill="#67508E" text-anchor="middle">从 1 开始</text>
+<path d="M726.5 240 L699.5 240" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M699.5 240 L708.025245 234.773128" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M699.5 240 L708.025245 245.226872" stroke="#67508E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M831 174 L831 199" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M831 199 L825.773128 190.474755" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M831 199 L836.226872 190.474755" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="298" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="329" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">从右向左计算　　1 × (−2) × 1 × 2 = −4　　参数往右挪一点，损失下降。</text>
+</g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
+<title id="t">一次注意力读取，先算份额，再取加权和</title>
+<desc id="d">两个键分数分别为 ln3 和 0，归一化后权重为四分之三与四分之一，加权结果为十二。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="358" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">08</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">一次注意力读取，先算份额，再取加权和</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="163" y="126" font-size="21" font-weight="600" fill="#203750" text-anchor="end">已缩放的分数</text>
+<rect x="183" y="95" width="366" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="366" y="126.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">ln 3</text>
+<rect x="556" y="95" width="366" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="739" y="126.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">0</text>
+<text x="163" y="182" font-size="21" font-weight="600" fill="#203750" text-anchor="end">取指数</text>
+<rect x="183" y="151" width="366" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="366" y="182.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">3</text>
+<rect x="556" y="151" width="366" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="739" y="182.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">1</text>
+<rect x="183" y="211" width="554" height="49" rx="8" fill="#D0F1E5" stroke="none"/>
+<rect x="741" y="211" width="181" height="49" rx="8" fill="#EDE6FA" stroke="none"/>
+<text x="455" y="243" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">75%   ×   10   =   7.5</text>
+<text x="832" y="243" font-size="20" font-weight="700" fill="#67508E" text-anchor="middle">25% × 18 = 4.5</text>
+<rect x="24" y="298" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="329" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">两项相加得到 12。分数决定读取比例，值向量提供实际内容。</text>
+</g>
+</svg>

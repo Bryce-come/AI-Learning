@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 412" width="960" height="412" role="img" aria-labelledby="t d">
+<title id="t">平均之前，先看哪些词进了词表</title>
+<desc id="d">原题第一句只保留我和和，第二句保留苹果、香蕉和很。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="410" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">05</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">平均之前，先看哪些词进了词表</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="163" y="124" font-size="21" font-weight="600" fill="#203750" text-anchor="end">句子 A</text>
+<rect x="183" y="93" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="254.1" y="124.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">我</text>
+<rect x="332.2" y="93" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="403.3" y="124.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">爱</text>
+<rect x="481.4" y="93" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="552.5" y="124.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">小猫</text>
+<rect x="630.6" y="93" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="701.7" y="124.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">和</text>
+<rect x="779.8" y="93" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="850.9" y="124.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">小狗</text>
+<text x="163" y="180" font-size="21" font-weight="600" fill="#203750" text-anchor="end">实际参与</text>
+<rect x="183" y="149" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="254.1" y="180.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">我</text>
+<rect x="332.2" y="149" width="142.2" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="403.3" y="180.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">—</text>
+<rect x="481.4" y="149" width="142.2" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="552.5" y="180.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">—</text>
+<rect x="630.6" y="149" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="701.7" y="180.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">和</text>
+<rect x="779.8" y="149" width="142.2" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="850.9" y="180.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">—</text>
+<text x="163" y="251" font-size="21" font-weight="600" fill="#203750" text-anchor="end">句子 B</text>
+<rect x="183" y="220" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="254.1" y="251.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">苹果</text>
+<rect x="332.2" y="220" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="403.3" y="251.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">香蕉</text>
+<rect x="481.4" y="220" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="552.5" y="251.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">都</text>
+<rect x="630.6" y="220" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="701.7" y="251.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">很</text>
+<rect x="779.8" y="220" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="850.9" y="251.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">好吃</text>
+<text x="163" y="307" font-size="21" font-weight="600" fill="#203750" text-anchor="end">实际参与</text>
+<rect x="183" y="276" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="254.1" y="307.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">苹果</text>
+<rect x="332.2" y="276" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="403.3" y="307.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">香蕉</text>
+<rect x="481.4" y="276" width="142.2" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="552.5" y="307.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">—</text>
+<rect x="630.6" y="276" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="701.7" y="307.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">很</text>
+<rect x="779.8" y="276" width="142.2" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="850.9" y="307.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">—</text>
+<rect x="24" y="350" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="381" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">A 命中 2 / 5，B 命中 3 / 5。两个平均值各自除以命中的词数。</text>
+</g>
+</svg>

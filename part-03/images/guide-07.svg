@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
+<title id="t">同一个循环单元，用三次</title>
+<desc id="d">每步新状态既依赖当前输入又依赖旧状态，整句分类只在结尾读出。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="358" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">07</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">同一个循环单元，用三次</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="32" y="179" width="118" height="60" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="91" y="216.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">初态 0</text>
+<rect x="210" y="95" width="140" height="46" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="280" y="125.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">开头</text>
+<rect x="210" y="179" width="140" height="60" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="280" y="216.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">状态 1</text>
+<path d="M280 146 L280 171" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M280 171 L274.773128 162.474755" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M280 171 L285.226872 162.474755" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M160 209 L200 209" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M200 209 L191.474755 214.226872" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M200 209 L191.474755 203.773128" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="280" y="264" font-size="18" font-weight="500" fill="#526575" text-anchor="middle">共享参数</text>
+<rect x="405" y="95" width="140" height="46" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="475" y="125.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">却</text>
+<rect x="405" y="179" width="140" height="60" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="475" y="216.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">状态 2</text>
+<path d="M475 146 L475 171" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M475 171 L469.773128 162.474755" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M475 171 L480.226872 162.474755" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M355 209 L395 209" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M395 209 L386.474755 214.226872" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M395 209 L386.474755 203.773128" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="475" y="264" font-size="18" font-weight="500" fill="#526575" text-anchor="middle">共享参数</text>
+<rect x="600" y="95" width="140" height="46" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="670" y="125.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">失望</text>
+<rect x="600" y="179" width="140" height="60" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="670" y="216.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">状态 3</text>
+<path d="M670 146 L670 171" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M670 171 L664.773128 162.474755" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M670 171 L675.226872 162.474755" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M550 209 L590 209" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M590 209 L581.474755 214.226872" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M590 209 L581.474755 203.773128" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="670" y="264" font-size="18" font-weight="500" fill="#526575" text-anchor="middle">共享参数</text>
+<rect x="799" y="179" width="128" height="60" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="863" y="216.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">句子类别</text>
+<path d="M750 209 L788 209" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M788 209 L779.474755 214.226872" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M788 209 L779.474755 203.773128" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="298" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="329" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">参数只有一份，状态有三步。训练时三步对同一权重的梯度相加。</text>
+</g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" width="960" height="404" role="img" aria-labelledby="t d">
+<title id="t">一次订餐，四个草稿版本</title>
+<desc id="d">每次更正都让旧确认过期，版本四确认后进入待执行队列。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="402" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">20</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">一次订餐，四个草稿版本</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="163" y="125" font-size="21" font-weight="600" fill="#203750" text-anchor="end">版本</text>
+<rect x="183" y="94" width="179.5" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="272.75" y="125.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">1 · 订餐</text>
+<rect x="369.5" y="94" width="179.5" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="459.25" y="125.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">2 · 改地点</text>
+<rect x="556" y="94" width="179.5" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="645.75" y="125.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">3 · 清时间</text>
+<rect x="742.5" y="94" width="179.5" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="832.25" y="125.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">4 · 重新选</text>
+<text x="163" y="183" font-size="21" font-weight="600" fill="#203750" text-anchor="end">城市</text>
+<rect x="183" y="152" width="179.5" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="272.75" y="183.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">北京</text>
+<rect x="369.5" y="152" width="179.5" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="459.25" y="183.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">杭州</text>
+<rect x="556" y="152" width="179.5" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="645.75" y="183.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">杭州</text>
+<rect x="742.5" y="152" width="179.5" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="832.25" y="183.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">杭州</text>
+<text x="163" y="241" font-size="21" font-weight="600" fill="#203750" text-anchor="end">时间</text>
+<rect x="183" y="210" width="179.5" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="272.75" y="241.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">今晚</text>
+<rect x="369.5" y="210" width="179.5" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="459.25" y="241.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">今晚</text>
+<rect x="556" y="210" width="179.5" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="645.75" y="241.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">空</text>
+<rect x="742.5" y="210" width="179.5" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="832.25" y="241.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">明晚</text>
+<text x="163" y="299" font-size="21" font-weight="600" fill="#203750" text-anchor="end">当前动作</text>
+<rect x="183" y="268" width="179.5" height="48" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="272.75" y="299.26" font-size="22" font-weight="700" fill="#67508E" text-anchor="middle">请确认</text>
+<rect x="369.5" y="268" width="179.5" height="48" rx="7" fill="#EDE6FA" stroke="none"/>
+<text x="459.25" y="299.26" font-size="22" font-weight="700" fill="#67508E" text-anchor="middle">请确认</text>
+<rect x="556" y="268" width="179.5" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="645.75" y="299.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">追问时间</text>
+<rect x="742.5" y="268" width="179.5" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="832.25" y="299.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">请确认</text>
+<rect x="24" y="342" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="373" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">版本 4 只确认杭州、明晚。收到确认后仍需执行，不能提前说已订好。</text>
+</g>
+</svg>

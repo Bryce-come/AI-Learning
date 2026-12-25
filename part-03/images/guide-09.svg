@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
+<title id="t">读同一句话，预测的位置不同</title>
+<desc id="d">双向填空用左右两侧的信息还原没。因果模型只用左侧前缀预测没。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="358" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">09</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">读同一句话，预测的位置不同</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="163" y="127" font-size="21" font-weight="600" fill="#203750" text-anchor="end">原句</text>
+<rect x="183" y="96" width="142.2" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="254.1" y="127.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">包</text>
+<rect x="332.2" y="96" width="142.2" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="403.3" y="127.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">裹</text>
+<rect x="481.4" y="96" width="142.2" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="552.5" y="127.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">还</text>
+<rect x="630.6" y="96" width="142.2" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="701.7" y="127.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">没</text>
+<rect x="779.8" y="96" width="142.2" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="850.9" y="127.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">到</text>
+<text x="163" y="187" font-size="21" font-weight="600" fill="#203750" text-anchor="end">双向填空</text>
+<rect x="183" y="156" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="254.1" y="187.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">可看</text>
+<rect x="332.2" y="156" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="403.3" y="187.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">可看</text>
+<rect x="481.4" y="156" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="552.5" y="187.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">可看</text>
+<rect x="630.6" y="156" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="701.7" y="187.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">遮住</text>
+<rect x="779.8" y="156" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="850.9" y="187.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">可看</text>
+<text x="163" y="247" font-size="21" font-weight="600" fill="#203750" text-anchor="end">因果续写</text>
+<rect x="183" y="216" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="254.1" y="247.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">可看</text>
+<rect x="332.2" y="216" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="403.3" y="247.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">可看</text>
+<rect x="481.4" y="216" width="142.2" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="552.5" y="247.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">可看</text>
+<rect x="630.6" y="216" width="142.2" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="701.7" y="247.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">待预测</text>
+<rect x="779.8" y="216" width="142.2" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="850.9" y="247.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">不可看</text>
+<rect x="24" y="298" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="329" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">填空在第 4 格还原“没”，续写从第 3 格的输出预测“没”。</text>
+</g>
+</svg>

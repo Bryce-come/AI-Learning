@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
+<title id="t">量化网格，舍入与截断在哪里发生</title>
+<desc id="d">用七个整数格点表示负一至二。靠近格点的值发生舍入，越界值被夹在端点。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="358" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">22</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">量化网格，舍入与截断在哪里发生</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M87 201 L881 201" stroke="#526575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="88" cy="201" r="7" fill="#295A99"/>
+<text x="88" y="234" font-size="20" font-weight="650" fill="#203750" text-anchor="middle">-1</text>
+<text x="88" y="265" font-size="18" font-weight="500" fill="#526575" text-anchor="middle">q = 0</text>
+<circle cx="195" cy="201" r="7" fill="#295A99"/>
+<text x="195" y="234" font-size="20" font-weight="650" fill="#203750" text-anchor="middle">-0.5</text>
+<text x="195" y="265" font-size="18" font-weight="500" fill="#526575" text-anchor="middle">q = 1</text>
+<circle cx="302" cy="201" r="7" fill="#056757"/>
+<text x="302" y="234" font-size="20" font-weight="650" fill="#203750" text-anchor="middle">0</text>
+<text x="302" y="265" font-size="18" font-weight="500" fill="#526575" text-anchor="middle">q = 2</text>
+<circle cx="409" cy="201" r="7" fill="#295A99"/>
+<text x="409" y="234" font-size="20" font-weight="650" fill="#203750" text-anchor="middle">0.5</text>
+<text x="409" y="265" font-size="18" font-weight="500" fill="#526575" text-anchor="middle">q = 3</text>
+<circle cx="516" cy="201" r="7" fill="#295A99"/>
+<text x="516" y="234" font-size="20" font-weight="650" fill="#203750" text-anchor="middle">1</text>
+<text x="516" y="265" font-size="18" font-weight="500" fill="#526575" text-anchor="middle">q = 4</text>
+<circle cx="623" cy="201" r="7" fill="#295A99"/>
+<text x="623" y="234" font-size="20" font-weight="650" fill="#203750" text-anchor="middle">1.5</text>
+<text x="623" y="265" font-size="18" font-weight="500" fill="#526575" text-anchor="middle">q = 5</text>
+<circle cx="730" cy="201" r="7" fill="#295A99"/>
+<text x="730" y="234" font-size="20" font-weight="650" fill="#203750" text-anchor="middle">2</text>
+<text x="730" y="265" font-size="18" font-weight="500" fill="#526575" text-anchor="middle">q = 6</text>
+<text x="363" y="116" font-size="21" font-weight="650" fill="#295A99" text-anchor="middle">0.3 舍入到 0.5</text>
+<path d="M366 130 L408 187" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M408 187 L398.734909 183.237277" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M408 187 L407.150757 177.036126" stroke="#295A99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="803" y="116" font-size="21" font-weight="650" fill="#9B401E" text-anchor="middle">2.6 截到 2</text>
+<path d="M858 130 L734 189" stroke="#9B401E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M734 189 L739.452524 180.617281" stroke="#9B401E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M734 189 L743.943985 190.056961" stroke="#9B401E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="157" y="117" font-size="21" font-weight="650" fill="#056757" text-anchor="middle">零点 q = 2</text>
+<path d="M205 128 L296 189" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M296 189 L286.008214 188.594769" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M296 189 L291.82891 179.911435" stroke="#056757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="298" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="329" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">手算用 7 个格点，间距 0.5。正文代码再把同一过程扩到 256 个格点。</text>
+</g>
+</svg>

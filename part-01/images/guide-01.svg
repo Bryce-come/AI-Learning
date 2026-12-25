@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
+<title id="t">同一份成绩单，两种分母</title>
+<desc id="d">六名学生中四人有有效成绩，三人及格。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="358" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">01</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">同一份成绩单，两种分母</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="163" y="129" font-size="21" font-weight="600" fill="#203750" text-anchor="end">原始成绩</text>
+<rect x="183" y="98" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="241.666667" y="129.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">90</text>
+<rect x="307.333333" y="98" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="366" y="129.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">60</text>
+<rect x="431.666667" y="98" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="490.333333" y="129.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">缺考</text>
+<rect x="556" y="98" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="614.666667" y="129.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">0</text>
+<rect x="680.333333" y="98" width="117.333333" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="739" y="129.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">120</text>
+<rect x="804.666667" y="98" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="863.333333" y="129.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">80</text>
+<text x="163" y="189" font-size="21" font-weight="600" fill="#203750" text-anchor="end">进有效分母</text>
+<rect x="183" y="158" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="241.666667" y="189.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">计入</text>
+<rect x="307.333333" y="158" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="366" y="189.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">计入</text>
+<rect x="431.666667" y="158" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="490.333333" y="189.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">跳过</text>
+<rect x="556" y="158" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="614.666667" y="189.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">计入</text>
+<rect x="680.333333" y="158" width="117.333333" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="739" y="189.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">待核</text>
+<rect x="804.666667" y="158" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="863.333333" y="189.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">计入</text>
+<text x="163" y="249" font-size="21" font-weight="600" fill="#203750" text-anchor="end">进通过分子</text>
+<rect x="183" y="218" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="241.666667" y="249.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">1</text>
+<rect x="307.333333" y="218" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="366" y="249.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">1</text>
+<rect x="431.666667" y="218" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="490.333333" y="249.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">—</text>
+<rect x="556" y="218" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="614.666667" y="249.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">0</text>
+<rect x="680.333333" y="218" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="739" y="249.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">—</text>
+<rect x="804.666667" y="218" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="863.333333" y="249.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">1</text>
+<rect x="24" y="298" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="329" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">有效成绩中 3 ÷ 4 = 75%　　全班已确认通过 3 ÷ 6 = 50%</text>
+</g>
+</svg>

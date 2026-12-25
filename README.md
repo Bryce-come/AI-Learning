@@ -1,6 +1,8 @@
 # AI 学习笔记
 
-**[从课程讲义开始读](STUDY.md)**　先看原理、推导和手算案例，再按问题查找项目代码与实验。全课 27 章，每章有独立讲义、章末自测和对应实验。初学可从[第 01 章](part-01/lessons/01.md)顺序阅读。
+**[零基础先读这里](START.md)**　用六个分数学会跑第一段 Python，再用一张单价表读懂矩阵乘法。遇到公式可以回查[数学符号](START.md#notation)和[导数](START.md#slope)。
+
+**[从课程讲义开始读](STUDY.md)**　先看原理、推导和手算案例，再按问题查找项目代码与实验。全课 27 章，每章有独立讲义、图解、章末自测和对应实验。初学可从[第 01 章](part-01/lessons/01.md)顺序阅读。
 
 **[不用装环境，先试 27 道章末自测题](PRACTICE.md)**　每章一题，点开就能核对思路。可以从[为什么 IDF 没变](PRACTICE.md#q04)、[短回答怎样影响梯度](PRACTICE.md#q11)或[光伏评分先开方还是先平均](PRACTICE.md#q27)开始。
 
@@ -129,7 +131,7 @@
 
 | 想做什么 | 八篇共用的目录约定 |
 | --- | --- |
-| 读讲义 | 每篇的 `lessons/` 按全课章号命名。比如[第 06 章](part-02/lessons/06.md)可以直接翻到[第 07 章](part-03/lessons/07.md) |
+| 读讲义 | 每篇的 `lessons/` 按全课章号命名，`images/` 存放本篇图解。比如[第 06 章](part-02/lessons/06.md)可以直接翻到[第 07 章](part-03/lessons/07.md) |
 | 对照实验 | 每篇的 `README.md` 讲解案例和预期结果，`exercises.ipynb` 用于逐题运行。每篇的实验编号从 01 重新开始 |
 | 核对输入和环境 | `data/README.md` 说明数据口径，`images/` 保存配图，`requirements.txt` 列出本篇实验依赖。各章讲义示例统一使用[根目录依赖](requirements-lessons.txt) |
 | 检查下载是否完整 | 运行 `python review.py --index` 检查核心目录和章节衔接。详见[复核记录](REVIEW.md) |

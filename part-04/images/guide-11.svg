@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 408" width="960" height="408" role="img" aria-labelledby="t d">
+<title id="t">两个 6 的身份不同</title>
+<desc id="d">第二条输入的末尾是终止与补齐，只有前一个六用于损失。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="958" height="406" rx="16" fill="#FFFFFF" stroke="#C4D2DF"/>
+<rect x="32" y="24" width="57" height="36" rx="7" fill="#203750" stroke="none"/>
+<text x="60" y="50" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">11</text>
+<text x="104" y="51" font-size="27" font-weight="700" fill="#203750" text-anchor="start">两个 6 的身份不同</text>
+<path d="M33 77 L927 77" stroke="#D4DFE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="163" y="127" font-size="21" font-weight="600" fill="#203750" text-anchor="end">输入 ID</text>
+<rect x="183" y="96" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="241.666667" y="127.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">1</text>
+<rect x="307.333333" y="96" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="366" y="127.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">9</text>
+<rect x="431.666667" y="96" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="490.333333" y="127.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">2</text>
+<rect x="556" y="96" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="614.666667" y="127.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">7</text>
+<rect x="680.333333" y="96" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="739" y="127.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">6</text>
+<rect x="804.666667" y="96" width="117.333333" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="863.333333" y="127.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">6</text>
+<text x="163" y="186" font-size="21" font-weight="600" fill="#203750" text-anchor="end">角色</text>
+<rect x="183" y="155" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="241.666667" y="186.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">起始</text>
+<rect x="307.333333" y="155" width="117.333333" height="48" rx="7" fill="#EAF0F5" stroke="none"/>
+<text x="366" y="186.26" font-size="22" font-weight="700" fill="#203750" text-anchor="middle">问题</text>
+<rect x="431.666667" y="155" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="490.333333" y="186.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">助手起始</text>
+<rect x="556" y="155" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="614.666667" y="186.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">回答</text>
+<rect x="680.333333" y="155" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="739" y="186.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">结束</text>
+<rect x="804.666667" y="155" width="117.333333" height="48" rx="7" fill="#FFE5D2" stroke="none"/>
+<text x="863.333333" y="186.26" font-size="22" font-weight="700" fill="#9B401E" text-anchor="middle">补齐</text>
+<text x="163" y="245" font-size="21" font-weight="600" fill="#203750" text-anchor="end">标签</text>
+<rect x="183" y="214" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="241.666667" y="245.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">−100</text>
+<rect x="307.333333" y="214" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="366" y="245.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">−100</text>
+<rect x="431.666667" y="214" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="490.333333" y="245.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">−100</text>
+<rect x="556" y="214" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="614.666667" y="245.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">7</text>
+<rect x="680.333333" y="214" width="117.333333" height="48" rx="7" fill="#D0F1E5" stroke="none"/>
+<text x="739" y="245.26" font-size="22" font-weight="700" fill="#056757" text-anchor="middle">6</text>
+<rect x="804.666667" y="214" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="863.333333" y="245.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">−100</text>
+<text x="163" y="304" font-size="21" font-weight="600" fill="#203750" text-anchor="end">此处输出预测</text>
+<rect x="183" y="273" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="241.666667" y="304.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">—</text>
+<rect x="307.333333" y="273" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="366" y="304.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">—</text>
+<rect x="431.666667" y="273" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="490.333333" y="304.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">7</text>
+<rect x="556" y="273" width="117.333333" height="48" rx="7" fill="#DFEBFE" stroke="none"/>
+<text x="614.666667" y="304.26" font-size="22" font-weight="700" fill="#295A99" text-anchor="middle">6</text>
+<rect x="680.333333" y="273" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="739" y="304.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">—</text>
+<rect x="804.666667" y="273" width="117.333333" height="48" rx="7" fill="#F2F4F7" stroke="none"/>
+<text x="863.333333" y="304.26" font-size="22" font-weight="700" fill="#526575" text-anchor="middle">—</text>
+<rect x="24" y="346" width="912" height="46" rx="8" fill="#EFF6F7" stroke="none"/>
+<text x="480" y="377" font-size="21" font-weight="600" fill="#056757" text-anchor="middle">看蓝色两格。从助手起始预测 7，从回答 7 预测结束符 6。</text>
+</g>
+</svg>
