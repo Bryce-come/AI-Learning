@@ -1,0 +1,25 @@
+{
+  "name": "ai-learning-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node verify.mjs",
+    "preview": "node preview.mjs",
+    "test:browser": "node browser.mjs"
+  },
+  "dependencies": {
+    "highlight.js": "11.13.0",
+    "katex": "0.19.2",
+    "lucide": "1.96.0",
+    "markdown-it": "15.2.1",
+    "parse5": "8.1.1"
+  },
+  "devDependencies": {
+    "playwright": "1.61.0"
+  }
+}
