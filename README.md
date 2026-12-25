@@ -1,19 +1,21 @@
 # AI 学习笔记
 
-从机器学习基础到大模型应用，跟着例题推公式、写代码、查错误。
+**[从课程讲义开始读](STUDY.md)**　先看原理、推导和手算案例，再按问题查找项目代码与实验。第 01 至 06 章的讲义在前两篇正文中，第 07 至 27 章每章一份独立讲义。
+
+**[不用装环境，先试 27 道章末自测题](PRACTICE.md)**　每章一题，点开就能核对思路。可以从[为什么 IDF 没变](PRACTICE.md#q04)、[短回答怎样影响梯度](PRACTICE.md#q11)或[光伏评分先开方还是先平均](PRACTICE.md#q27)开始。
 
 **全 8 篇 · 27 章 · 132 个实验**　|　[结课自测](part-08/README.md#exam)　|　[双轮复核记录](REVIEW.md)　|　[如何运行](#run)　|　[打包下载](https://github.com/Bryce-come/AI-Learning/archive/refs/heads/main.zip)
 
-| 正文 | 实验手册 | 配套数据 |
+| 各篇正文 | 实验手册 | 配套数据 |
 | --- | --- | --- |
 | [第一篇　机器学习基础与数据工程](part-01/README.md) | [16 个实验](part-01/exercises.ipynb) | [7 份练习表](part-01/data/README.md) |
 | [第二篇　文本表示与神经网络](part-02/README.md) | [19 个实验](part-02/exercises.ipynb) | [8 份练习表](part-02/data/README.md) |
-| [第三篇　序列建模、注意力与预训练语言模型](part-03/README.md) | [18 个实验](part-03/exercises.ipynb) | [4 份数据](part-03/data/README.md) |
-| [第四篇　大模型训练、参数高效微调与对齐](part-04/README.md) | [17 个实验](part-04/exercises.ipynb) | [3 份数据](part-04/data/README.md) |
-| [第五篇　提示工程、检索增强与可信评测](part-05/README.md) | [14 个实验](part-05/exercises.ipynb) | [5 份数据](part-05/data/README.md) |
-| [第六篇　智能体、多模态、对话与推荐](part-06/README.md) | [18 个实验](part-06/exercises.ipynb) | [7 份数据](part-06/data/README.md) |
-| [第七篇　模型优化、推理一致性与服务部署](part-07/README.md) | [13 个实验](part-07/exercises.ipynb) | [2 份数据](part-07/data/README.md) |
-| [第八篇　综合项目复盘与结课验收](part-08/README.md) | [17 个实验](part-08/exercises.ipynb) | [6 份数据](part-08/data/README.md) |
+| [第三篇　序列建模、注意力与预训练语言模型](part-03/README.md) · [分章讲义](STUDY.md#part3) | [18 个实验](part-03/exercises.ipynb) | [4 份数据](part-03/data/README.md) |
+| [第四篇　大模型训练、参数高效微调与对齐](part-04/README.md) · [分章讲义](STUDY.md#part4) | [17 个实验](part-04/exercises.ipynb) | [3 份数据](part-04/data/README.md) |
+| [第五篇　提示工程、检索增强与可信评测](part-05/README.md) · [分章讲义](STUDY.md#part5) | [14 个实验](part-05/exercises.ipynb) | [5 份数据](part-05/data/README.md) |
+| [第六篇　智能体、多模态、对话与推荐](part-06/README.md) · [分章讲义](STUDY.md#part6) | [18 个实验](part-06/exercises.ipynb) | [7 份数据](part-06/data/README.md) |
+| [第七篇　模型优化、推理一致性与服务部署](part-07/README.md) · [分章讲义](STUDY.md#part7) | [13 个实验](part-07/exercises.ipynb) | [2 份数据](part-07/data/README.md) |
+| [第八篇　综合项目复盘与结课验收](part-08/README.md) · [分章讲义](STUDY.md#part8) | [17 个实验](part-08/exercises.ipynb) | [7 份数据](part-08/data/README.md) |
 
 ## 第一篇　从一张表到可信的模型
 
@@ -60,10 +62,10 @@
 
 | 章节 | 关键问题 | 实验入口 |
 | --- | --- | --- |
-| [07　RNN、LSTM、GRU 与序列任务](part-03/README.md#ch07) | 生成和分类分别该取哪一步？双向模型何时会泄漏？ | [01–06　字符生成的错位检查](part-03/README.md#lab01) |
-| [08　手写多头注意力与 Transformer 编码器](part-03/README.md#ch08) | 怎样用张量形状、未来扰动和空行检查注意力？ | [07–10　手算两个键的加权读取](part-03/README.md#lab07) |
-| [09　BERT 与 GPT 的训练目标和推理方式](part-03/README.md#ch09) | 同一句话拿来做填空和续写，标签如何移动？ | [11–13　填空、分类和续写的标签表](part-03/README.md#lab11) |
-| [10　实体识别与 FAQ 智能问答](part-03/README.md#ch10) | 实体取对了，为什么还会答错问题？ | [14–18　将 BIO 标签对齐子词](part-03/README.md#lab14) |
+| [07　RNN、LSTM、GRU 与序列任务](part-03/lessons/07.md) | 生成和分类分别该取哪一步？双向模型何时会泄漏？ | [01–06　字符生成的错位检查](part-03/README.md#lab01) |
+| [08　手写多头注意力与 Transformer 编码器](part-03/lessons/08.md) | 怎样用张量形状、未来扰动和空行检查注意力？ | [07–10　手算两个键的加权读取](part-03/README.md#lab07) |
+| [09　BERT 与 GPT 的训练目标和推理方式](part-03/lessons/09.md) | 同一句话拿来做填空和续写，标签如何移动？ | [11–13　填空、分类和续写的标签表](part-03/README.md#lab11) |
+| [10　实体识别与 FAQ 智能问答](part-03/lessons/10.md) | 实体取对了，为什么还会答错问题？ | [14–18　将 BIO 标签对齐子词](part-03/README.md#lab14) |
 
 ## 第四篇　大模型训练、参数高效微调与对齐
 
@@ -71,9 +73,9 @@
 
 | 章节 | 关键问题 | 实验入口 |
 | --- | --- | --- |
-| [11　从训练语料到 Qwen 指令微调](part-04/README.md#ch11) | 如何从原始问答确定真正参与训练的每一个词元？ | [01–07　从记录拆分改为按问题分组](part-04/README.md#lab01) |
-| [12　LoRA、PEFT 与全量微调的公平比较](part-04/README.md#ch12) | 低秩增量改动了哪些矩阵，重新加载后还一样吗？ | [08–12　零增量启动时谁先动](part-04/README.md#lab08) |
-| [13　SFT、RLHF 与 DPO 的目标差异](part-04/README.md#ch13) | 给两个回答交换标签或改变长度，学习方向怎样变？ | [13–17　从成对偏好训练一个奖励头](part-04/README.md#lab13) |
+| [11　从训练语料到 Qwen 指令微调](part-04/lessons/11.md) | 如何从原始问答确定真正参与训练的每一个词元？ | [01–07　从记录拆分改为按问题分组](part-04/README.md#lab01) |
+| [12　LoRA、PEFT 与全量微调的公平比较](part-04/lessons/12.md) | 低秩增量改动了哪些矩阵，重新加载后还一样吗？ | [08–12　零增量启动时谁先动](part-04/README.md#lab08) |
+| [13　SFT、RLHF 与 DPO 的目标差异](part-04/lessons/13.md) | 给两个回答交换标签或改变长度，学习方向怎样变？ | [13–17　从成对偏好训练一个奖励头](part-04/README.md#lab13) |
 
 ## 第五篇　提示工程、检索增强与可信评测
 
@@ -81,9 +83,9 @@
 
 | 章节 | 关键问题 | 实验入口 |
 | --- | --- | --- |
-| [14　先诊断错误，再选 Prompt、RAG 或微调](part-05/README.md#ch14) | 怎样证明问题出在提示、知识、工具或评测标准？ | [01–04　用整数约束复核答案键](part-05/README.md#lab01) |
-| [15　OCR、文本切分与最小 RAG](part-05/README.md#ch15) | 漏了一个小数点、切断一句话和找错页分别在哪里查？ | [05–09　五类识别错误定位](part-05/README.md#lab05) |
-| [16　从向量检索到混合检索、知识图谱与 GraphRAG](part-05/README.md#ch16) | 改写、混合检索和关系图各能补回哪种证据？ | [10–14　把召回数和返回数分开调](part-05/README.md#lab10) |
+| [14　先诊断错误，再选 Prompt、RAG 或微调](part-05/lessons/14.md) | 怎样证明问题出在提示、知识、工具或评测标准？ | [01–04　用整数约束复核答案键](part-05/README.md#lab01) |
+| [15　OCR、文本切分与最小 RAG](part-05/lessons/15.md) | 漏了一个小数点、切断一句话和找错页分别在哪里查？ | [05–09　五类识别错误定位](part-05/README.md#lab05) |
+| [16　从向量检索到混合检索、知识图谱与 GraphRAG](part-05/lessons/16.md) | 改写、混合检索和关系图各能补回哪种证据？ | [10–14　把召回数和返回数分开调](part-05/README.md#lab10) |
 
 ## 第六篇　智能体、多模态、对话与推荐
 
@@ -91,11 +93,11 @@
 
 | 章节 | 关键问题 | 实验入口 |
 | --- | --- | --- |
-| [17　工具调用、ReAct 与可复用 Skill](part-06/README.md#ch17) | 一次重试怎样保证只落一子？地图超时时还能做哪些事？ | [01–05　用四条轴判断胜负](part-06/README.md#lab01) |
-| [18　CLIP、图文检索与多模态工具](part-06/README.md#ch18) | 为什么图文点积没变，同一标签的概率却变了？ | [06–08　双向检索与行列复核](part-06/README.md#lab06) |
-| [19　多模态数据分析助手的故障定位](part-06/README.md#ch19) | 从一条房价记录如何查到视觉消息和最终报告？ | [09–12　同一组数从 CSV 和 XLSX 读入](part-06/README.md#lab09) |
-| [20　任务型对话、状态管理与开放域聊天](part-06/README.md#ch20) | 用户改城市、取消或换任务后，该保留什么？ | [13–15　导入语料并核对短句偏差](part-06/README.md#lab13) |
-| [21　协同过滤、内容推荐与混合排序](part-06/README.md#ch21) | 怎样算出物品邻居、融合内容分，并按时间验收？ | [16–18　用集合核对矩阵的一格](part-06/README.md#lab16) |
+| [17　工具调用、ReAct 与可复用 Skill](part-06/lessons/17.md) | 一次重试怎样保证只落一子？地图超时时还能做哪些事？ | [01–05　用四条轴判断胜负](part-06/README.md#lab01) |
+| [18　CLIP、图文检索与多模态工具](part-06/lessons/18.md) | 为什么图文点积没变，同一标签的概率却变了？ | [06–08　双向检索与行列复核](part-06/README.md#lab06) |
+| [19　多模态数据分析助手的故障定位](part-06/lessons/19.md) | 从一条房价记录如何查到视觉消息和最终报告？ | [09–12　同一组数从 CSV 和 XLSX 读入](part-06/README.md#lab09) |
+| [20　任务型对话、状态管理与开放域聊天](part-06/lessons/20.md) | 用户改城市、取消或换任务后，该保留什么？ | [13–15　导入语料并核对短句偏差](part-06/README.md#lab13) |
+| [21　协同过滤、内容推荐与混合排序](part-06/lessons/21.md) | 怎样算出物品邻居、融合内容分，并按时间验收？ | [16–18　用集合核对矩阵的一格](part-06/README.md#lab16) |
 
 ## 第七篇　模型优化、推理一致性与服务部署
 
@@ -103,9 +105,9 @@
 
 | 章节 | 关键问题 | 实验入口 |
 | --- | --- | --- |
-| [22　量化与剪枝的收益怎样验证](part-07/README.md#ch22) | 一个零权重到底省下了多少字节、多少乘加？ | [01–06　把课堂数字换成可解释的差值](part-07/README.md#lab01) |
-| [23　PyTorch 到 ONNX 的导出、验算与测速](part-07/README.md#ch23) | 同一个 CNN 换了引擎，批量、输出和速度分别怎么验？ | [07–10　先验图，再验接口](part-07/README.md#lab07) |
-| [24　本地大模型、FastAPI 与容器化交付](part-07/README.md#ch24) | 本地模型离线、参数错误和上游超时由谁处理？ | [11–13　用可控上游核对请求契约](part-07/README.md#lab11) |
+| [22　量化与剪枝的收益怎样验证](part-07/lessons/22.md) | 一个零权重到底省下了多少字节、多少乘加？ | [01–06　把课堂数字换成可解释的差值](part-07/README.md#lab01) |
+| [23　PyTorch 到 ONNX 的导出、验算与测速](part-07/lessons/23.md) | 同一个 CNN 换了引擎，批量、输出和速度分别怎么验？ | [07–10　先验图，再验接口](part-07/README.md#lab07) |
+| [24　本地大模型、FastAPI 与容器化交付](part-07/lessons/24.md) | 本地模型离线、参数错误和上游超时由谁处理？ | [11–13　用可控上游核对请求契约](part-07/README.md#lab11) |
 
 ## 第八篇　综合项目复盘与结课验收
 
@@ -113,9 +115,9 @@
 
 | 章节 | 关键问题 | 实验入口 |
 | --- | --- | --- |
-| [25　从信用卡风险评分到可核查的解释](part-08/README.md#ch25) | 类别、概率与解释贡献如何在模型、ONNX 和 API 间对齐？ | [01–05　只用四格计数重建结果](part-08/README.md#lab01) |
-| [26　行情分析智能体的数据核验、序列预测与文字解释](part-08/README.md#ch26) | 序列最后一天和目标日期相差几步？融合真的发生了吗？ | [06–09　用日历发现缺口并打印第一条窗口](part-08/README.md#lab06) |
-| [27　光伏发电预测的时序特征与业务评分](part-08/README.md#ch27) | 哪些站点和日期参与了均分？怎样发现时间泄漏与单位错误？ | [10–17　从两个分片的汇总恢复资格清单](part-08/README.md#lab10) |
+| [25　从信用卡风险评分到可核查的解释](part-08/lessons/25.md) | 类别、概率与解释贡献如何在模型、ONNX 和 API 间对齐？ | [01–05　只用四格计数重建结果](part-08/README.md#lab01) |
+| [26　行情分析智能体的数据核验、序列预测与文字解释](part-08/lessons/26.md) | 序列最后一天和目标日期相差几步？融合真的发生了吗？ | [06–09　用日历发现缺口并打印第一条窗口](part-08/README.md#lab06) |
+| [27　光伏发电预测的时序特征与业务评分](part-08/lessons/27.md) | 哪些站点和日期参与了均分？怎样发现时间泄漏与单位错误？ | [10–17　从两个分片的汇总恢复资格清单](part-08/README.md#lab10) |
 
 ### 结课与项目答辩
 
@@ -127,7 +129,7 @@
 
 ## 运行实验
 
-在 GitHub 上可直接阅读正文与实验手册。想运行代码时，先下载并解压整个仓库，或使用 Git 克隆仓库。进入包含 `part-01` 至 `part-08` 的根目录，使用 Python 3.13 创建虚拟环境。首次安装依赖需要联网。下面以第二篇为例，学习其他篇时，把两条命令里的 `part-02` 换为相应目录名即可。
+[分章讲义的示例与运行环境](STUDY.md#run)单独列出，以下命令用于原有实验手册。在 GitHub 上可直接阅读正文与实验手册。想运行代码时，先下载并解压整个仓库，或使用 Git 克隆仓库。进入包含 `part-01` 至 `part-08` 的根目录，使用 Python 3.13 创建虚拟环境。首次安装依赖需要联网。下面以第二篇为例，学习其他篇时，把两条命令里的 `part-02` 换为相应目录名即可。
 
 **Windows PowerShell**
 

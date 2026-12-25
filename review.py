@@ -156,13 +156,140 @@ def check(part):
         print(f"part-{part:02}  追加反例通过",flush=True)
 
 
+def check_lesson(chapter, verbose):
+    matches = list(ROOT.glob(f"part-*/lessons/{chapter:02}.md"))
+    assert len(matches) == 1, f"缺少或重复的讲义 {chapter}"
+    doc = matches[0].read_text(encoding="utf-8-sig")
+    blocks = re.findall(r"^```python\n(.*?)^```", doc, re.S | re.M)
+    assert len(blocks) == (2 if chapter in {10, 16} else 1)
+    for i, code in enumerate(blocks, 1):
+        scope = {"__name__": "__main__"}
+        with redirect_stdout(io.StringIO()) as output:
+            exec(compile(code, f"lesson-{chapter:02}/block-{i}", "exec"), scope)
+        if verbose:
+            print(output.getvalue(), end="")
+        check_result(chapter, i, scope)
+    print(f"讲义 {chapter:02}  {len(blocks)} 段代码及复算通过", flush=True)
+
+
+def check_result(chapter, i, g):
+    """从讲义以外的等式、边界输入或项目事实做第二次核对。"""
+    import numpy as np
+    if chapter == 7:
+        assert [(g["rows"][j] == 1).sum().item() for j in g["te"]] == [3, 2]
+        assert set(g["vocab"].values()) == set(range(2,len(g["vocab"])+2))
+    elif chapter == 8:
+        assert g["a"].shape == (2,2,3,5)
+        assert g["grad"].sum(-1).abs().max() < 1e-10
+        assert not g["a"][1,:,:,3:].any()
+    elif chapter == 9:
+        assert g["trained"].logits.shape == (4,2)
+        assert g["tok"].unk_token_id in g["tok"]("未到")["input_ids"]
+    elif chapter == 10 and i == 1:
+        np.testing.assert_allclose(g["prob"].numpy(), np.array([1,3,2,3])/9)
+        np.testing.assert_allclose(g["e"].grad.numpy(), [[-5/9,5/9],[1/3,-1/3]])
+    elif chapter == 10:
+        assert g["final"].shape == (4,10)
+        assert g["final"].argmax(1).tolist() == [0,0,1,8]
+        np.testing.assert_allclose(g["index"].norm(dim=1).numpy(),1,atol=1e-6)
+        expect_value_error(g["encode"], ["好", " "])
+        expect_value_error(g["encode"], [])
+    elif chapter == 11:
+        assert g["labels"].tolist() == [[-100,-100,-100,4,5,6],[-100,-100,-100,7,6,-100]]
+    elif chapter == 12:
+        assert sum(g["counts"].values()) == 179
+        assert all("lora_" not in k for k,_ in g["merged"].named_parameters())
+    elif chapter == 13:
+        np.testing.assert_allclose(g["policy"].grad[3].numpy(), [0,0,0,0,-.25,.25,0])
+    elif chapter == 14:
+        assert g["paired"].sum().to_dict() == {"few":3,"role":3,"step":4,"zero":1}
+    elif chapter == 15:
+        status, hits = g["evidence"]([g["page"]],"R-17")
+        left, right = hits[0][2]
+        assert status == "七" and g["page"]["text"][left:right] == hits[0][3]
+        assert g["evidence"](g["docs"],"R-1")[0] == "缺证据"
+    elif chapter == 16:
+        if i == 1:
+            assert g["df"]["R-71"] == 1 and g["mixed"][0] == "r1"
+            assert g["bm25"]("R-99",g["bags"]["r1"]) == 0
+        else:
+            assert {r["doc"] for r in g["facts"]} == {"A24","A25"}
+    elif chapter == 17:
+        db = g["sqlite3"].connect(":memory:")
+        try:
+            db.executescript("""
+            CREATE TABLE orders(id,owner,slot,version);
+            CREATE TABLE receipts(owner,req,oid,ver,slot,result,PRIMARY KEY(owner,req));
+            INSERT INTO orders VALUES ('o1','u1','18:00',4);
+            """)
+            g["db"] = db
+            assert g["change"](*g["args"][:-1], False) == "需确认"
+            assert db.execute("SELECT version FROM orders").fetchone() == (4,)
+            assert g["change"](*g["args"]) == 5
+            assert g["change"](*g["args"]) == 5
+            assert db.execute("SELECT version FROM orders").fetchone() == (5,)
+        finally:
+            db.close()
+    elif chapter == 18:
+        np.testing.assert_allclose(g["actual"].sum().item(),0,atol=1e-6)
+        assert g["pair_loss"](g["s2"]) < g["pair_loss"](g["s"])
+    elif chapter == 19:
+        assert g["report"]["increase_pct"] == "87.49"
+        assert g["report"]["sources"][1]["H"]["sheet"] == "homes"
+        expect_value_error(g["evidence"], "homes.xlsx","info")
+        for raw in ("", "N/A", float("nan"), "Infinity", None):
+            expect_value_error(g["price"], raw)
+    elif chapter == 20:
+        apply = g["apply"]
+        old = apply("丙","meal",{"city":"北京","time":"今晚"})[1]
+        for confirm in (True, 1.0, "1", None):
+            assert apply("丙","confirm",confirm=confirm) == "确认失效"
+        apply("丙","cancel")
+        assert apply("丙","confirm",confirm=old) == "确认失效"
+        assert apply("丙","correct",{"time":"明晚"})=="请先说明任务"
+    elif chapter == 21:
+        np.testing.assert_allclose(g["summary"].values,[5/6,5/6,4/6,(3+2/np.log2(3))/6])
+    elif chapter == 22:
+        fn = g["project"]
+        expect_value_error(fn,g["x"],g["w"],0,0)
+        assert fn(g["x"],g["w"],-1.,3.)[1] == 1
+        assert fn(g["x"],g["w"],-1.,8.)[1] == 0
+    elif chapter == 23:
+        assert g["session"].get_inputs()[0].shape == ["batch",3,8,8]
+        assert g["actual"].shape[0] == 16
+    elif chapter == 24:
+        assert [r.json().get("error") for r in g["replies"]] == [None,"bad_response","bad_response","timeout"]
+    elif chapter == 25:
+        a,b = g["a"],g["b"]
+        np.testing.assert_allclose(b,9*a/(1+8*a))
+        assert not set(g["cal"]) & set(g["tr"])
+    elif chapter == 26:
+        assert g["train_targets"].tolist() == list(range(60,216))
+        assert g["first_by_windows"] - g["first_by_rows"] == 12
+    elif chapter == 27:
+        a = g["summary"]
+        valid = a[(a.train>=100)&(a.test>=10)]
+        assert (len(valid), valid.dates.sum(), valid.valid_days.sum()) == (13,1548,1545)
+        assert (a.pairs1-a.exact1).sum()==4553 and (a.pairs4-a.exact4).sum()==17496
+        first = g["both"].iloc[0]
+        assert (first.ts-first.row_time).total_seconds()==34*3600
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("请启用断言，不要使用优化模式")
     parser = argparse.ArgumentParser()
-    parser.add_argument("parts",nargs="*",type=int,help="篇号，默认运行 3 至 8")
+    parser.add_argument("--lessons",action="store_true",help="改为检查各章讲义，数字使用章号")
+    parser.add_argument("parts",nargs="*",type=int,help="默认篇号 3 至 8，讲义模式章号 7 至 27")
     args = parser.parse_args()
     os.chdir(ROOT)
+    if args.lessons:
+        os.environ.update(HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",USE_TF="0")
+        for n in args.parts or range(7,28):
+            if not 7<=n<=27:
+                parser.error("独立讲义章号应在 7 至 27 之间")
+            check_lesson(n,verbose=bool(args.parts))
+        raise SystemExit(0)
     for n in args.parts or range(3,9):
         if not 1<=n<=8:
             parser.error("篇号应在 1 至 8 之间")

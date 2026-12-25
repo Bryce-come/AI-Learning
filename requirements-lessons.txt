@@ -1,0 +1,19 @@
+numpy==2.3.1
+pandas==2.2.3
+scipy==1.15.1
+torch==2.7.0
+gensim==4.4.0
+transformers==4.51.3
+peft==0.15.2
+tokenizers==0.21.1
+accelerate==1.7.0
+huggingface-hub==0.31.2
+safetensors==0.5.3
+networkx==3.4.2
+openpyxl==3.1.5
+onnx==1.18.0
+onnxruntime==1.22.1
+protobuf==5.29.5
+scikit-learn==1.6.1
+lightgbm==4.6.0
+-r part-07/service-requirements.txt
