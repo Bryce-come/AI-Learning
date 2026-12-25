@@ -4,6 +4,8 @@
 
 **[打开 132 个在线实验](https://bryce-come.github.io/AI-Learning/labs/)**　无需安装 Python。先试试[修改成绩表并运行](https://bryce-come.github.io/AI-Learning/run/01/01/)或[画一张分布图](https://bryce-come.github.io/AI-Learning/run/01/05/)，数据会自动加载。每题都有实验目的、操作步骤、可定位的代码讲解、预期结果和带提示的思考题。46 道浏览器适配题另附原版代码、两版实跑记录和差异说明。
 
+**[在线答题](https://bryce-come.github.io/AI-Learning/run/01/01/#quiz)**　132 个实验各有一道单选题，提交后显示答案解析。通过[学习进度](https://bryce-come.github.io/AI-Learning/progress/)继续上次实验、查看各章待练的知识点，或打开[错题本](https://bryce-come.github.io/AI-Learning/progress/#mistakes)重做。记录仅保存在当前浏览器。
+
 **[零基础先读这里](START.md)**　用六个分数学会跑第一段 Python，再用一张单价表读懂矩阵乘法。遇到公式可以回查[数学符号](START.md#notation)和[导数](START.md#slope)。
 
 **[从课程讲义开始读](STUDY.md)**　先看原理、推导和手算案例，再按问题查找项目代码与实验。全课 27 章，每章有独立讲义、图解、章末自测和对应实验。初学可从[第 01 章](part-01/lessons/01.md)顺序阅读。

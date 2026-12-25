@@ -10,10 +10,11 @@ export function playground(job,index,version){
   const step=(n,caption,arrow)=>jobs[n]?`<a href="${base}run/${jobs[n].id}/" title="${esc(jobs[n].title)}">${icon(arrow,16)}${caption}</a>`:'';
   const files=[...data.map(n=>['files/'+folder+'/data/',n]),...models.map(n=>['assets/models/',n])];
   return `<main id="main" class="playground" data-job="${id}">
-    <div class="lab-crumb"><a href="${base}labs/#part${part}">实验目录</a>${icon('ChevronRight',14)}<a href="${base+unit.lab.route}#labs">${label}　${esc(unit.title)}</a></div>
+    <div class="lab-crumb"><a href="${base}labs/#part${part}">实验目录</a>${icon('ChevronRight',14)}<a href="${base+unit.lab.route}#labs">${label}　${esc(unit.title)}</a><a href="${base}progress/" data-total>学习进度</a></div>
     <div class="lab-heading"><h1><small>实验 ${num}</small>${esc(title)}</h1>
       <a href="${base+unit.lab.route}#lab${num}">${icon('BookOpenText',17)}题目与讲解</a></div>
     ${note?`<p class="port"><b>浏览器版</b>${esc(note)}</p>`:''}
+    <div id="storage-status" role="status"></div>
     ${guide(job,colab)}
     <section class="workspace" aria-label="在线 Python 实验">
       <div class="bench">

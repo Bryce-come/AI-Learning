@@ -1,3 +1,4 @@
+import {dashboard,syllabus} from './questions.mjs';
 import {jobs} from './labs.mjs';
 import {playground} from './playground.mjs';
 import {buildSync} from 'esbuild';
@@ -18,8 +19,8 @@ function copy(from,to) {
   fs.mkdirSync(path.dirname(out+to),{recursive:true});
   fs.copyFileSync(from,out+to);
 }
-const uiVersion = createHash('sha256').update(fs.readFileSync('editor.js')).update(fs.readFileSync('worker.mjs')).update(fs.readFileSync('app.js')).update(fs.readFileSync('style.css')).digest('hex').slice(0,10);
-for(const file of ['style.css','app.js']) copy(file,'assets/'+file);
+const uiVersion = createHash('sha256').update(fs.readFileSync('editor.js')).update(fs.readFileSync('worker.mjs')).update(fs.readFileSync('app.js')).update(fs.readFileSync('style.css')).update(fs.readFileSync('study.js')).digest('hex').slice(0,10);
+for(const file of ['style.css','app.js','study.js']) copy(file,'assets/'+file);
 write('assets/mark.svg',mark);
 write('assets/cover.svg',cover());
 for(const dep of ['katex','highlight.js','lucide']) copy('node_modules/'+dep+'/LICENSE','assets/'+dep+'-LICENSE.txt');
@@ -27,7 +28,7 @@ const katexCSS=fs.readFileSync('node_modules/katex/dist/katex.min.css','utf8').r
 write('assets/katex.css',katexCSS);
 for(const font of fs.readdirSync('node_modules/katex/dist/fonts').filter(f=>f.endsWith('woff2'))) copy('node_modules/katex/dist/fonts/'+font,'assets/fonts/'+font);
 
-const nav = [['','课程目录'],['path/','学习路线'],['labs/','实验手册'],['practice/','章节自测']];
+const nav = [['','课程目录'],['path/','学习路线'],['labs/','实验手册'],['practice/','章节自测'],['progress/','学习进度']];
 const labCount = parts.reduce((n,p)=>n+p.count,0);
 const downloads=github+'/archive/refs/heads/main.zip';
 const link=(url,label,cls='')=>`<a href="${base+url}" class="${cls}">${label}</a>`;
@@ -77,6 +78,7 @@ function dialogs(p,outline) {
     </dialog><div id="notice" role="status"></div>`;
 }
 function frame(p,body,outline='') {
+  const study=p.route.startsWith('run/') || ['labs/','progress/'].includes(p.route);
   const title = p.route ? p.title + ' · AI 学习笔记' : 'AI 学习笔记 · 从零开始学 AI';
   const description = p.n ? p.text.split('\n').filter(s=>s.length>20 && !/^[#>[|]/.test(s))[0].slice(0,120) :
     '从机器学习基础到大模型与真实项目，8 篇课程、27 章讲义、132 个实验。配套数学推导、分章图解、自测与代码。';
@@ -90,7 +92,8 @@ function frame(p,body,outline='') {
   ${p.file?`<link rel="stylesheet" href="${base}assets/katex.css">`:''}
   <link rel="stylesheet" href="${base}assets/style.css?v=${uiVersion}">
   <script defer src="${base}assets/app.js?v=${uiVersion}"></script>
-  </head><body data-base="${base}" data-lesson="${p.n||''}">
+  ${study?`<script type="module" src="${base}assets/study.js?v=${uiVersion}"></script>`:''}
+  </head><body ${study?`data-syllabus="${syllabus}" `:''}data-base="${base}" data-lesson="${p.n||''}">
   <a class="skip" href="#main">跳至正文</a>${header(p.route)}
   ${body}
   <footer><div class="wrap"><strong>AI 学习笔记</strong>${link('resources/','课程资料')}${link('review/','复核记录')}<a href="${downloads}">${icon('Download',16)} 打包下载</a></div></footer>
@@ -124,13 +127,13 @@ function home() {
 }
 function labs() {
   return `<main id="main" class="wrap lab-index"><h1>实验手册</h1>
-    <p>共 ${labCount} 个实验。每题都有操作步骤、逐题讲解、预期结果和思考题。打开即可运行 Python，配套数据自动加载。</p>
-    <div class="lab-tools">${iconLink('run/01/01/','Play','运行第一个实验','primary')}<a href="${downloads}" class="secondary">${icon('Download',18)}下载完整课程</a></div>
+    <p>共 ${labCount} 个实验。打开即可运行 Python，配套数据自动加载。按步骤核对输出，在「思考题」提交答案、查看解析，答错的题会自动收进错题本。</p>
+    <div class="lab-tools">${iconLink('run/01/01/','Play','运行第一个实验','primary')}<a href="${downloads}" class="secondary">${icon('Download',18)}下载完整课程</a><a href="${base}progress/" data-total>学习进度</a><a href="${base}progress/#mistakes" data-wrong>错题本</a></div>
     ${parts.map(({i,label,title,lab,data,folder,count})=>`<section id="part${pad(i)}"><div class="lab-row tone${i}">
     <span class="tile">${emblem(i)}</span>
     <div><small>${label}　${count} 个实验</small><h2>${link(lab.route+'#labs',esc(title))}</h2></div>
     <div class="lab-actions">${iconLink(lab.route+'#labs','FlaskConical','查看实验') }${iconLink(data.route,'Database','数据')}<a href="${base}files/${folder}/exercises.ipynb" download>${icon('Download',16)}Notebook</a></div></div>
-    <details class="job-list" ${i===1?'open':''}><summary>${icon('Play',15)}在线实验目录 ${icon('ChevronDown',15)}</summary><div>${jobs.filter(j=>j.folder===folder).map(j=>link('run/'+j.id+'/',`<span>${j.id.slice(-2)}</span>${esc(j.title)}${icon('ChevronRight',15)}`)).join('')}</div></details></section>`).join('')}
+    <details class="job-list" ${i===1?'open':''}><summary>${icon('Play',15)}在线实验目录 ${icon('ChevronDown',15)}</summary><div>${jobs.filter(j=>j.folder===folder).map(j=>link('run/'+j.id+'/',`<span>${j.id.slice(-2)}</span>${esc(j.title)}<small data-topic-id="${j.id}"></small>${icon('ChevronRight',15)}`)).join('')}</div></details></section>`).join('')}
     </main>`;
 }
 function reader(p) {
@@ -166,6 +169,7 @@ function reader(p) {
 }
 
 write('index.html',frame({route:''},home()));
+write('progress/index.html',frame({route:'progress/',title:'学习进度'},dashboard()));
 write('labs/index.html',frame({route:'labs/',title:'实验手册'},labs()));
 for(const p of pages.values()) write(p.route+'index.html',reader(p));
 for(const file of files) copy('../'+file,'files/'+file);
@@ -177,6 +181,6 @@ for(const [index,job] of jobs.entries()){
 }
 write('search.json',JSON.stringify(search));
 write('404.html',frame({route:'404.html',title:'页面未找到'},`<main id="main" class="wrap lab-index"><h1>没有找到这个页面</h1><p>可以在顶部搜索章节名称，或从课程目录重新进入。</p>${link('','回到课程目录','primary')}</main>`));
-write('sitemap.xml',`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['','labs/',...Array.from(pages.values(),p=>p.route)].map(s=>`<url><loc>${site+s}</loc></url>`).join('')}</urlset>`);
+write('sitemap.xml',`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['','labs/','progress/',...Array.from(pages.values(),p=>p.route)].map(s=>`<url><loc>${site+s}</loc></url>`).join('')}</urlset>`);
 write('.nojekyll','');
 console.log(`${pages.size} 份课程文档、${files.size} 份资源、${search.length} 条搜索记录`);

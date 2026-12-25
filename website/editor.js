@@ -91,7 +91,10 @@ function run(){
     worker.onmessage=({data:{type,text}})=>{
       if(instance!==worker || !active) return;
       if(type==='stage') status.textContent=text;
-      else if(type==='done') finish('运行完成');
+      else if(type==='done'){
+        finish('运行完成');
+        window.dispatchEvent(new Event('ai-run-success'));
+      }
       else if(type==='error') fail(text);
       else if(['stdout','stderr','plot'].includes(type)) append(type,text);
     };
@@ -128,6 +131,17 @@ for(const [i,tab] of tabs.entries()){
     }
   };
 }
+function openQuiz(){
+  if(location.hash!=='#quiz') return;
+  selectTab(el('tab-think'));
+  requestAnimationFrame(()=>guide.scrollIntoView({block:'start'}));
+}
+openQuiz();
+window.addEventListener('hashchange',openQuiz);
+el('read-code').onclick=()=>{
+  selectTab(el('tab-walk'),true);
+  guide.scrollIntoView({block:'start'});
+};
 el('match-guide').onclick=()=>{
   selectTab(el('tab-expect'),true);
   guide.scrollIntoView({block:'start'});

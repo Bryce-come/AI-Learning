@@ -1,3 +1,4 @@
+import {exerciseOptions,exerciseReview} from './quiztest.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {preview} from './preview.mjs';
@@ -8,7 +9,8 @@ const url=process.env.SITE_URL||'http://127.0.0.1:'+server.address().port+base;
 const browser=await chromium.launch();
 const errors=[];
 async function tab(width,phone=false){
-  const p=await browser.newPage({viewport:{width,height:820},isMobile:phone,hasTouch:phone,locale:'zh-CN'});
+  const context=await browser.newContext({viewport:{width,height:820},isMobile:phone,hasTouch:phone,locale:'zh-CN'});
+  const p=await context.newPage();
   p.setDefaultTimeout(25000);
   p.on('pageerror',e=>errors.push(e.message));
   p.on('response',r=>{if(r.status()>=400) errors.push(r.status()+' '+r.url());});
@@ -32,6 +34,7 @@ async function change(p,code){
   await p.keyboard.insertText(code);
 }
 try{
+  await exerciseReview(tab,url);
   const p=await tab(1340);
   await p.goto(url+'labs/01/#lab01');
   await p.locator('.run-link').first().click();
@@ -48,6 +51,7 @@ try{
   await p.click('#run');
   await complete(p);
   assert.match(await p.textContent('#output'),/6 4 57\.5/);
+  assert(await p.evaluate(()=>JSON.parse(localStorage.getItem('ai-exercise-v1-01/01')).ran>0));
   await p.click('#match-guide');
   assert(await p.isVisible('#panel-expect'));
   await p.click('#tab-steps');
@@ -61,9 +65,11 @@ try{
   await p.reload();
   await ready(p);
   assert.match(await p.textContent('.cm-content'),/17\*19/);
+  await p.evaluate(()=>localStorage.removeItem('ai-exercise-v1-01/01'));
   await change(p,'print("测试")\n1/0');
   await p.click('#run');
   await complete(p,'运行失败');
+  assert.equal(await p.evaluate(()=>localStorage.getItem('ai-exercise-v1-01/01')),null);
   assert.match(await p.textContent('#output'),/ZeroDivisionError/);
   await change(p,'print("已恢复")');
   await p.click('#run');
@@ -134,7 +140,14 @@ try{
         return issues;
       });
       assert.deepEqual(problems,[],j.id+' '+problems.join(','));
+      await exerciseOptions(narrow,j.id);
     }
+    await narrow.goto(url+'progress/#fixed');
+    assert.equal(await narrow.textContent('#passed'),'132');
+    assert.equal(await narrow.textContent('#percentage'),'100%');
+    assert.equal(await narrow.locator('.topic-row:visible').count(),132);
+    assert(await narrow.isHidden('#next'));
+    console.log('132 题全部 396 个选项判题、解析与订正后进度通过');
     await narrow.close();
   }
   assert.deepEqual(errors,[]);

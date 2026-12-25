@@ -1,3 +1,4 @@
+import {questions,syllabus} from './questions.mjs';
 import {guides} from './guide.mjs';
 import {jobs} from './labs.mjs';
 import fs from 'node:fs';
@@ -23,7 +24,7 @@ assert.equal(parts.reduce((n,p)=>n+p.count,0),132);
 assert.equal(docs.size,48);
 assert.equal(pages.size,docs.size);
 assert.equal(new Set(index.map(r=>r.url)).size,index.length,'搜索结果地址重复');
-for (const route of ['', 'labs/', ...docs.keys(), ...jobs.map(j=>'run/'+j.id+'/'), '404.html']) {
+for (const route of ['', 'labs/', 'progress/', ...docs.keys(), ...jobs.map(j=>'run/'+j.id+'/'), '404.html']) {
   const html=read(route+(route.endsWith('html')?'':'index.html'));
   assert(!/C:\\Users|E:\\培训|file:\/\/|localhost:\d+\/AI-Learning|class="katex-error"/i.test(html),route);
   const nodes=tree(parse(html)).filter(t=>t.tagName);
@@ -41,10 +42,32 @@ for (const route of ['', 'labs/', ...docs.keys(), ...jobs.map(j=>'run/'+j.id+'/'
   if(route==='') assert.equal(classes('unit').length,27);
   if(route==='practice/') assert.equal(classes('answer').length,27);
   if(route==='labs/') assert.equal(classes('job-list').flatMap(el=>tree(el).filter(e=>e.tagName==='a')).length,132);
+  if(['progress/','labs/'].includes(route)||route.startsWith('run/')){
+    assert.equal(attr(tags('body')[0],'data-syllabus'),syllabus);
+    assert(tags('script').some(el=>attr(el,'src')?.includes('assets/study.js')));
+  }
+  if(route==='progress/'){
+    assert.equal(classes('study-chapter').length,27);
+    assert.deepEqual(classes('topic-row').map(el=>attr(el,'data-item')),[...questions.keys()]);
+    for(const row of classes('topic-row')){
+      const q=questions.get(attr(row,'data-item'));
+      assert(txt(row).includes(q.topic) && txt(row).includes(q.question),q.id);
+    }
+    for(const chapter of classes('study-chapter')){
+      const items=tree(chapter).filter(el=>has(el,'topic-row'));
+      assert(items.length && items.every(el=>questions.get(attr(el,'data-item')).chapter.n===attr(chapter,'data-chapter')));
+    }
+  }
   if(route.startsWith('run/')){
     const id=route.slice(4,-1);
     const job=jobs.find(j=>j.id===id);
     const g=guides.get(id);
+    const q=questions.get(id);
+    const form=nodes.find(el=>attr(el,'id')==='quiz');
+    assert.equal(attr(form,'data-key'),String(q.answer),id);
+    assert.deepEqual(classes('choice').map(el=>txt(tree(el).find(t=>t.tagName==='span'))),q.options,id);
+    assert(txt(form).includes(q.explanation) && txt(form).includes(q.topic),id);
+    assert(tree(form).some(el=>attr(el,'href')===base+q.chapter.route),id);
     const panel=name=>txt(nodes.find(n=>attr(n,'id')==='panel-'+name));
     assert(txt(classes('aim')[0]).includes(g.goal),id);
     assert(panel('steps').includes(g.task) && panel('walk').includes(g.explain),id);
