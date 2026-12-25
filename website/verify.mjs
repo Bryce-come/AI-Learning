@@ -1,3 +1,4 @@
+import {guides} from './guide.mjs';
 import {jobs} from './labs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -43,6 +44,16 @@ for (const route of ['', 'labs/', ...docs.keys(), ...jobs.map(j=>'run/'+j.id+'/'
   if(route.startsWith('run/')){
     const id=route.slice(4,-1);
     const job=jobs.find(j=>j.id===id);
+    const g=guides.get(id);
+    const panel=name=>txt(nodes.find(n=>attr(n,'id')==='panel-'+name));
+    assert(txt(classes('aim')[0]).includes(g.goal),id);
+    assert(panel('steps').includes(g.task) && panel('walk').includes(g.explain),id);
+    assert(panel('expect').includes(g.expect) && panel('think').includes(g.question) && panel('think').includes(g.hint),id);
+    assert.equal(classes('show-line').length,2);
+    assert.equal(attr(classes('lab-guide')[0],'data-focus'),g.focus);
+    const snippets=classes('source-cell').map(el=>txt(tree(el).find(n=>n.tagName==='pre')));
+    assert.deepEqual(snippets,job.note?[g.original,g.prelude]:[],id+' 原版对照');
+    if(job.note) assert(panel('compare').includes(g.compare) && panel('compare').includes(g.observation),id);
     assert.deepEqual(JSON.parse(read('jobs/'+id+'.json')),job);
     assert.equal(txt(nodes.find(el=>attr(el,'id')==='editor')),job.code);
     for(const name of job.data) assert(fs.existsSync(dir+'files/'+job.folder+'/data/'+name),id+' '+name);

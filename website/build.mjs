@@ -124,7 +124,7 @@ function home() {
 }
 function labs() {
   return `<main id="main" class="wrap lab-index"><h1>实验手册</h1>
-    <p>共 ${labCount} 个实验。选择题目即可编辑并运行 Python，配套数据自动加载，无需安装环境。</p>
+    <p>共 ${labCount} 个实验。每题都有操作步骤、逐题讲解、预期结果和思考题。打开即可运行 Python，配套数据自动加载。</p>
     <div class="lab-tools">${iconLink('run/01/01/','Play','运行第一个实验','primary')}<a href="${downloads}" class="secondary">${icon('Download',18)}下载完整课程</a></div>
     ${parts.map(({i,label,title,lab,data,folder,count})=>`<section id="part${pad(i)}"><div class="lab-row tone${i}">
     <span class="tile">${emblem(i)}</span>

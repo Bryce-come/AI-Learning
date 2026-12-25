@@ -17,7 +17,7 @@ print("平均交叉熵",ce(z,y))
 assert np.array_equal(x[:,1:],y[:,:-1]) and z.shape[:2]==y.shape
 
 # %% 03
-# 用可微的门控方程对照五种模型。默认缩短到 8 轮和一颗种子，可改回 30 轮及三颗种子。
+# 用可微的门控方程对照五种模型。默认缩短到 8 轮和一个随机种子，可改回 30 轮及三个种子。
 d = table("films")
 tr,te = [0,1,3,4,5,7],[2,6]
 v = {w:i+2 for i,w in enumerate(sorted({w for i in tr for w in d.text[i].split()}))}
@@ -119,6 +119,7 @@ W = rng.normal(0,.1,(64,192))
 O = rng.normal(0,.1,(64,64))
 def attention(x,valid):
     B,T,D = x.shape
+    assert D%4==0, '特征宽度必须能被头数整除'
     def heads(z):
         return z.reshape(B,T,4,D//4).swapaxes(1,2)
     q,k,v = map(heads,np.split(x@W,3,axis=-1))

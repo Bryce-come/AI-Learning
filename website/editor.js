@@ -106,6 +106,55 @@ function save(text){
   }catch{el('saved').textContent='浏览器未允许保存';}
   stale();
 }
+const guide=document.querySelector('.lab-guide');
+const tabs=[...guide.querySelectorAll('[role=tab]')];
+function selectTab(tab,focus=false){
+  for(const button of tabs){
+    const selected=button===tab;
+    button.tabIndex=selected?0:-1;
+    button.setAttribute('aria-selected',String(selected));
+    el(button.getAttribute('aria-controls')).hidden=!selected;
+  }
+  if(focus) tab.focus({preventScroll:true});
+}
+for(const [i,tab] of tabs.entries()){
+  tab.onclick=()=>selectTab(tab);
+  tab.onkeydown=e=>{
+    const last=tabs.length-1;
+    const move={ArrowLeft:i?i-1:last,ArrowRight:i===last?0:i+1,Home:0,End:last};
+    if(Object.hasOwn(move,e.key)){
+      e.preventDefault();
+      selectTab(tabs[move[e.key]],true);
+    }
+  };
+}
+el('match-guide').onclick=()=>{
+  selectTab(el('tab-expect'),true);
+  guide.scrollIntoView({block:'start'});
+};
+const jumps=guide.querySelectorAll('.show-line');
+function trackLine(){
+  const doc=view.state.doc;
+  const focus=guide.dataset.focus;
+  const text=doc.toString();
+  const start=text.indexOf(focus);
+  const single=start>=0 && start===text.lastIndexOf(focus);
+  const number=single?doc.lineAt(start).number:null;
+  el('line-notice').textContent='';
+  for(const jump of jumps){
+    jump.disabled=false;
+    jump.querySelector('span').textContent=single?'定位第 '+number+' 行':'定位原语句';
+    jump.onclick=()=>{
+      if(!single){
+        el('line-notice').textContent='当前代码中无法唯一定位「'+focus+'」。可在「代码讲解」查看原语句，你的修改已保留。';
+        return;
+      }
+      view.dispatch({selection:{anchor:start,head:start+focus.length},effects:EditorView.scrollIntoView(start,{y:'center'})});
+      if(!matchMedia('(pointer: coarse)').matches) view.focus();
+      el('editor').closest('.bench').scrollIntoView({block:'nearest'});
+    };
+  }
+}
 async function init(){
   const response=await fetch(base+'jobs/'+id+'.json'+version);
   if(!response.ok) throw Error('无法读取实验 '+id);
@@ -119,10 +168,11 @@ async function init(){
       python(),indentUnit.of('    '),theme.of(colors()),EditorView.lineWrapping,
       EditorView.contentAttributes.of({'aria-label':'实验代码',autocapitalize:'off',autocorrect:'off'}),
       keymap.of([{key:'Mod-Enter',run(){run();return true;}},indentWithTab]),basicSetup,
-      EditorView.updateListener.of(update=>{if(update.docChanged) save(update.state.doc.toString());})
+      EditorView.updateListener.of(update=>{if(update.docChanged){save(update.state.doc.toString());trackLine();}})
     ]
   });
   save(doc);
+  trackLine();
   new MutationObserver(()=>view.dispatch({effects:theme.reconfigure(colors())})).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});
   el('reset').onclick=()=>{
     if(view.state.doc.toString()===job.code || !confirm('恢复本题初始代码？当前修改将被覆盖。')) return;

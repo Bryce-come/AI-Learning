@@ -72,6 +72,7 @@ assert not np.allclose(whole,naive)
 # 只让 A、B 参与求导，独立检查零初始化后的两次梯度。
 rng = np.random.default_rng(4)
 x,W = rng.normal(size=(8,5)),rng.normal(size=(3,5))
+base = W.copy()
 p = [rng.normal(0,.1,(2,5)),np.zeros((3,2))]
 def loss(p):
     A,B = p
@@ -81,6 +82,7 @@ for step in range(2):
     print(step,loss(p),np.linalg.norm(g[0]),np.linalg.norm(g[1]))
     assert (np.linalg.norm(g[0])==0)==(step==0)
     p = [w-.1*dw for w,dw in zip(p,g)]
+    assert np.array_equal(W,base)
 
 # %% 09
 # 同一教师矩阵，使用手写 Adam 和自动求导比较秩一、二、四与全量更新。

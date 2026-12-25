@@ -37,10 +37,24 @@ try{
   await p.locator('.run-link').first().click();
   await ready(p);
   assert(p.url().endsWith('/run/01/01/'));
+  await p.focus('#tab-steps');
+  await p.keyboard.press('ArrowRight');
+  assert(await p.isVisible('#panel-walk'));
+  await p.click('#panel-walk .show-line');
+  await p.waitForFunction(()=>document.getSelection().toString()==='drop_duplicates');
+  await p.click('#tab-think');
+  await p.click('.hint summary');
+  assert(await p.isVisible('.hint p'));
   await p.click('#run');
   await complete(p);
   assert.match(await p.textContent('#output'),/6 4 57\.5/);
+  await p.click('#match-guide');
+  assert(await p.isVisible('#panel-expect'));
+  await p.click('#tab-steps');
   await change(p,'print(pd.read_csv(DATA/"iris.csv").shape, 17*19)');
+  await p.click('#panel-steps .show-line');
+  assert.match(await p.textContent('#line-notice'),/无法唯一定位/);
+  await p.click('.cm-content');
   await p.keyboard.press('Control+Enter');
   await complete(p);
   assert.match(await p.textContent('#output'),/150, \d+\) 323/);
@@ -91,13 +105,35 @@ try{
       await ready(phone);
     }
   }
+  await phone.click('#tab-compare');
+  await phone.locator('.source-cell summary').first().tap();
+  assert(await phone.locator('.source-cell pre').first().isVisible());
   await phone.close();
   if(!process.env.SITE_URL){
     const narrow=await tab(320,true);
     for(const j of jobs){
       await narrow.goto(url+'run/'+j.id+'/');
       await ready(narrow);
-      assert.equal(await narrow.locator('#output img').count(),0);
+      // Walk the guide at the narrowest width and verify the selected statement.
+      const problems=await narrow.evaluate(async()=>{
+        const guide=document.querySelector('.lab-guide');
+        const issues=[];
+        const jump=guide.querySelector('.show-line');
+        if(!jump.textContent.includes('第')) issues.push('定位不可用');
+        jump.click();
+        await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+        if(!document.querySelector('.cm-content').textContent.includes(guide.dataset.focus)) issues.push('目标代码未显示');
+        for(const tab of guide.querySelectorAll('[role=tab]')){
+          tab.click();
+          const panel=document.getElementById(tab.getAttribute('aria-controls'));
+          if(panel.hidden || !panel.innerText.trim()) issues.push(tab.id);
+          for(const details of panel.querySelectorAll('details')) details.open=true;
+          if(document.documentElement.scrollWidth>innerWidth+1) issues.push('横向溢出 '+tab.id);
+        }
+        if(document.querySelector('#output img')) issues.push('意外执行');
+        return issues;
+      });
+      assert.deepEqual(problems,[],j.id+' '+problems.join(','));
     }
     await narrow.close();
   }

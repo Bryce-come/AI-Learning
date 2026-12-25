@@ -470,3 +470,59 @@ html[data-mode=dark] #output .error,html[data-mode=dark] #status[data-state=运�
   .program-head:has(.run-link)>*{font-size:12px}
   .bench-head button#reset{padding:0 6px}
 }
+
+/* Readers can keep one teaching panel open directly above the code. */
+.lab-guide{border:1px solid var(--line);background:var(--paper);border-radius:12px;margin:0 0 16px;scroll-margin-top:calc(var(--bar) + 12px);overflow-wrap:anywhere}
+.aim,.aim h2,.guide-switch,.walk-line,.show-line,.guide-panel a{display:flex;align-items:center}
+.aim{background:var(--tint);color:var(--body);gap:18px;border-radius:11px 11px 0 0;padding:12px 21px;font-size:15px}
+.aim h2{color:var(--accent);font-size:15px;gap:7px;white-space:nowrap}
+.guide-switch{padding:0 21px;gap:25px;border-bottom:1px solid var(--line)}
+.guide-switch button{color:var(--muted);font-size:14px;min-height:44px;border-bottom:2px solid transparent;padding-top:2px}
+.guide-switch button[aria-selected=true]{border-color:var(--brand);color:var(--accent);font-weight:650}
+.guide-switch button:hover,.show-line:hover,.guide-panel summary:hover,.guide-panel a:hover{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.guide-panel{padding:12px 21px 15px;font-size:15px;color:var(--body);line-height:1.8;min-height:112px}
+.guide-panel p,.guide-panel li{max-width:68em}
+.guide-panel ol{margin:0;padding-left:1.45em}
+.guide-panel li{padding-left:4px}
+.guide-panel li::marker{color:var(--brand);font-weight:650}
+.show-line,.guide-panel a,.guide-panel summary,#match-guide{font-size:14px;font-weight:600;color:var(--accent)}
+.show-line,.guide-panel a{display:inline-flex;gap:5px}
+.show-line{vertical-align:middle;min-height:28px}
+.walk-line{gap:12px;flex-wrap:wrap;margin-bottom:5px}
+.walk-line code{padding:3px 8px;border-radius:5px;background:var(--soft);font-size:14px;color:var(--code);white-space:pre-wrap}
+.guide-panel small{color:var(--muted);font-size:13px;display:inline-block;margin-top:6px}
+.guide-panel a{margin-right:10px}
+.guide-panel summary{display:inline-block;padding:4px 0}
+.guide-panel summary::before{content:"＋";margin-right:5px}
+.guide-panel details[open] summary::before{content:"−"}
+.guide-panel .hint p{border-left:3px solid var(--brand);padding-left:13px}
+.source-cell pre{white-space:pre;max-height:350px;overflow:auto;font-size:14px;background:var(--soft);padding:14px}
+#line-notice:not(:empty){padding:0 21px 12px;color:var(--accent);font-size:14px}
+#match-guide{margin-left:auto}
+#editor .cm-scroller .cm-selectionBackground{background-color:color-mix(in srgb,var(--brand) 24%,transparent)}
+.bench{scroll-margin-block:calc(var(--bar) + 8px) 12px}
+@media(max-width:800px){
+  .aim{font-size:14px;display:block;padding:11px 14px}
+  .aim h2{margin-bottom:3px;font-size:14px}
+  .guide-switch{gap:6px;justify-content:space-between;padding:0 12px}
+  .guide-switch button{font-size:clamp(12px,3.4vw,14px)}
+  .guide-panel{font-size:14px;padding:10px 14px 13px;min-height:0}
+  .guide-panel li+li{margin-top:5px}
+  .show-line{min-height:32px}
+  .walk-line{gap:4px}
+  .walk-line code{width:100%;font-size:13px}
+  .lab-guide{margin-bottom:12px}
+  #match-guide{padding:0 4px}
+}
+@media(max-width:400px){
+  .guide-switch{padding-inline:8px;gap:2px}
+  .lab-output:has([data-state=busy]) #match-guide{display:none}
+  .lab-output .bench-head b svg{display:none}
+}
+@media print{
+  .guide-panel[hidden]{display:block}
+  .guide-switch,.show-line,.source-cell{display:none}
+}
+
+.observed{padding-left:15px;margin:11px 0;border-left:3px solid var(--brand)}
+.observed h3{font-size:14px;color:var(--accent);font-weight:650}

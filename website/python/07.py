@@ -26,7 +26,7 @@ assert np.array_equal(effective,p[0]) and np.allclose(a,predict(p,xt))
 assert p[0].shape == net[0].shape
 
 # %% 04
-# 对比 NumPy 稠密矩阵、全局剪枝和缩窄网络，统计数组大小。原版另测本机支持的 int8 内核。
+# 前三种直接做浮点推理。第四种按输出通道存 int8，每次计时包含还原为浮点的开销。
 net,_,_,xt,yt = digit_model()
 sparse = copy.deepcopy(net)
 m = mask(np.r_[net[0].ravel(),net[2].ravel()])
@@ -34,15 +34,29 @@ for j,keep in zip([0,2],np.split(m,[net[0].size])):
     sparse[j] *= keep.reshape(sparse[j].shape)
 keep = np.argsort(np.linalg.norm(net[0],axis=0))[-45:]
 thin = [net[0][:,keep].copy(),net[1][keep],net[2][keep],net[3]]
+def pack(w):
+    peak = np.max(abs(w),axis=0,keepdims=True)
+    scale = np.where(peak>0,peak/127,np.ones_like(peak))
+    return np.clip(np.rint(w/scale),-127,127).astype("int8"),scale
+
+q1,s1 = pack(net[0])
+q2,s2 = pack(net[2])
+packed = [q1,s1,net[1],q2,s2,net[3]]
+def unpack():
+    return [q1*s1,net[1],q2*s2,net[3]]
 rows = []
-for name,p in {"dense":net,"zeros":sparse,"thin":thin}.items():
+for name,stored in {"dense":net,"zeros":sparse,"thin":thin,"int8+restore":packed}.items():
+    def weights():
+        return unpack() if name=="int8+restore" else stored
+    p = weights()
     ws = p[::2]
     n,nz = sum(w.size for w in ws),sum(np.count_nonzero(w) for w in ws)
     acc = (predict(p,xt).argmax(1)==yt).mean()
-    med,p95 = measure(lambda:predict(p,xt[:32]))
-    rows.append([name,n,nz,1-nz/n,size(p),acc,med,p95])
+    med,p95 = measure(lambda:predict(weights(),xt[:32]))
+    rows.append([name,n,nz,1-nz/n,size(stored),acc,med,p95])
 print(pd.DataFrame(rows,columns=["name","n","nz","s","bytes","acc","p50","p95"]).round(4))
 assert rows[0][1]==rows[1][1] and rows[2][1]<rows[0][1]
+assert rows[3][4]<rows[0][4] and np.isfinite(predict(unpack(),xt)).all()
 
 # %% 05
 # 使用自动求导与手写 SGD，每步更新后重新施加掩码。
@@ -65,6 +79,7 @@ for pruned in [False,True]:
 # %% 06
 # 用 Autograd 对学生网络求导，教师概率在计算图外固定。
 teacher,x,y,_,_ = digit_model()
+frozen = copy.deepcopy(teacher)
 student = mlp(np.random.default_rng(23),16)
 temp = 3
 p = softmax(predict(teacher,x[:32])/temp)
@@ -74,6 +89,7 @@ def objective(weights):
     return .4*ce(logits,y[:32])+.6*temp**2*soft
 loss,grads = value_and_grad(objective)(student)
 print(loss,np.linalg.norm(grads[0]))
+assert all(np.array_equal(a,b) for a,b in zip(frozen,teacher))
 assert len(grads)==len(student) and np.linalg.norm(grads[0])>0
 
 # %% 07
@@ -85,6 +101,7 @@ assert spec["shape"]==["batch",3,32,32]
 try:
     await predict_web(np.zeros((1,32,32,3),np.float32))
 except Exception as exc:
+    assert "dimension" in str(exc).lower(), "失败原因不是维度错误"
     print("拒绝 NHWC",str(exc)[:250])
 else:
     raise AssertionError("错误布局未被拒绝")
@@ -100,6 +117,7 @@ for b in [1,4,8,16]:
     test = await predict_web(x)
     assert ref.shape==test.shape==(b,10) and np.isfinite(test).all()
     d = ref.astype(float)-test
+    assert (d*d).mean()<1e-5
     rows.append([b,np.sqrt((d*d).mean()),abs(d).max(),(ref.argmax(1)!=test.argmax(1)).sum()])
     np.testing.assert_allclose(test,ref,rtol=1e-4,atol=1e-5)
 errors = pd.DataFrame(rows,columns=["batch","RMS","max","flips"]).set_index("batch")

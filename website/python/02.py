@@ -4,9 +4,10 @@ en = ["natural language processing is fascinating", "word embeddings capture sem
       "king queen man woman royalty", "similar words have close vectors",
       "machine learning models learn patterns"]
 ft = train_vectors([s.split() for s in en], dim=32, epochs=50, subwords=True)
+print("词、整词入表、可取向量、形状、与 learn 的余弦")
 for token in ["learn", "learners", "qzxqzx"]:
     x = ft[token]
-    print(token, token in ft.key_to_index, x.shape, round(float(unit(x)@unit(ft["learn"])),3))
+    print(token, token in ft.key_to_index, bool(np.isfinite(x).all() and x.size==ft.vector_size), x.shape, round(float(unit(x)@unit(ft["learn"])),3))
 print("子词桶占用字节",ft.buckets.nbytes)
 
 # %% 15
@@ -58,6 +59,7 @@ assert change>0
 d = read("reviews_zh").drop_duplicates("text").reset_index(drop=True)
 tr,te = train_test_split(np.arange(len(d)),test_size=.25,random_state=42,stratify=d.positive)
 rows = [jieba.lcut(s)[:5] for s in d.text]
+assert all(rows), "分词后不能为空"
 vocab = {w:i+2 for i,w in enumerate(sorted({w for i in tr for w in rows[i]}))}
 ids = np.array([[vocab.get(w,1) for w in row]+[0]*(5-len(row)) for row in rows])
 y = d.positive.to_numpy(int)

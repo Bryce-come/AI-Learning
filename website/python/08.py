@@ -10,6 +10,7 @@ def transform(rows):
     return ((rows.to_numpy()-scale["mean"])/scale["std"]).astype("float32")
 x = transform(d.iloc[test])
 model = lgb.Booster(model_str=(DATA/"risk.txt").read_text())
+assert model.num_feature()==x.shape[1] and list(d.columns)==[f"f{i}" for i in range(6)]
 native = model.predict(x,num_threads=1)
 ort = (await predict_web(x)).ravel()
 np.testing.assert_allclose(ort,native,atol=2e-5,rtol=1e-5)
@@ -28,7 +29,10 @@ async def score(payload:dict):
 async with httpx.AsyncClient(transport=httpx.ASGITransport(app=api),base_url="http://test") as client:
     r = (await client.post("/score",json={"raw":raw,"version":"v1"})).json()
     assert (await client.post("/score",json={"raw":raw,"version":"v0"})).status_code==422
-print(modelInfo,int(ort[j]>.5),native[j],ort[j],r,"最大误差",max(abs(ort-native)))
+print(modelInfo)
+print("派生标签",int(ort[j]>.5),"原生概率",native[j],"ONNX 概率",ort[j],"接口",r)
+print("测试条数",len(native),"最大误差",max(abs(ort-native)))
+assert np.array_equal(native>.5,ort>.5)
 assert abs(r["score"]-native[j])<2e-5 and 0<r["score"]<1
 
 # %% 07

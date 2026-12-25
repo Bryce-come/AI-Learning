@@ -1,7 +1,9 @@
+import fs from 'node:fs';
 import {chromium} from 'playwright';
 import {preview} from './preview.mjs';
 import {base} from './course.mjs';
 import {jobs} from './labs.mjs';
+const expected=JSON.parse(fs.readFileSync('expected.json','utf8'));
 const server=process.env.SITE_URL?null:await preview();
 const url=process.env.SITE_URL||'http://127.0.0.1:'+server.address().port+base;
 const browser=await chromium.launch();
@@ -46,7 +48,9 @@ try{
         w.postMessage(job);
       });
     },id);
-    if(!result.stdout.trim()&&!result.images&&!result.error) result.error='无输出';
+    if(!result.error && !result.stdout.replace(/\s+/g,' ').includes(expected[id])) {
+      result.error='输出缺少预期检查项 '+expected[id]+'，请复核结果和学习指南。';
+    }
     if(code.includes('plt.show(')&&!result.images&&!result.error) result.error='图表缺失';
     if(result.error) {
       console.error(id,result.error);

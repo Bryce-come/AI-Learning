@@ -1,3 +1,4 @@
+import {guide} from './guide.mjs';
 import {base,esc,icon,parts,pad} from './course.mjs';
 import {jobs} from './labs.mjs';
 
@@ -13,6 +14,7 @@ export function playground(job,index,version){
     <div class="lab-heading"><h1><small>实验 ${num}</small>${esc(title)}</h1>
       <a href="${base+unit.lab.route}#lab${num}">${icon('BookOpenText',17)}题目与讲解</a></div>
     ${note?`<p class="port"><b>浏览器版</b>${esc(note)}</p>`:''}
+    ${guide(job,colab)}
     <section class="workspace" aria-label="在线 Python 实验">
       <div class="bench">
         <div class="bench-head"><b>${icon('CodeXml',18)}Python</b>
@@ -23,7 +25,7 @@ export function playground(job,index,version){
         <div class="bench-foot"><span id="saved">正在准备编辑器</span><span>Ctrl / ⌘ + Enter 运行</span></div>
       </div>
       <div class="bench lab-output">
-        <div class="bench-head"><b>${icon('Terminal',18)}运行结果</b>
+        <div class="bench-head"><b>${icon('Terminal',18)}运行结果</b><button id="match-guide" type="button" title="回到预期结果">核对</button>
           <span id="status" role="status">待运行</span><button id="clear" title="清空结果" aria-label="清空结果" disabled>${icon('Trash2',16)}</button></div>
         <div id="output" tabindex="0" aria-label="运行结果"><div class="empty">${icon('SquareTerminal',34)}<strong>修改代码，看看结果会怎样变化</strong><p>点击「运行代码」自动载入本篇数据。<br>首次运行需下载 Python 和依赖包，可能需要几十秒。</p></div></div>
         <div class="bench-foot"><span>${icon('Monitor',14)}本地浏览器执行</span><span id="elapsed"></span></div>
